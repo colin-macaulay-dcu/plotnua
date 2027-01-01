@@ -1,0 +1,398 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-05",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Twenty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 6f10ee844dc6ed0ba10a9fb6604450a81501e7ce2fcc6c900261b0e61fd43d5f; frozen candidate manifest SHA-256 efb94493ecd6099681b6a643c58249f2f06a7e721ef25fb7a8920fcbd9f12be5. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 09:43:45 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 60 images\u201d in reply to the question: \u201cApprove all 60 images in batches 03\u201305 for one consolidated protected release, with the existing gallery and listing information unchanged?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-05-01",
+      "asset": "assets/img/1f583b867635e05d.webp",
+      "sha256": "1f583b867635e05d0a28d51e5b837a63849ed16582d0b9db9bd6658fc78db451",
+      "atlas_product_id": "recwzT2mdlQs6M1Z9",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type B 5 x 3M",
+      "source_file": "exec-36f2c6e9-6089-4c12-aa4e-e9f614f487f3.png",
+      "original_file": "exec-36f2c6e9-6089-4c12-aa4e-e9f614f487f3.png",
+      "original_sha256": "f61d3bc2efc496c98ddd89b2991c18ca227b0db3c3ab8cda14611c844538fcd9",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-b-5-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-B-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-02",
+      "asset": "assets/img/f413d6dc00c156c6.webp",
+      "sha256": "f413d6dc00c156c6910d30be6f897309511bcb352ebcee6f8e17ccd2ab4d9e80",
+      "atlas_product_id": "recmco8WpFDvXlTyz",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type B 5 x 4M",
+      "source_file": "exec-dda62066-ad09-4cf5-95d1-06f89bf1efe9.png",
+      "original_file": "exec-dda62066-ad09-4cf5-95d1-06f89bf1efe9.png",
+      "original_sha256": "fd7d4ebd2cb843fa1f57667913401bd434482d820c27dac3247f118d618819c1",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-b-5-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-B-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-03",
+      "asset": "assets/img/f2fcd2c31dc6a82a.webp",
+      "sha256": "f2fcd2c31dc6a82ac1a16358c669f76f93a581a4312be5e4325b102010e82d18",
+      "atlas_product_id": "recaW2IvYZ7FsFd4N",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type B 6 x 3M",
+      "source_file": "exec-2e07ab6c-d064-4fc1-a08a-2d64a1d44e4e.png",
+      "original_file": "exec-2e07ab6c-d064-4fc1-a08a-2d64a1d44e4e.png",
+      "original_sha256": "93d3c4353cb932849efcc8a2d08b18a4ce2c762748601f691f9496710d381ebc",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-b-6-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-B-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-04",
+      "asset": "assets/img/cfd52801afb86fc6.webp",
+      "sha256": "cfd52801afb86fc616bb0aa99025e6b57179e0f4d0f5de9dc99f6f62f4aef6ce",
+      "atlas_product_id": "recPH4VD6lrABSCEe",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type B 6 x 4M",
+      "source_file": "exec-4cd81bef-5042-48ae-9158-220359a36359.png",
+      "original_file": "exec-4cd81bef-5042-48ae-9158-220359a36359.png",
+      "original_sha256": "31f40ccaaf29cf035a1ef6a449bc4f76d4ddc5b81bf55a7c848e63705b2c3050",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-b-6-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-B-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-05",
+      "asset": "assets/img/fbf17dccd7420e82.webp",
+      "sha256": "fbf17dccd7420e82abc5c6010e1b6b9614202df5efd5c891cee47ecaee5e66ce",
+      "atlas_product_id": "recWkJry9JTm05yK8",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type D 4 x 3M",
+      "source_file": "exec-6e30778f-e3ac-48a1-bcc0-f8c48ad4e6d3.png",
+      "original_file": "exec-6e30778f-e3ac-48a1-bcc0-f8c48ad4e6d3.png",
+      "original_sha256": "3efc5a383817cba2d9b208fd7f160d2d0abf2d17cf16f9f47dc841721429ce5e",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-d-4-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-D-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-06",
+      "asset": "assets/img/1554cdd1edbccd2f.webp",
+      "sha256": "1554cdd1edbccd2f9d8501470242aa5b43e67fab64dc1fabc1fb20edfe557fa0",
+      "atlas_product_id": "rec0rLjJ01rUywucm",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type D 4 x 4M",
+      "source_file": "exec-d0ec9081-cc11-44b0-bb5f-7e208f5084b9.png",
+      "original_file": "exec-d0ec9081-cc11-44b0-bb5f-7e208f5084b9.png",
+      "original_sha256": "a56691c58acf70af3f9d8a818ca50a26f7a7171e621479b951b53f503998d9ef",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-d-4-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-D-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-07",
+      "asset": "assets/img/2d9f9ea710550f01.webp",
+      "sha256": "2d9f9ea710550f01bc90a217f2b55924fcc8d8de44c5552d9fe697d07a820f80",
+      "atlas_product_id": "recHvJiqAbNhvaRQN",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type D 5 x 3M",
+      "source_file": "exec-a85a1264-3300-4417-b32d-a167d35e1991.png",
+      "original_file": "exec-a85a1264-3300-4417-b32d-a167d35e1991.png",
+      "original_sha256": "0ce75b06b1a38d9dd59aed991690e3650e85222afc041e47806b95c7ccea0694",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-d-5-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-D-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-08",
+      "asset": "assets/img/74e1a39b2eb55d39.webp",
+      "sha256": "74e1a39b2eb55d390d5978aa838f34d3e4829a2cbf3cde3f122c4ce210e9ab6a",
+      "atlas_product_id": "rec6s03hJ8hPHAKkk",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type D 5 x 4M",
+      "source_file": "exec-847852ef-3659-43da-b987-c90473b437a6.png",
+      "original_file": "exec-847852ef-3659-43da-b987-c90473b437a6.png",
+      "original_sha256": "caf59b8e4363a67987be53043fc7f58355a6a21f60cc923568853fbc490ee449",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-d-5-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-D-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-09",
+      "asset": "assets/img/686a2c173c289b39.webp",
+      "sha256": "686a2c173c289b39e463be0925c5c91ad470b748b0f32fd30217d08f5548d0af",
+      "atlas_product_id": "recNaL5MDUWAVCvql",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type D 6 x 3M",
+      "source_file": "exec-14335e40-ef4d-4ef0-98d0-3271891481a6.png",
+      "original_file": "exec-14335e40-ef4d-4ef0-98d0-3271891481a6.png",
+      "original_sha256": "95f3bb908d36387413cf71ff4df74d644d16425aff7ae2866ae529383c0c85ef",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-d-6-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-D-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-10",
+      "asset": "assets/img/fe7c42fe4b9ae11d.webp",
+      "sha256": "fe7c42fe4b9ae11d78dccb527e6ba9b9982ef99572bed836dbdfdc32cedece31",
+      "atlas_product_id": "recquIcthfA8iC9oH",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type D 6 x 4M",
+      "source_file": "exec-a7b3af53-4574-47f6-8cef-d6b0f76a992a.png",
+      "original_file": "exec-a7b3af53-4574-47f6-8cef-d6b0f76a992a.png",
+      "original_sha256": "85786563c309daaf632e0e8fd69667d080e5bbf98183684a787b36cfea98cd30",
+      "visible_caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-d-6-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-D-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-11",
+      "asset": "assets/img/61ac182da3017c98.webp",
+      "sha256": "61ac182da3017c987552eb3b3c7a27179d467351af86a9e022c18d4f070e39e5",
+      "atlas_product_id": "recdvevmu5LvJ3iNe",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Room Nora E with Veranda",
+      "source_file": "exec-4024ca89-d20f-4871-9fc2-9c126f8a3913.png",
+      "original_file": "exec-4024ca89-d20f-4871-9fc2-9c126f8a3913.png",
+      "original_sha256": "a1e1bfaa573236b783b268b1b9c9a83bd643fb47596e18269ab825be0ed51258",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-veranda-nora-e-g0149/; https://summerhouse24.ie/wp-content/uploads/2024/06/summerhouse-with-terrace-nora-e-G0149-01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-12",
+      "asset": "assets/img/d2f4a6e9dc04cccb.webp",
+      "sha256": "d2f4a6e9dc04cccb8bd45d3c6f731cb8b190328aa31caf00bac6e81251619a03",
+      "atlas_product_id": "receZKzDGBygAPUmx",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Room Liam",
+      "source_file": "exec-31cd5341-19f5-4933-912d-6430e3f85e86.png",
+      "original_file": "exec-31cd5341-19f5-4933-912d-6430e3f85e86.png",
+      "original_sha256": "fee782df65a03a46a70d39cfe88eebf546783efa778d999926276c994a4f1f80",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-liam-g0058/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-liam-g0058.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-13",
+      "asset": "assets/img/60d235e0c6662983.webp",
+      "sha256": "60d235e0c666298369dff4fae35804e4024529c991ace339f0a1434e53b6fafa",
+      "atlas_product_id": "recUWK2T4YkXEahne",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer Garden House Lucas E with Terrace",
+      "source_file": "exec-21d4fb11-02a3-41de-b8dd-d10d4d2680b8.png",
+      "original_file": "exec-21d4fb11-02a3-41de-b8dd-d10d4d2680b8.png",
+      "original_sha256": "fb5121abbd7c67cb1e9eeacd9d6f4ec5284857b1946ade1660e4b34a0e70b681",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-garden-house-with-terrace-lucas-e-g0158/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-garden-house-with-terrace-lucas-e-g0158-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-14",
+      "asset": "assets/img/4ec4d41568f94550.webp",
+      "sha256": "4ec4d41568f94550f3c1764155bb2aa53158e4f6f462d833b8deb7f033c5ee66",
+      "atlas_product_id": "rec4sje6wXjpOsYKG",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden House Linda",
+      "source_file": "exec-3d6c67c3-a6f3-4754-9734-498c54fb47ce.png",
+      "original_file": "exec-3d6c67c3-a6f3-4754-9734-498c54fb47ce.png",
+      "original_sha256": "0ada1dfa2f1a70478654ef1b09a15fe3eacc839b7da454dec3a399bbd789161f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-linda-g0234/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-linda-g0234.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-15",
+      "asset": "assets/img/4c47af998769cbd0.webp",
+      "sha256": "4c47af998769cbd0353528fb47970d9415e0044ada524d2ad0d2cd40644b8851",
+      "atlas_product_id": "recikE6QKqPbkeovi",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Room Jacob E with Canopy",
+      "source_file": "exec-d18a5d59-94fe-4be1-8b3d-afc6fc271984.png",
+      "original_file": "exec-d18a5d59-94fe-4be1-8b3d-afc6fc271984.png",
+      "original_sha256": "d043a029686901e46de5f6a1184ab0ff9f30f491e9df444182fb4c858df4bb9f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-canopy-jacob-e-g0155/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-canopy-jacob-e-g0155.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-16",
+      "asset": "assets/img/4225a1e103dcde7c.webp",
+      "sha256": "4225a1e103dcde7ca4ce16a6c0991b0cfd452117c5084d8396150baf1b8c4fb4",
+      "atlas_product_id": "recpxuTAtQkRURSTk",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Garden Office Barcelona",
+      "source_file": "exec-6d1422bb-47c7-411c-b3fc-6ec157b6b6be.png",
+      "original_file": "exec-6d1422bb-47c7-411c-b3fc-6ec157b6b6be.png",
+      "original_sha256": "925cb21716e0c4fd290de556cac1e53e6115fc8e3a41608b9c348eab107e658e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-barcelona-g0249/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-barcelona-g0249.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-17",
+      "asset": "assets/img/b0a5fb7ab678cf46.webp",
+      "sha256": "b0a5fb7ab678cf46530720ee9ab1f0527c0894b3a05b4baa0563c05bc085912b",
+      "atlas_product_id": "recwrKkR8cwI5Mru5",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Room Jacob E with Veranda",
+      "source_file": "exec-cc12eef9-1728-4893-be9a-d1cc16e6ba8d.png",
+      "original_file": "exec-cc12eef9-1728-4893-be9a-d1cc16e6ba8d.png",
+      "original_sha256": "53c2fb85d1d414898a9ea379483eeba473d30f9473c2f94976bab25948f70942",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-veranda-jacob-e-g0156/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-veranda-jacob-e-g0156.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-18",
+      "asset": "assets/img/661ac32abe349c67.webp",
+      "sha256": "661ac32abe349c676a8c73a38160c7e286cfc1fabe7c47b0531acfb004eb7bdc",
+      "atlas_product_id": "recClI0ZejdwUFLQc",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Contemporary Garden Room Leo",
+      "source_file": "exec-b1a05c24-0bde-4344-b237-eb4e2fd0fd9a.png",
+      "original_file": "exec-b1a05c24-0bde-4344-b237-eb4e2fd0fd9a.png",
+      "original_sha256": "75100c651e012864db50d697529a09a6b2a1ef6cceff0491f999692e9c8f9ec1",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/contemporary-garden-room-leo-g0415/; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-room-leo-g0415-01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-19",
+      "asset": "assets/img/018067a6652a3613.webp",
+      "sha256": "018067a6652a36132413bdf2d1989cdc35a4d6639d700288a626db5df568b0fd",
+      "atlas_product_id": "rec9uQSpCV1OnrV9y",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Contemporary Garden Office Olivia ALU",
+      "source_file": "exec-ef042295-78a9-41c3-9b6a-d2bd9fbb2f53.png",
+      "original_file": "exec-ef042295-78a9-41c3-9b6a-d2bd9fbb2f53.png",
+      "original_sha256": "db00f1bc57dc878e754da965af683d1d0bb80a7604967ca39c4e84075f5a0d50",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-olivia-alu-g0368/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-olivia-alu-g0368.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-05-20",
+      "asset": "assets/img/e6ab78753fe33172.webp",
+      "sha256": "e6ab78753fe331722ac6c1e9694aee3e43c5ae1510b347070044eccd1c3b3209",
+      "atlas_product_id": "rec4HouUyfBlLhfGw",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden House Super Lucas E with Shed and Veranda",
+      "source_file": "exec-61131d83-3038-45af-abf9-e2cd6c1eaff9.png",
+      "original_file": "exec-61131d83-3038-45af-abf9-e2cd6c1eaff9.png",
+      "original_sha256": "36132950d57944ac91c445a6b2b7f223afc7ee35e6a2247e93bd65ed1e199f13",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-shed-veranda-super-lucas-e-g0246/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-shed-veranda-super-lucas-e-g0246.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    }
+  ]
+}

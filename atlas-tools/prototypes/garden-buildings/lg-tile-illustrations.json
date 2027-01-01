@@ -1412,6 +1412,804 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-03",
+      "record": "governance/living-garden-rooms-03-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-03-01",
+          "atlas_product_id": "reca6osEFyjYGJIHr",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/33b7bd401750c622.webp",
+            "alt": "AI concept illustration of All About Outdoors Gila.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-02",
+          "atlas_product_id": "recyysMprWR4Cl6Rv",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8e4b2c739d949bef.webp",
+            "alt": "AI concept illustration of All About Outdoors Lena.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-03",
+          "atlas_product_id": "recs6rMHh99U2iXVP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7d193d9ca96d34ee.webp",
+            "alt": "AI concept illustration of All About Outdoors Ohrid.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-04",
+          "atlas_product_id": "recJj1JKXyxYLP6Uo",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d2ec1a1aac7c1750.webp",
+            "alt": "AI concept illustration of All About Outdoors Ontario XL.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-05",
+          "atlas_product_id": "recO3kGBMw9wlkaMA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/830244bbfc5c8404.webp",
+            "alt": "AI concept illustration of Garden Solutions 4U HOP 8x8.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-06",
+          "atlas_product_id": "recmGwqgnn8o3AN3n",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/93b4c270d2a7a284.webp",
+            "alt": "AI concept illustration of Garden Solutions 4U HOP 12x8.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-07",
+          "atlas_product_id": "rec1hwUPmBOpE720N",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/09b3330909206c0e.webp",
+            "alt": "AI concept illustration of Shed.ie 2x4m.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-08",
+          "atlas_product_id": "recSy28REoWPQ2Qa4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/febaac2d1de96f75.webp",
+            "alt": "AI concept illustration of Shed.ie 2.2x2.9m.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-09",
+          "atlas_product_id": "rec8B6vrwCj8hjuKk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4ae367d756e08a8e.webp",
+            "alt": "AI concept illustration of Timber Living Laura.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-10",
+          "atlas_product_id": "recL4sDGEMK33JGw7",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/737c174ac9d4e55f.webp",
+            "alt": "AI concept illustration of Timber Living Nila.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-11",
+          "atlas_product_id": "rec6UZ9EfM9119T1N",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/997775e35a3915d9.webp",
+            "alt": "AI concept illustration of Timber Living Panorama.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-12",
+          "atlas_product_id": "recVVue3BQWtxnBx1",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f9d13fa204a917d9.webp",
+            "alt": "AI concept illustration of Timber Living Sunny.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-13",
+          "atlas_product_id": "rec1zG67NZtl7Q9eA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f39382331001d5a4.webp",
+            "alt": "AI concept illustration of Hansa24 Lucas D with Canopy.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-14",
+          "atlas_product_id": "rec2si77KhUCXZugl",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8ea16a0097db4646.webp",
+            "alt": "AI concept illustration of Hansa24 Lucas C.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-15",
+          "atlas_product_id": "rec5jsM7fGx7P1gSh",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f0e88143c4ea0381.webp",
+            "alt": "AI concept illustration of Hansa24 Lucas D with Veranda.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-16",
+          "atlas_product_id": "rectGPQCXEwkJXCvg",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b65447221b76805e.webp",
+            "alt": "AI concept illustration of Hansa24 Nora E with Canopy.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-17",
+          "atlas_product_id": "rec8ySMAa9imdlneW",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c0938e88da0d5d74.webp",
+            "alt": "AI concept illustration of Hansa24 Jacob C.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-18",
+          "atlas_product_id": "recwZgVdrpD1osfLQ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/36a919f2fdf0c79a.webp",
+            "alt": "AI concept illustration of Hansa24 Super Tom with Side Shed.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-19",
+          "atlas_product_id": "recRjS5zLEtgaJ5d7",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/60212925ba6fab91.webp",
+            "alt": "AI concept illustration of Hansa24 Eva B.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-03-20",
+          "atlas_product_id": "recyCTqnOalHib0g1",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ff55212eac9ec222.webp",
+            "alt": "AI concept illustration of Hansa24 Eva D with Terrace.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-04",
+      "record": "governance/living-garden-rooms-04-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-04-01",
+          "atlas_product_id": "recnap1ZFZTEgZSdI",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/39d9cba782f6a0f8.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Nova 4m \u00d7 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-02",
+          "atlas_product_id": "rec40GLrRzbq956q8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4c6da1e22cda4711.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Nova 4m \u00d7 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-03",
+          "atlas_product_id": "rec7IyEabywa7puy7",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f5cf7cdde015577e.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Nova 4m \u00d7 5m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-04",
+          "atlas_product_id": "recK4nTiHYZ5mJ7o7",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/66a209eeeb12dacd.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Nova 4m \u00d7 6m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-05",
+          "atlas_product_id": "recuQImLOt9s9VJDu",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9b230b8f2482e1a8.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Terra 4m \u00d7 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-06",
+          "atlas_product_id": "rect7v3hUmAWgWjWT",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9f45632ec5012b69.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Terra 5m \u00d7 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-07",
+          "atlas_product_id": "recq8nX17n2q49H2f",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/77fe7f06851243a3.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Terra 6m \u00d7 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-08",
+          "atlas_product_id": "recYDEfa3KQoMd5Sd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/36aa79e95b13eb8e.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Aria 4m \u00d7 5m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-09",
+          "atlas_product_id": "recBWMhvf0YnN3vlL",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/04a820a19597aac8.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Aria 5m \u00d7 5m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-10",
+          "atlas_product_id": "recIHXPqRzpU4nrbD",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5073fd2892d31dec.webp",
+            "alt": "AI concept illustration of Hybrid Log Cabin Aria 6m \u00d7 5m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-11",
+          "atlas_product_id": "rec3f5ixmbUNppYkn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9ee84a81873af5b1.webp",
+            "alt": "AI concept illustration of Hybrid Studio Log Cabin 5.2m \u00d7 5.5m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-12",
+          "atlas_product_id": "rec6hBlyxKfJEA6C5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7a90dcb64eca71d8.webp",
+            "alt": "AI concept illustration of ECO Garden Room 3.0m \u00d7 3.0m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-13",
+          "atlas_product_id": "rech7TfmJLA8n4Jj9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5cd9cec877e5cd50.webp",
+            "alt": "AI concept illustration of ECO Garden Room 4.0m \u00d7 3.0m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-14",
+          "atlas_product_id": "recTpjQUJ7rIgemhk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ddc72dddd0a1419a.webp",
+            "alt": "AI concept illustration of ECO Garden Room 4.0m \u00d7 4.0m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-15",
+          "atlas_product_id": "recr7HRb2CIqnyoAa",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/52610e9e9aa1a533.webp",
+            "alt": "AI concept illustration of ECO Garden Room 5.0m \u00d7 3.0m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-16",
+          "atlas_product_id": "rec66xKgPx0ipzfOQ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/89cbc0cc62e3f557.webp",
+            "alt": "AI concept illustration of ECO Garden Room 5.0m \u00d7 4.0m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-17",
+          "atlas_product_id": "rec6pnA2GkdMzlmPf",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6bada63ab2b67d1d.webp",
+            "alt": "AI concept illustration of ECO Garden Room 6.0m \u00d7 3.0m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-18",
+          "atlas_product_id": "recDHVxszqcxMTrXs",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/27ac7e127c3223e1.webp",
+            "alt": "AI concept illustration of ECO Garden Room 6.0m \u00d7 4.0m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-19",
+          "atlas_product_id": "recJ3HPVMPrYzaXvH",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8d4ff528cc8363da.webp",
+            "alt": "AI concept illustration of Studio ECO Garden Room 5.2m \u00d7 4.7m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-04-20",
+          "atlas_product_id": "reczbw97koaxirUiS",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7c0fbca4f15b5a27.webp",
+            "alt": "AI concept illustration of Studio ECO Garden Room 6.2m \u00d7 4.7m \u2014 Thermowood finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-05",
+      "record": "governance/living-garden-rooms-05-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-05-01",
+          "atlas_product_id": "recwzT2mdlQs6M1Z9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1f583b867635e05d.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type B 5 x 3M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-02",
+          "atlas_product_id": "recmco8WpFDvXlTyz",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f413d6dc00c156c6.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type B 5 x 4M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-03",
+          "atlas_product_id": "recaW2IvYZ7FsFd4N",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f2fcd2c31dc6a82a.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type B 6 x 3M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-04",
+          "atlas_product_id": "recPH4VD6lrABSCEe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cfd52801afb86fc6.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type B 6 x 4M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-05",
+          "atlas_product_id": "recWkJry9JTm05yK8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fbf17dccd7420e82.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type D 4 x 3M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-06",
+          "atlas_product_id": "rec0rLjJ01rUywucm",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1554cdd1edbccd2f.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type D 4 x 4M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-07",
+          "atlas_product_id": "recHvJiqAbNhvaRQN",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2d9f9ea710550f01.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type D 5 x 3M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-08",
+          "atlas_product_id": "rec6s03hJ8hPHAKkk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/74e1a39b2eb55d39.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type D 5 x 4M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-09",
+          "atlas_product_id": "recNaL5MDUWAVCvql",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/686a2c173c289b39.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type D 6 x 3M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-10",
+          "atlas_product_id": "recquIcthfA8iC9oH",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fe7c42fe4b9ae11d.webp",
+            "alt": "AI design-family concept illustration of Garden Room Type D 6 x 4M, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI design-family concept illustration of one possible configuration. Dimensions, openings and finishes may vary."
+          }
+        },
+        {
+          "id": "GR-05-11",
+          "atlas_product_id": "recdvevmu5LvJ3iNe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/61ac182da3017c98.webp",
+            "alt": "AI concept illustration of Hansa24 Nora E with Veranda.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-12",
+          "atlas_product_id": "receZKzDGBygAPUmx",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d2f4a6e9dc04cccb.webp",
+            "alt": "AI concept illustration of Hansa24 Liam.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-13",
+          "atlas_product_id": "recUWK2T4YkXEahne",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/60d235e0c6662983.webp",
+            "alt": "AI concept illustration of Hansa24 Lucas E with Terrace.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-14",
+          "atlas_product_id": "rec4sje6wXjpOsYKG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4ec4d41568f94550.webp",
+            "alt": "AI concept illustration of Hansa24 Linda.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-15",
+          "atlas_product_id": "recikE6QKqPbkeovi",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4c47af998769cbd0.webp",
+            "alt": "AI concept illustration of Hansa24 Jacob E with Canopy.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-16",
+          "atlas_product_id": "recpxuTAtQkRURSTk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4225a1e103dcde7c.webp",
+            "alt": "AI concept illustration of Hansa24 Barcelona.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-17",
+          "atlas_product_id": "recwrKkR8cwI5Mru5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b0a5fb7ab678cf46.webp",
+            "alt": "AI concept illustration of Hansa24 Jacob E with Veranda.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-18",
+          "atlas_product_id": "recClI0ZejdwUFLQc",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/661ac32abe349c67.webp",
+            "alt": "AI concept illustration of Hansa24 Leo.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-19",
+          "atlas_product_id": "rec9uQSpCV1OnrV9y",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/018067a6652a3613.webp",
+            "alt": "AI concept illustration of Hansa24 Olivia ALU.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-05-20",
+          "atlas_product_id": "rec4HouUyfBlLhfGw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e6ab78753fe33172.webp",
+            "alt": "AI concept illustration of Hansa24 Super Lucas E with Shed and Veranda.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

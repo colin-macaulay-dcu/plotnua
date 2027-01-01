@@ -1,0 +1,398 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-04",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Twenty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 6c6743712dfb16b661badf0faa59c6312417be312f686e4042e6e55d0d402fea; frozen candidate manifest SHA-256 036864dcc2977bc0e19ef612aaca933afdea4c76a944d2adbbe311df73c9f3f8. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 09:43:45 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 60 images\u201d in reply to the question: \u201cApprove all 60 images in batches 03\u201305 for one consolidated protected release, with the existing gallery and listing information unchanged?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-04-01",
+      "asset": "assets/img/39d9cba782f6a0f8.webp",
+      "sha256": "39d9cba782f6a0f8595fcf28d25d099d15a9b186bbcf0c4caf9d6930475d7a6e",
+      "atlas_product_id": "recnap1ZFZTEgZSdI",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Nova 4m \u00d7 3m",
+      "source_file": "exec-c2695845-e5e4-402e-bdff-5183238d09c1.png",
+      "original_file": "exec-c2695845-e5e4-402e-bdff-5183238d09c1.png",
+      "original_sha256": "312f63e4a81b3df77f33111397d3bfa5cc4912c9e5625d06d43229d831c2d2ad",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-3m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=74",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-02",
+      "asset": "assets/img/4c6da1e22cda4711.webp",
+      "sha256": "4c6da1e22cda4711791f715987d1cb8a183f0b8b2762bdd265c48b4816826416",
+      "atlas_product_id": "rec40GLrRzbq956q8",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Nova 4m \u00d7 4m",
+      "source_file": "exec-9a7c6e62-383e-4950-8277-a3db674a022b.png",
+      "original_file": "exec-9a7c6e62-383e-4950-8277-a3db674a022b.png",
+      "original_sha256": "0c5ed093ddf797fc160cc861c3a5717443efd753e38da366345e85eabba26099",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=74",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-03",
+      "asset": "assets/img/f5cf7cdde015577e.webp",
+      "sha256": "f5cf7cdde015577edf2c77ec92a16e1cd076ed9bb9f29ba4d886cb82271a631d",
+      "atlas_product_id": "rec7IyEabywa7puy7",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Nova 4m \u00d7 5m",
+      "source_file": "exec-50cd681a-815a-4caf-9d69-57b5b7155fc9.png",
+      "original_file": "exec-50cd681a-815a-4caf-9d69-57b5b7155fc9.png",
+      "original_sha256": "05fe974806cd40bb134c3ba560aae5f42aa3fc1c29e7a2099d8296434544de9e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-5m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=74",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-04",
+      "asset": "assets/img/66a209eeeb12dacd.webp",
+      "sha256": "66a209eeeb12dacd5d16aa16888b9dfc868b5e7329a6a3ea95667b3666c33bab",
+      "atlas_product_id": "recK4nTiHYZ5mJ7o7",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Nova 4m \u00d7 6m",
+      "source_file": "exec-ae86661c-1a16-446e-ad3e-6df6100829c4.png",
+      "original_file": "exec-ae86661c-1a16-446e-ad3e-6df6100829c4.png",
+      "original_sha256": "509c94cebc626764a13f599825e8633583c3be166f9cde2d0fdd4808467397f9",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-nova-4m-x-6m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=74",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-05",
+      "asset": "assets/img/9b230b8f2482e1a8.webp",
+      "sha256": "9b230b8f2482e1a82fbc6ed003ecae20e8e9b4a11d27cc0cb3707bce171d1801",
+      "atlas_product_id": "recuQImLOt9s9VJDu",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Terra 4m \u00d7 4m",
+      "source_file": "exec-438bd98c-24b8-4452-b897-29df6fdf5811.png",
+      "original_file": "exec-438bd98c-24b8-4452-b897-29df6fdf5811.png",
+      "original_sha256": "808d9d1f1f625c547f479d047173bb1e44e7b0024a3874124fbee23677322a74",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-terra-4m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=75",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-06",
+      "asset": "assets/img/9f45632ec5012b69.webp",
+      "sha256": "9f45632ec5012b697bb50d22dc3adb19128a4a262e356fc4950ef12b6eb7b3d5",
+      "atlas_product_id": "rect7v3hUmAWgWjWT",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Terra 5m \u00d7 4m",
+      "source_file": "exec-fdee9458-7958-4cd9-8e7c-90b32542ae2b.png",
+      "original_file": "exec-fdee9458-7958-4cd9-8e7c-90b32542ae2b.png",
+      "original_sha256": "f5c95482b19cf34c2deb8a3431bf32cc16e9f9d651b5ebea9a2e18250503dbfa",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-terra-5m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=75",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-07",
+      "asset": "assets/img/77fe7f06851243a3.webp",
+      "sha256": "77fe7f06851243a302f3b88cf8013f18baca32252732bef368bc66ae914f11ad",
+      "atlas_product_id": "recq8nX17n2q49H2f",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Terra 6m \u00d7 4m",
+      "source_file": "exec-9aa9f00c-085d-44e1-abf8-0d920ab85be7.png",
+      "original_file": "exec-9aa9f00c-085d-44e1-abf8-0d920ab85be7.png",
+      "original_sha256": "0013dcf1d4b5cda8d7cf2f36db7df756baf83b78ad2ae35e19e45b078f3239df",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-terra-6m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=75",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-08",
+      "asset": "assets/img/36aa79e95b13eb8e.webp",
+      "sha256": "36aa79e95b13eb8e4e10eb96a1fb6dbe6570b2dac01a4ea38495683cd2d4dd8a",
+      "atlas_product_id": "recYDEfa3KQoMd5Sd",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Aria 4m \u00d7 5m",
+      "source_file": "exec-0a3eb9c7-0be7-442b-a6e6-909503cbd8bc.png",
+      "original_file": "exec-0a3eb9c7-0be7-442b-a6e6-909503cbd8bc.png",
+      "original_sha256": "97adcdcf0555888acf077e41e73807e98265b15734867c21faba36fa3769d14f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-aria-4m-x-5m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=73",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-09",
+      "asset": "assets/img/04a820a19597aac8.webp",
+      "sha256": "04a820a19597aac8f1e96891f2932ceaf57ce9e6e8cc051bab9b6c1fae9e167c",
+      "atlas_product_id": "recBWMhvf0YnN3vlL",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Aria 5m \u00d7 5m",
+      "source_file": "exec-58c926a6-5b32-4b7c-b908-f25ac1d4aaeb.png",
+      "original_file": "exec-58c926a6-5b32-4b7c-b908-f25ac1d4aaeb.png",
+      "original_sha256": "29c9dd478e2efde29e85c0c6dbf20b64a5493ec60db84a47aa595a38e6e22248",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-aria-5m-x-5m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=73",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-10",
+      "asset": "assets/img/5073fd2892d31dec.webp",
+      "sha256": "5073fd2892d31dec4773833de0db983ee375ed67f28772e6d61e02f0a8db899f",
+      "atlas_product_id": "recIHXPqRzpU4nrbD",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Log Cabin Aria 6m \u00d7 5m",
+      "source_file": "exec-af94e8f7-6f5a-4e55-aaa5-b5f3d23f8765.png",
+      "original_file": "exec-af94e8f7-6f5a-4e55-aaa5-b5f3d23f8765.png",
+      "original_sha256": "0f6751167f95be462ef4be71a56e96641e6bc0523fbc292963388c20515638b0",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-aria-6m-x-5m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=73",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-11",
+      "asset": "assets/img/9ee84a81873af5b1.webp",
+      "sha256": "9ee84a81873af5b1c23492b2bd66a9749940635f61c03a25d13e6c000d10e526",
+      "atlas_product_id": "rec3f5ixmbUNppYkn",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Hybrid Studio Log Cabin 5.2m \u00d7 5.5m",
+      "source_file": "exec-aa8d84d0-8a3f-43d1-b74d-8a2a70262561.png",
+      "original_file": "exec-aa8d84d0-8a3f-43d1-b74d-8a2a70262561.png",
+      "original_sha256": "1b49b0f9e08644c23d0464450f0ba65d0bc357fc100406a5bf96532634122f76",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/hybrid-log-cabin-5-2m-x-5-5m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=76",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-12",
+      "asset": "assets/img/7a90dcb64eca71d8.webp",
+      "sha256": "7a90dcb64eca71d8e9c20604963d6157ba6d56622d11147e99e46dffbfc3da3d",
+      "atlas_product_id": "rec6hBlyxKfJEA6C5",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 3.0m \u00d7 3.0m",
+      "source_file": "exec-1a74431d-ca49-4fe5-b242-857c148cd67b.png",
+      "original_file": "exec-1a74431d-ca49-4fe5-b242-857c148cd67b.png",
+      "original_sha256": "63d84794c365d70eb076819a24858d2da0599ba99c01d196842acd8212d84c8d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-3-0m-x-3-0m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=66",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-13",
+      "asset": "assets/img/5cd9cec877e5cd50.webp",
+      "sha256": "5cd9cec877e5cd50305881e1b7c880bf855f96574e33bd60b41b564ec665daf4",
+      "atlas_product_id": "rech7TfmJLA8n4Jj9",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 4.0m \u00d7 3.0m",
+      "source_file": "exec-b6b5b9e7-2523-43f3-b7b3-165efb6d34b2.png",
+      "original_file": "exec-b6b5b9e7-2523-43f3-b7b3-165efb6d34b2.png",
+      "original_sha256": "49623bb9e53bcbeb8bf647dbe21e4f3e49ae60cc1424ff42798aa17fd6516a3a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-4-0m-x-3-0m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=66",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-14",
+      "asset": "assets/img/ddc72dddd0a1419a.webp",
+      "sha256": "ddc72dddd0a1419a4a948dd7cc4c1095df5be20c101a8e8a5d8bb4575aee72d4",
+      "atlas_product_id": "recTpjQUJ7rIgemhk",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 4.0m \u00d7 4.0m",
+      "source_file": "exec-de443814-f950-4eb2-8b9f-caa551f9bda4.png",
+      "original_file": "exec-de443814-f950-4eb2-8b9f-caa551f9bda4.png",
+      "original_sha256": "c78bc791ee3962b43d01360881c1aa2da0bae0aef3c2e34fdfb3ec971cd7ac9a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-4-0m-x-4-0m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=66",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-15",
+      "asset": "assets/img/52610e9e9aa1a533.webp",
+      "sha256": "52610e9e9aa1a533c408f963315f3975ef403378353bd22ba5361f297facc342",
+      "atlas_product_id": "recr7HRb2CIqnyoAa",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 5.0m \u00d7 3.0m",
+      "source_file": "exec-9170f8bd-4481-4ad8-b445-203f24619406.png",
+      "original_file": "exec-9170f8bd-4481-4ad8-b445-203f24619406.png",
+      "original_sha256": "794b6d53f54bab5532992f77fdc97aa3b725f2d487255559a9b18cffea55fa08",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-5-0m-x-3-0m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-16",
+      "asset": "assets/img/89cbc0cc62e3f557.webp",
+      "sha256": "89cbc0cc62e3f5575c49908cc86272413a08f62772540a4b2c07f675e7df16e0",
+      "atlas_product_id": "rec66xKgPx0ipzfOQ",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 5.0m \u00d7 4.0m",
+      "source_file": "exec-8183a54c-8b93-405c-93ad-ef5dce169a58.png",
+      "original_file": "exec-8183a54c-8b93-405c-93ad-ef5dce169a58.png",
+      "original_sha256": "0991e5ab9644ce2070913f849e396f855779efcf743ffc1326f0bd5c9e6526f4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-5-0m-x-4-0m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-17",
+      "asset": "assets/img/6bada63ab2b67d1d.webp",
+      "sha256": "6bada63ab2b67d1d73365ad9ce39e1f74464be6746dfb81cc89bf7794b021b14",
+      "atlas_product_id": "rec6pnA2GkdMzlmPf",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 6.0m \u00d7 3.0m",
+      "source_file": "exec-3779278b-b790-4d4f-a0da-f64cb11a4738.png",
+      "original_file": "exec-3779278b-b790-4d4f-a0da-f64cb11a4738.png",
+      "original_sha256": "7dc6d2eeb65e566ef3b538222aa6ce748d2d1924f05694d465fe3b7e687b82d9",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-6-0m-x-3-0m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-18",
+      "asset": "assets/img/27ac7e127c3223e1.webp",
+      "sha256": "27ac7e127c3223e13a1d707a9778161651f58425215a577c383ff4a1a0076122",
+      "atlas_product_id": "recDHVxszqcxMTrXs",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 6.0m \u00d7 4.0m",
+      "source_file": "exec-8ba0559d-f9c1-409b-b842-27384f68ed85.png",
+      "original_file": "exec-8ba0559d-f9c1-409b-b842-27384f68ed85.png",
+      "original_sha256": "f70900ac0f945b31294b60b947d158500d399d75681bf14d451282877bc0f7f8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-6-0m-x-4-0m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=67",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-19",
+      "asset": "assets/img/8d4ff528cc8363da.webp",
+      "sha256": "8d4ff528cc8363da54b406fbab8c8463d2983e5172aaaf92e895cd03c52dfdb0",
+      "atlas_product_id": "recJ3HPVMPrYzaXvH",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Studio ECO Garden Room 5.2m \u00d7 4.7m",
+      "source_file": "exec-407ed0d0-3fb6-4812-b485-9a807fce8fc1.png",
+      "original_file": "exec-407ed0d0-3fb6-4812-b485-9a807fce8fc1.png",
+      "original_sha256": "f7bf0aeac71bc5073491bce39c381855168843f3f0b5913fb6dc450becfccda7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/studio-eco-garden-room-5m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=68",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-04-20",
+      "asset": "assets/img/7c0fbca4f15b5a27.webp",
+      "sha256": "7c0fbca4f15b5a27712414db68f3cfbc36a031c843a89edad5bfcb4b73c61e74",
+      "atlas_product_id": "reczbw97koaxirUiS",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "Studio ECO Garden Room 6.2m \u00d7 4.7m \u2014 Thermowood finish",
+      "source_file": "exec-15508fff-bab6-46c5-b7c5-1ee1ff241c44.png",
+      "original_file": "exec-15508fff-bab6-46c5-b7c5-1ee1ff241c44.png",
+      "original_sha256": "05e25f144e4e193b36f7c6f6518f0f863246413f868c938b9d0814f5548d8424",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/studio-eco-garden-room-6m-x-4m/; https://www.loghouse.ie/wp-content/uploads/2026/03/Loghouse-Booklet-2026-Final.pdf#page=68",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    }
+  ]
+}

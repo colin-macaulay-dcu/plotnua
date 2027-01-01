@@ -1,0 +1,398 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-03",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Twenty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 53027d17ace623dfcb9a9900d71c3d421f1aa9443948d454ee46d63a44ec020d; frozen candidate manifest SHA-256 57e34befca8ea7e4399936ae511816e26832758ad8105600fc3d02d029ffd192. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 09:43:45 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 60 images\u201d in reply to the question: \u201cApprove all 60 images in batches 03\u201305 for one consolidated protected release, with the existing gallery and listing information unchanged?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-03-01",
+      "asset": "assets/img/33b7bd401750c622.webp",
+      "sha256": "33b7bd401750c622387059d36c38ab5d5c8cd50c0c5eb0867137d4ab311784c6",
+      "atlas_product_id": "reca6osEFyjYGJIHr",
+      "collection": "rooms",
+      "organisation": "All About Outdoors",
+      "product": "Gila Timber Cabin Home",
+      "source_file": "exec-99f3107a-13ca-4377-888d-dadfcbe7398c.png",
+      "original_file": "exec-99f3107a-13ca-4377-888d-dadfcbe7398c.png",
+      "original_sha256": "801b448f221f872433d004092044501377fb3784c925b69fed498aa6d4b635f0",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://allaboutoutdoors.ie/product/gila/; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/gila5-1024x691.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Gila-3D-rotated.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Gila-interjeras1.1-1024x691.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Gila-interjeras2.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-02",
+      "asset": "assets/img/8e4b2c739d949bef.webp",
+      "sha256": "8e4b2c739d949befc96bd9fe9d3a3b2dde163a3271533f63934f0a21218a9f5b",
+      "atlas_product_id": "recyysMprWR4Cl6Rv",
+      "collection": "rooms",
+      "organisation": "All About Outdoors",
+      "product": "Lena Timber Cabin with Covered Patio",
+      "source_file": "exec-c9e4a107-7adb-427d-ab43-d2e4394e0091.png",
+      "original_file": "exec-c9e4a107-7adb-427d-ab43-d2e4394e0091.png",
+      "original_sha256": "c19b06757196bdc12a688dd9a19627f32ae3bf8914499dd9cd663cdc8caf1045",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://allaboutoutdoors.ie/product/lena-timber-cabin-with-covered-patio/; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Lena-1-1024x683.png; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Lena2-1024x683.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Lena-interjeras1-1-1024x683.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Lena-interjeras2-1-1024x683.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-03",
+      "asset": "assets/img/7d193d9ca96d34ee.webp",
+      "sha256": "7d193d9ca96d34eed258b9f101338941bd48ed6542406827d00aaaad620df89b",
+      "atlas_product_id": "recs6rMHh99U2iXVP",
+      "collection": "rooms",
+      "organisation": "All About Outdoors",
+      "product": "Ohrid Timber Cabin",
+      "source_file": "exec-12e5f650-7d67-4bb9-b3a1-ae642df2b44f.png",
+      "original_file": "exec-12e5f650-7d67-4bb9-b3a1-ae642df2b44f.png",
+      "original_sha256": "b8867d79e865595c2458974dc02fc8ab4577b2ee7a4c8e98a2fd3f8c6e16fbe3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://allaboutoutdoors.ie/product/ohrid-timber-cabin/; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Ohrid-1024x682.png; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Ohrid1.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Ohrid3.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Ohrid3D.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-04",
+      "asset": "assets/img/d2ec1a1aac7c1750.webp",
+      "sha256": "d2ec1a1aac7c175048af31ebe605dfd50ec3b30a7100ffb23865e73f0d3414a5",
+      "atlas_product_id": "recJj1JKXyxYLP6Uo",
+      "collection": "rooms",
+      "organisation": "All About Outdoors",
+      "product": "Ontario XL - 30m2 Timber Cabin",
+      "source_file": "exec-cbde2806-a7ca-45ae-a15d-face9e31f81a.png",
+      "original_file": "exec-cbde2806-a7ca-45ae-a15d-face9e31f81a.png",
+      "original_sha256": "e818bbc23ac5e9b1944bcbdb344cce8171f0f83bdcf5bd8058d9269654a17704",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://allaboutoutdoors.ie/product/ontario-xl-30m2-timber-cabin/; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/Ontario-XL-1024x683.png; https://allaboutoutdoors.ie/wp-content/uploads/2026/07/OntarioXL1.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/11/ontario-xl-timber-cabin-side-view.jpg; https://allaboutoutdoors.ie/wp-content/uploads/2026/11/ontario-xl-timber-cabin-interior-living-kitchen.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-05",
+      "asset": "assets/img/830244bbfc5c8404.webp",
+      "sha256": "830244bbfc5c8404d709932bf1e900f750f6ca95f595e6c4f7e7fc671779befd",
+      "atlas_product_id": "recO3kGBMw9wlkaMA",
+      "collection": "rooms",
+      "organisation": "Garden Solutions 4U",
+      "product": "Garden Solutions 4U \u2014 THE HOP 8ft x 8ft",
+      "source_file": "exec-64e66522-7108-4c47-bad0-aac7503d2eba.png",
+      "original_file": "exec-64e66522-7108-4c47-bad0-aac7503d2eba.png",
+      "original_sha256": "3294282c7f7534baf361d0adabd4c3e2439f75ffafdf268e6cb2cb482bfa1706",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://gardensolutions4u.com/ready-made-garden-room; https://gardensolutions4u.com/wp-content/uploads/2024/10/Untitled-design-36-1024x1024.jpg; https://gardensolutions4u.com/wp-content/uploads/2021/04/cropped-garden-solution-white-1024x424.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-06",
+      "asset": "assets/img/93b4c270d2a7a284.webp",
+      "sha256": "93b4c270d2a7a2849bed7a7a4b0cb1afc061077f33ec655cd9447984be8bdaac",
+      "atlas_product_id": "recmGwqgnn8o3AN3n",
+      "collection": "rooms",
+      "organisation": "Garden Solutions 4U",
+      "product": "Garden Solutions 4U \u2014 THE HOP 12ft x 8ft",
+      "source_file": "exec-dd0c1923-6214-4328-94c2-545d7a9e2bff.png",
+      "original_file": "exec-dd0c1923-6214-4328-94c2-545d7a9e2bff.png",
+      "original_sha256": "9ae8e882a02d8ed0711517dd927b3b0ddda67e37c819f4830fec3a3b984d2346",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://gardensolutions4u.com/ready-made-garden-room; https://gardensolutions4u.com/wp-content/uploads/2024/10/Untitled-design-36-1024x1024.jpg; https://gardensolutions4u.com/wp-content/uploads/2021/04/cropped-garden-solution-white-1024x424.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-07",
+      "asset": "assets/img/09b3330909206c0e.webp",
+      "sha256": "09b3330909206c0e1d426f7345817bf2fe792fd8219428cf88b9d20fb0d6e771",
+      "atlas_product_id": "rec1hwUPmBOpE720N",
+      "collection": "rooms",
+      "organisation": "Shed.ie",
+      "product": "2 \u00d7 4 m Garden Room (3.9 \u00d7 2.2 m)",
+      "source_file": "exec-0da9a7c4-7247-48ee-b5dc-540e5a09ccee.png",
+      "original_file": "exec-0da9a7c4-7247-48ee-b5dc-540e5a09ccee.png",
+      "original_sha256": "59609b059b53204a47a771bcd42f8802fba233c716705c95bf9d0bd2ee02c257",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://shed.ie/product/2x4m-garden-room/; https://shed.ie/wp-content/uploads/shed.ie_13.webp; https://shed.ie/wp-content/uploads/20250829_0926091-300x208.jpg; https://shed.ie/wp-content/uploads/20250829_0925571-300x272.jpg; https://shed.ie/wp-content/uploads/20250829_0926361-300x234.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-08",
+      "asset": "assets/img/febaac2d1de96f75.webp",
+      "sha256": "febaac2d1de96f75df87bc80bc51d2754040b06d528f5c9ac681443dda0a732b",
+      "atlas_product_id": "recSy28REoWPQ2Qa4",
+      "collection": "rooms",
+      "organisation": "Shed.ie",
+      "product": "2.2 \u00d7 2.9 m Garden Room",
+      "source_file": "exec-cec1f1e6-0979-4b38-885e-ba565c45613f.png",
+      "original_file": "exec-cec1f1e6-0979-4b38-885e-ba565c45613f.png",
+      "original_sha256": "00daee356e0732a8256a3e03765863adedd4a56054670903b760eda55c80011d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://shed.ie/product/2-2x2-9m-garden-room/; https://shed.ie/wp-content/uploads/2.2x2.9m-garden-room-exterior-concept2.jpg; https://shed.ie/wp-content/uploads/2.2x2.9m-garden-room-exterior-300x225.png; https://shed.ie/wp-content/uploads/2.2x2.9m-garden-room-exterior-concept2-300x265.jpg; https://shed.ie/wp-content/uploads/2.2x2.9m-garden-room-interior3-300x225.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-09",
+      "asset": "assets/img/4ae367d756e08a8e.webp",
+      "sha256": "4ae367d756e08a8eb4b974f8e4b1a97535a6729474748547c5f05397d27d80ea",
+      "atlas_product_id": "rec8B6vrwCj8hjuKk",
+      "collection": "rooms",
+      "organisation": "Timber Living",
+      "product": "Laura Garden Office / Gym",
+      "source_file": "exec-d73fa017-1d04-4ac4-ad84-cdaec92a6a9d.png",
+      "original_file": "exec-d73fa017-1d04-4ac4-ad84-cdaec92a6a9d.png",
+      "original_sha256": "159dbfe348dbf004d0cf168128dc32ada116aac263458e19374de75d905757da",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://timberliving.ie/product/single-door-garden-office-gym/; https://timberliving.ie/wp-content/uploads/2022/12/Real-Estate-Facebook-Post-copy.jpg; https://timberliving.ie/wp-content/uploads/2022/12/laura-side-cabin.jpg; https://timberliving.ie/wp-content/uploads/2022/12/laura-fron-cabin.jpg; https://timberliving.ie/wp-content/uploads/2022/12/8d8ae4_87fcc64fefef406a8179e5351.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-10",
+      "asset": "assets/img/737c174ac9d4e55f.webp",
+      "sha256": "737c174ac9d4e55ffaae0de0bba3c74799da13814964bf75dab9ed8caad799f6",
+      "atlas_product_id": "recL4sDGEMK33JGw7",
+      "collection": "rooms",
+      "organisation": "Timber Living",
+      "product": "Nila Garden Cabin",
+      "source_file": "exec-29f14e62-9ea9-4398-9cca-921e823c2f9e.png",
+      "original_file": "exec-29f14e62-9ea9-4398-9cca-921e823c2f9e.png",
+      "original_sha256": "60aae67fe9b4d522dbf326e5e18ef1abeb6c3c554a7360d83a9600a39626556d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://timberliving.ie/product/nila-garden-cabin/; https://timberliving.ie/wp-content/uploads/2022/12/garden-cabin-exterior-1-comp.jpg; https://timberliving.ie/wp-content/uploads/2022/12/garden-exterior-3.jpg; https://timberliving.ie/wp-content/uploads/2022/12/garden-cabin-interior-1.jpg; https://timberliving.ie/wp-content/uploads/2022/12/Butenas-Gartenhaus-NILA-004.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-11",
+      "asset": "assets/img/997775e35a3915d9.webp",
+      "sha256": "997775e35a3915d9d0e9debc870ac6599df30197bfe34a02463e399a25f2f96d",
+      "atlas_product_id": "rec6UZ9EfM9119T1N",
+      "collection": "rooms",
+      "organisation": "Timber Living",
+      "product": "Panorama Garden Home Office",
+      "source_file": "exec-1f268b2f-e200-459c-8230-4a8e9dcfe57d.png",
+      "original_file": "exec-1f268b2f-e200-459c-8230-4a8e9dcfe57d.png",
+      "original_sha256": "27596c2190bb01c83c6f33a289eb981e38babebdb73b95ba25a46201d230a961",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://timberliving.ie/product/panorama-garden-office-ireland/; https://timberliving.ie/wp-content/uploads/2023/01/panorama.jpg; https://timberliving.ie/wp-content/uploads/2023/01/Garden-Office-PANORAMA-FD-Skizze-300-x-200-45mm-copy.webp; https://timberliving.ie/wp-content/uploads/2023/01/Garden-Office-PANORAMA-FD-011.jpg; https://timberliving.ie/wp-content/uploads/2023/01/Garden-Office-PANORAMA-FD-006.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-12",
+      "asset": "assets/img/f9d13fa204a917d9.webp",
+      "sha256": "f9d13fa204a917d941a43cb04f44c98b9f2c2af67cd8c203398bd1d999034f27",
+      "atlas_product_id": "recVVue3BQWtxnBx1",
+      "collection": "rooms",
+      "organisation": "Timber Living",
+      "product": "Sunny Garden House",
+      "source_file": "exec-010d9ad8-4f11-41ce-b182-70bbecbc1322.png",
+      "original_file": "exec-010d9ad8-4f11-41ce-b182-70bbecbc1322.png",
+      "original_sha256": "3e6a985bd20f2f2c605a602ef87237784ef353d6fa2fca2224fff1a4dc9888d3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://timberliving.ie/product/sunny-garden-house/; https://timberliving.ie/wp-content/uploads/2023/01/sunny.jpg; https://timberliving.ie/wp-content/uploads/2023/01/Butenas-Gartenhaus-SUNNY-005-1.jpg; https://timberliving.ie/wp-content/uploads/2023/01/Butenas-Gartenhaus-SUNNY-004-1.jpg; https://timberliving.ie/wp-content/uploads/2023/01/Butenas-Gartenhaus-SUNNY-003-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-13",
+      "asset": "assets/img/f39382331001d5a4.webp",
+      "sha256": "f39382331001d5a4d60ce34d88bfd4e439533f888c638fbdc2dba3868f0f520b",
+      "atlas_product_id": "rec1zG67NZtl7Q9eA",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden House Lucas D with Canopy",
+      "source_file": "exec-d171898a-6229-4024-ab27-c89daf3ed612.png",
+      "original_file": "exec-d171898a-6229-4024-ab27-c89daf3ed612.png",
+      "original_sha256": "985e201a3af63d66de68847ba790fe8fbc6fa6b356a8c7fd650b3c1226d93ab4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-canopy-lucas-d-g0159/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-canopy-lucas-d-g0159.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-14",
+      "asset": "assets/img/8ea16a0097db4646.webp",
+      "sha256": "8ea16a0097db4646b5ef6335cf0b4c2e6e62ebb26f43467a425c285252d8a369",
+      "atlas_product_id": "rec2si77KhUCXZugl",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small DIY Garden Room Lucas C",
+      "source_file": "exec-6828c821-4200-44ce-9e45-e6c8220aff1b.png",
+      "original_file": "exec-6828c821-4200-44ce-9e45-e6c8220aff1b.png",
+      "original_sha256": "1035bf2dcfecf3d5cc3d2383f6bb9ddd4e3f6fc6624465e889e4f48e6d20340f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-lucas-c-g0132/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-lucas-c-g0132.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-15",
+      "asset": "assets/img/f0e88143c4ea0381.webp",
+      "sha256": "f0e88143c4ea0381674350acfc6e5f5f1189e1f89b69db51b48b0a56d62b3a09",
+      "atlas_product_id": "rec5jsM7fGx7P1gSh",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden House Lucas D with Veranda",
+      "source_file": "exec-1833be16-2962-4d42-a19a-31569dcfcb7e.png",
+      "original_file": "exec-1833be16-2962-4d42-a19a-31569dcfcb7e.png",
+      "original_sha256": "25012e36b20468894533d7f61d33a734acad74b12d9f9ced558f77eea1cc16d3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-veranda-lucas-d-g0160/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-veranda-lucas-d-g0160.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-16",
+      "asset": "assets/img/b65447221b76805e.webp",
+      "sha256": "b65447221b76805efed6253cf2c3fec464449bb121d08f6edd4c46662bd4c67e",
+      "atlas_product_id": "rectGPQCXEwkJXCvg",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden House Nora E with Canopy",
+      "source_file": "exec-fc56600e-28fd-47d4-a865-515f27a967f6.png",
+      "original_file": "exec-fc56600e-28fd-47d4-a865-515f27a967f6.png",
+      "original_sha256": "05faad5ae1ffdb41acf309aa685720bf98f6b460c3f48f81164f79a95ff37f6d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-canopy-nora-e-g0148/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-canopy-nora-e-g0148.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-17",
+      "asset": "assets/img/c0938e88da0d5d74.webp",
+      "sha256": "c0938e88da0d5d740ebafe323d2371ff02949c29f8a72b11ed41051e2b657edc",
+      "atlas_product_id": "rec8ySMAa9imdlneW",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Room Office Jacob C",
+      "source_file": "exec-d8876e85-3c32-4958-89b7-e3b92a1fc0dd.png",
+      "original_file": "exec-d8876e85-3c32-4958-89b7-e3b92a1fc0dd.png",
+      "original_sha256": "5b148f52df7d2e68a20a76349ed1b0d06cce394cea6f3755b1a2ff586dc3502f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-office-jacob-c-g0137/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-office-jacob-c-g0137.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-18",
+      "asset": "assets/img/36a919f2fdf0c79a.webp",
+      "sha256": "36a919f2fdf0c79a80e4884d0b6f2aa557e4882881c74fd776fe352813d6eda1",
+      "atlas_product_id": "recwZgVdrpD1osfLQ",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden House Super Tom with Side Shed",
+      "source_file": "exec-9dcfc0e9-ff99-4559-a4dc-098f1f574055.png",
+      "original_file": "exec-9dcfc0e9-ff99-4559-a4dc-098f1f574055.png",
+      "original_sha256": "5e64a0934be7915cd9e706e81729becd8abf92165f97bab2f52cd67263621ec6",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-side-shed-super-tom-g0203/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-side-shed-super-tom-g0203.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-19",
+      "asset": "assets/img/60212925ba6fab91.webp",
+      "sha256": "60212925ba6fab91ea2e1997415c88de371eec73b7649220c73dcc432fcb5427",
+      "atlas_product_id": "recRjS5zLEtgaJ5d7",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Wooden House Eva B",
+      "source_file": "exec-0a737dd2-045a-439a-93e1-695e5caeb1eb.png",
+      "original_file": "exec-0a737dd2-045a-439a-93e1-695e5caeb1eb.png",
+      "original_sha256": "af36c3ff9f2ad1acd5e9c917bf455ae65669d44ff46138d8c7317a0ccd54eb60",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-wooden-house-eva-b-g0119/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-wooden-house-eva-b-g0119.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-03-20",
+      "asset": "assets/img/ff55212eac9ec222.webp",
+      "sha256": "ff55212eac9ec2224ef884aeb7491631bfabcee20cf11b12a2a7b5c6918f120b",
+      "atlas_product_id": "recyCTqnOalHib0g1",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden House Eva D with Terrace",
+      "source_file": "exec-2e75031a-1b02-43f7-96a2-2be9a6bcd162.png",
+      "original_file": "exec-2e75031a-1b02-43f7-96a2-2be9a6bcd162.png",
+      "original_sha256": "2fc8d91567e76fd52998b34e49e679d76911ccdf6347befee980a5826d7cdec5",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-terrace-eva-d-g0151/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-terrace-eva-d-g0151.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    }
+  ]
+}
