@@ -1,0 +1,1018 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-11",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Fifty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 4a56dc21c96b0d4254110c276de5f9d2c3eb8358c04629074280321b5ba9a1e0; frozen candidate manifest SHA-256 79c10896cfe076619a8d5ec7b726984f9c6385aa5b3fb3dc677d576433e33567. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 23:42:26 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 50 images\u201d in reply to the question: \u201cApprove publication of the exact 50 illustrations in Garden Rooms Batch 11 (including the three clearly labelled Dingle design-family variants and the representative Loghouse finishes), through the normal protected release?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-11-01",
+      "asset": "assets/img/029576bfbede4390.webp",
+      "sha256": "029576bfbede4390faa1c7e30def1139b73daac69107e754bfa8dfe843bbaa53",
+      "atlas_product_id": "recc8L2y90pwVkaSd",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "Carroz",
+      "source_file": "exec-c472d189-a7de-422c-81f2-3ffb6e9b0e97.png",
+      "original_file": "exec-c472d189-a7de-422c-81f2-3ffb6e9b0e97.png",
+      "original_sha256": "1a1f0e0309175904f5ee78466d750b03d324c8048a34bded129ef48b8b915e0a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.lasita.com/products/carroz; https://media.voog.com/0000/0038/2195/files/311eb454-ef70-4f99-a93b-1951aca87821; https://media.voog.com/0000/0038/2195/photos/Carroz_block.jpg; https://media.voog.com/0000/0038/2195/photos/Carroz%20Groundplan_block.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact Carroz manufacturer primary exterior, natural timber render and plan show front 456 cm \u00d7 depth 360 cm, two rooms, separate single store door and double main room door with stacked glazing, narrow right end window. Natural unpainted option depicted. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing blank published URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-02",
+      "asset": "assets/img/c808269fd0c867a4.webp",
+      "sha256": "c808269fd0c867a4122e10d12f40f9b48b5c2adf75f2e2c9cab682b55617f446",
+      "atlas_product_id": "reckmUiP9cOyZqvWX",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "Domeo 10",
+      "source_file": "exec-2edc57fe-8021-4471-a81b-b80d0585a836.png",
+      "original_file": "exec-2edc57fe-8021-4471-a81b-b80d0585a836.png",
+      "original_sha256": "6c39bbfc7552d4f897405c7da6dd2c821d98af97d08296ea3b0dfd998a89cc60",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.lasita.com/products-gb/domeo-10; https://media.voog.com/0000/0038/2195/photos/Domeo_10_4k_0912_Natural_large.jpg; https://media.voog.com/0000/0038/2195/photos/Domeo_10_4k_0912_Natural_taustata_block.jpg; https://media.voog.com/0000/0038/2195/photos/7015741%20-%20Domeo%2010%20Groundplan_block.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Domeo 10 exact manufacturer render and footprint plan show 850\u00d7450 cm base, 400 cm left covered bay, 450 cm enclosed right room, deep flat roof, two adjacent broad glazed openings and dark slender posts. No extra enclosure or timber decking assertion. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing blank published URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-03",
+      "asset": "assets/img/62b4aeffaef01076.webp",
+      "sha256": "62b4aeffaef01076de464cbde555ccc21cd18bb82e0e1e19257f41edb2e06a3a",
+      "atlas_product_id": "recqlTeGlYmQPLEPc",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "Miami 2.0",
+      "source_file": "exec-55f31bac-9999-4d43-b88f-4bb2ffa442ba.png",
+      "original_file": "exec-55f31bac-9999-4d43-b88f-4bb2ffa442ba.png",
+      "original_sha256": "35a1cb70e6437c4fcdbefac121e00b4d86a9e74e4671cae77f517f2bbe556b09",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lasita.com/abri-de-jardin/miami-2-0; https://media.voog.com/0000/0038/2195/photos/Chaumont%20Groundplan_large.jpg; https://cdn.casando.de/assets/pim/images/x1280/e1c41920d882c44536e24a6c1633b0662f29b8974e8a687a25ffd55c7888330b/6800007100-lasita-maja-geraetehaus-miami-2-0-001.webp; https://cdn.casando.de/assets/pim/images/x1280/0d3b069c2f2026a7cbe7b3f891e055265e91e3697dec7b015b55fc56251d2601/6800007100-lasita-maja-geraetehaus-miami-2-0-002.webp; https://cdn.casando.de/assets/pim/images/x1280/3d74dab8678f057a5af0379213053a987f842f987a5817e567e4437f387bcb84/6800007100-lasita-maja-geraetehaus-miami-2-0-003.webp; https://www.casando.de/lasita-maja-gartenhaus-miami-2-0-6800007100-produkt/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Miami 2.0 exact French product page includes plan and 292\u00d7292 cm dimensions, shallow 4.5 degree roof, 149.4\u00d7185 cm double door; first-party exterior absent. Exact named Casando model 6800007100 exterior and natural-render confirms same plan and three broad stacked rectangular panes on each door leaf, distinct from Sacramento. No supplier photo used. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing blank published URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-04",
+      "asset": "assets/img/89f9802d74effd41.webp",
+      "sha256": "89f9802d74effd41a607f82019f939e6a6cf2ed382f31561ce99a80c03b97eb1",
+      "atlas_product_id": "recP919wrvdMWbonl",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "New Orleans",
+      "source_file": "exec-3eb8bb99-dbef-4cc7-947f-afbfde7b86e5.png",
+      "original_file": "exec-3eb8bb99-dbef-4cc7-947f-afbfde7b86e5.png",
+      "original_sha256": "672ae6ef9e25398b294df4f4dfe9a4c41f49171073cc46ef82aceee430694619",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.lasita.com/products/new-orleans; https://media.voog.com/0000/0038/2195/photos/2848250003_Olenka.jpg; https://media.voog.com/0000/0038/2195/photos/2848250_Olenka_w.png; https://media.voog.com/0000/0038/2195/photos/2848250%20-%20Olenka%20Groundplan.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "New Orleans exact exterior render and plan show 710\u00d7330 cm shallow pent roof, 330 cm enclosed left room with double stacked glazed doors and 380 cm open covered right bay, solid rear. Grey/white documented possible finish, no furniture claim. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing blank published URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-05",
+      "asset": "assets/img/39885b13cc46cbc6.webp",
+      "sha256": "39885b13cc46cbc666706da2ed78ed56a41b5edd7b79b68b4d5edba883334e08",
+      "atlas_product_id": "rec5GQJc6JkQnKEQb",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "New York",
+      "source_file": "exec-fc41456d-e971-490a-a5a5-7df05cf97db7.png",
+      "original_file": "exec-fc41456d-e971-490a-a5a5-7df05cf97db7.png",
+      "original_sha256": "5168219151f504bdfca6da3066aa8e038735c571b53660c6c644be24011d571b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.lasita.com/products/new-york; https://media.voog.com/0000/0038/2195/photos/3418950004_Maribel.jpg; https://media.voog.com/0000/0038/2195/photos/3418950_Maribel_w.png; https://media.voog.com/0000/0038/2195/photos/3418950%20-%20Maribel%20Groundplan.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "New York exact exterior and plan show 680\u00d7300 cm base, gable apex roof, left 300 cm enclosed room with half-glazed multi-pane double door and right open 380 cm covered lounge bay, no other windows; no inference from implausible roof-angle field. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing blank published URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-06",
+      "asset": "assets/img/3e49248854c5b680.webp",
+      "sha256": "3e49248854c5b680a0a70980568cda30fdb8628f98184211ec3453af17364f04",
+      "atlas_product_id": "recCHp7HhaDdDm2dG",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "Orinoco",
+      "source_file": "exec-f8ba681b-c0c3-46d9-9e3e-d4749d5bd134.png",
+      "original_file": "exec-f8ba681b-c0c3-46d9-9e3e-d4749d5bd134.png",
+      "original_sha256": "181df3d2f6468882903491a07c95017a39eb01ab02037b4133ffb445c20ad891",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.lasita.com/products/orinoco; https://media.voog.com/0000/0038/2195/photos/702741_Orinoco_4k_0508.jpg; https://media.voog.com/0000/0038/2195/photos/702741_Orinoco_4k_0508_w.jpg; https://media.voog.com/0000/0038/2195/photos/702741-Orinoco-KJ.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Orinoco exact exterior and plan show 750\u00d7500 cm overall L-shape, left roofed wing open at front, perpendicular gables, enclosed right wing projecting forward, a narrow door into veranda, square window and double glazed doors on forward end. No fittings implied. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing blank published URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-07",
+      "asset": "assets/img/51bde1cb209f02c7.webp",
+      "sha256": "51bde1cb209f02c71c830ff698212b2b0a02e1fcb7b9652ae87f2a950a4fe188",
+      "atlas_product_id": "recqSEwvfVhTRbzBn",
+      "collection": "rooms",
+      "organisation": "Lasita Maja",
+      "product": "Sacramento",
+      "source_file": "exec-48cb4932-5f61-46df-8ac4-a37414ffb156.png",
+      "original_file": "exec-48cb4932-5f61-46df-8ac4-a37414ffb156.png",
+      "original_sha256": "b5c436fafdc91804d64259e88854160013874a22a65a429f7890a653298c4ad6",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.lasita.com/products/sacramento; https://media.voog.com/0000/0038/2195/photos/2822899_Sacramento_Lightgrey_large.jpg; https://media.voog.com/0000/0038/2195/photos/Sacramento_block.jpg; https://media.voog.com/0000/0038/2195/photos/Sacramento%20Groundplan_large.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Sacramento exact manufacturer exterior and natural render/plan show 292\u00d7292 cm near-square compact pent shed, one double timber door with narrow single tall glass strip per leaf, plain side walls, light grey with white fascia/door possible. Distinct from Miami 2.0 despite equal footprint. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing blank published URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-08",
+      "asset": "assets/img/91bcff6e07c8c0ad.webp",
+      "sha256": "91bcff6e07c8c0ad8f81238e0ec3c99c7b634b15ee86ecd72de872c162fb0410",
+      "atlas_product_id": "recYXzu6v4toDzUMF",
+      "collection": "rooms",
+      "organisation": "Irish Log Cabins",
+      "product": "Irish Log Cabins \u2014 Dingle Log Cabin 5m x 3m",
+      "source_file": "exec-3a88a46c-02ef-4fd8-ab17-4d40d7c5865c.png",
+      "original_file": "exec-3a88a46c-02ef-4fd8-ab17-4d40d7c5865c.png",
+      "original_sha256": "6973a2982e0f5ce30a37caac6883134160f306be0ca6f17fb2b65a4c82aa69ea",
+      "visible_caption": "AI concept illustration of the documented Dingle design family at the listed nominal size. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.irishlogcabins.ie/cabins/our-design-log-homes/dingle-log-cabin-5m-x-3m; https://www.irishlogcabins.ie/media/com_eshop/products/resized/Kilkenny-log-cabin-2020-1536x810%20Copy%20Copy-max-750x600.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "ECK117 5\u00d73, ECK118 5\u00d74, ECK119 6\u00d74 each exact first-party page names distinct SKU, nominal size, spruce 44mm logs, double doors and three-quarter-length windows. The named exterior on each page is identical RGB, with copied Kilkenny filename; this verifies a shared Dingle design family only, not a measured variant elevation. Illustrated nominal 5\u00d73 proportion with gable roof, central paired door, one window each side, solid end. Explicit family caption. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-09",
+      "asset": "assets/img/8e4e39b42fe1c2d2.webp",
+      "sha256": "8e4e39b42fe1c2d2c3e2bf7012cbbf169b8d765755a9c90bcb83a954af093fa7",
+      "atlas_product_id": "rec4dBfSJaa42sAfS",
+      "collection": "rooms",
+      "organisation": "Irish Log Cabins",
+      "product": "Irish Log Cabins \u2014 Dingle Log Cabin 5m x 4m",
+      "source_file": "exec-04a4e27f-deda-4768-8f83-31f014203506.png",
+      "original_file": "exec-04a4e27f-deda-4768-8f83-31f014203506.png",
+      "original_sha256": "0e9efe304d83f9e15c1a3e8214ad2cf02a494ae1023c74a9b5f678bbbfa68260",
+      "visible_caption": "AI concept illustration of the documented Dingle design family at the listed nominal size. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.irishlogcabins.ie/cabins/regular-garden-room/dingle-log-cabin-5m-x-4m; https://www.irishlogcabins.ie/media/com_eshop/products/resized/Kilkenny-log-cabin-2020-1536x810%20Copy%20Copy%20Copy-max-750x600.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "ECK118 exact 5\u00d74 nominal size and other details from exact product page plus shared Dingle family render (identical RGB on the three product pages). Distinct independent illustration of 5\u00d74 deeper envelope, no measured elevation guarantee. Explicit family caption. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-10",
+      "asset": "assets/img/657c3920771561c4.webp",
+      "sha256": "657c3920771561c4843b385f9f5e6cd783a99845914a13adf1da703227053f1a",
+      "atlas_product_id": "reccrnXRZotxAmCgb",
+      "collection": "rooms",
+      "organisation": "Irish Log Cabins",
+      "product": "Irish Log Cabins \u2014 Dingle Log Cabin 6m x 4m",
+      "source_file": "exec-ce02b62f-afa1-4c40-97a1-70a300dd62e9.png",
+      "original_file": "exec-ce02b62f-afa1-4c40-97a1-70a300dd62e9.png",
+      "original_sha256": "e8fc89b7e05f650916edd748d7b5f94b579c47ddcaa762994d9d0567a77ebf1f",
+      "visible_caption": "AI concept illustration of the documented Dingle design family at the listed nominal size. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.irishlogcabins.ie/cabins/regular-garden-room/dingle-log-cabin-6m-x-4m; https://www.irishlogcabins.ie/media/com_eshop/products/resized/Kilkenny-log-cabin-2020-1536x810%20Copy%20Copy%20Copy%20Copy-max-750x600.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "ECK119 exact 6\u00d74 nominal size and other details from exact product page plus shared Dingle family render (identical RGB on the three product pages). Distinct independent illustration of wider 6\u00d74 envelope, no measured elevation guarantee. Explicit family caption. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-11",
+      "asset": "assets/img/08b28e4edb9d22df.webp",
+      "sha256": "08b28e4edb9d22df93ac6ce41e7bb2b7843323b808968bde89476787c0ed5836",
+      "atlas_product_id": "rec8tUc1TgnwE7bPd",
+      "collection": "rooms",
+      "organisation": "Irish Log Cabins",
+      "product": "Irish Log Cabins \u2014 Achill Log Cabin A 5m x 3m",
+      "source_file": "exec-4edf081d-452e-468c-b78b-285819324d50.png",
+      "original_file": "exec-4edf081d-452e-468c-b78b-285819324d50.png",
+      "original_sha256": "9c588005704a63653a7ed21e35392dbdc67c55a8bc8eb2c54ec4e8dd44ba2e1f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.irishlogcabins.ie/cabins/regular-garden-room/achill-log-cabin-a-5m-x-3m; https://www.irishlogcabins.ie/media/com_eshop/products/resized/portlouise-5x3m-1536x941-max-750x600.png; https://www.irishlogcabins.ie/media/com_eshop/products/resized/portlouise-5x3-1-1536x999-max-750x600.png; https://www.irishlogcabins.ie/media/com_eshop/products/resized/portlouise-5x3-2-1536x1103-max-750x600.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "ECP107 Achill A exact first-party three views including exterior, isometric and floor plan 5000\u00d73000, two 710mm narrow three-quarter windows and 1610mm double entry. Pent roof with generous front overhang and exposed rafters, solid return. Separate from Dingle apex roof and no optional built/insulated package implied. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-12",
+      "asset": "assets/img/bec09789c87facd6.webp",
+      "sha256": "bec09789c87facd6d3aa8bfbb4bc54fec714db9762a1e174542417c64dd3ec3f",
+      "atlas_product_id": "reczbwzic42zd7twf",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 9.2m \u00d7 4.4m \u2014 Thermowood finish",
+      "source_file": "exec-8e167e45-461a-4302-aac0-e3d2534723e1.png",
+      "original_file": "exec-8e167e45-461a-4302-aac0-e3d2534723e1.png",
+      "original_sha256": "88613c804f6c5ef1551c55ec9beda731dc7096751a5623eb69d6a05ffd0ddbbc",
+      "visible_caption": "AI concept illustration of one possible Thermowood configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-9-2m-x-4-4m/; https://dlvnjk3a1hoj2.cloudfront.net/gli/www.loghouse.ie/thumbnail/https_www_loghouse_ie_wp_content_uploads_2023_08_ECO_GARDEN_ROOM_9_2m_x_4_4m_Front_View_jpg.jpg; https://dlvnjk3a1hoj2.cloudfront.net/product/hr7lg/eco-garden-room-9-2m-x-4-4m",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 9.2\u00d74.4 product manufacturer indexed description confirms canopy, grey uPVC and Thermowood/External Rendering selectable finishes. Current primary direct GET 403; independent exact named GetLocal product listing mirrors first-party exact front thumbnail (ECO GARDEN ROOM 9 2m x 4 4m Front View) and text, visually shows left open canopy on one post, right enclosed box, three narrow windows and double door at far right, flat-looking roof. Illustrated documented thermowood finish, no measured dimensions or installation claim. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-13",
+      "asset": "assets/img/7b51315c17f444dc.webp",
+      "sha256": "7b51315c17f444dcf60fb83f8c8a31d4ddf7477ac565e3686772cf960c2b2330",
+      "atlas_product_id": "recODrrEjdVVhjlIF",
+      "collection": "rooms",
+      "organisation": "Loghouse",
+      "product": "ECO Garden Room 9.2m \u00d7 4.4m \u2014 External Rendering finish",
+      "source_file": "exec-251169a3-0696-4b43-9cc0-c87f215fe535.png",
+      "original_file": "exec-251169a3-0696-4b43-9cc0-c87f215fe535.png",
+      "original_sha256": "8b82d4e28a9dbf0b8417f24c7ed5a6c292b12ea23827a8a8cad1d72e617f2d8d",
+      "visible_caption": "AI concept illustration of one possible external rendered finish. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.loghouse.ie/product/eco-garden-room-9-2m-x-4-4m/; https://dlvnjk3a1hoj2.cloudfront.net/gli/www.loghouse.ie/thumbnail/https_www_loghouse_ie_wp_content_uploads_2023_08_ECO_GARDEN_ROOM_9_2m_x_4_4m_Front_View_jpg.jpg; https://dlvnjk3a1hoj2.cloudfront.net/product/hr7lg/eco-garden-room-9-2m-x-4-4m",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Same exact 9.2\u00d74.4 model and front-view evidence; source explicitly lists selectable external rendering finish. The exact rendered exterior photo is not available; neutral off-white rendered wall colour is an illustrative possible finish, not a quoted actual colour. Retained same verified canopy/three narrow windows/paired grey uPVC door geometry. Distinct asset and caption identify possible rendered finish. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-14",
+      "asset": "assets/img/a49ec9bcbb3019b3.webp",
+      "sha256": "a49ec9bcbb3019b3d32c2ba900ac37353940feffccf9800b77276b727ca60b1f",
+      "atlas_product_id": "recpvyuLmexYLqi7p",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Summer House Costa A",
+      "source_file": "exec-3a21617d-2820-4f92-9af8-eea496b593be.png",
+      "original_file": "exec-3a21617d-2820-4f92-9af8-eea496b593be.png",
+      "original_sha256": "9069841c5d189c74845536bebd9d572a6bda7de7ed02409d49fb12a4090232db",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-summer-house-costa-a-g0259/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-costa-a-g0259.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-costa-a-g0259-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-costa-a-g0259-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0259-costa-a-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0259 exact exterior views and ground plan show near square 498\u00d7498 cm spruce log room with shallow apex roof, modest full-front canopy two diagonal-braced posts, central glazed double door and tall narrow windows. Regenerated to correct roof and glazing. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-15",
+      "asset": "assets/img/d5b46a476f88cf2d.webp",
+      "sha256": "d5b46a476f88cf2dea5d53ce910fdd58d804fc859c0584eaaf4630fea8125990",
+      "atlas_product_id": "recrFFekZa6jNZsKe",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Summer House Franz with Porch",
+      "source_file": "exec-7802e812-1462-4f4f-a47e-a88ab88d6c45.png",
+      "original_file": "exec-7802e812-1462-4f4f-a47e-a88ab88d6c45.png",
+      "original_sha256": "cb66ac8eba42e8d416f800560ea19d20836c83cc25bec1e5edf6a0b9a3d44843",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-summer-house-with-porch-franz-g0098/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-franz-g0098-01.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-franz-g0098-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-franz-g0098-03.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-franz-g0098-04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0098 exact front/side and isometric/plan show 428\u00d7558 cm log cabin, gable-end extended porch with open horizontal railings and posts, central paired part-glazed entrance, side casement. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-16",
+      "asset": "assets/img/6756e372e952441a.webp",
+      "sha256": "6756e372e952441a4c4aa19f52558ade903d5367c385109e6a77ae6cda80803c",
+      "atlas_product_id": "recJrM9Ubx8WyWXCS",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Summer House Malaga 1",
+      "source_file": "exec-e77ee33c-b057-4310-a67d-c058ec3e0806.png",
+      "original_file": "exec-e77ee33c-b057-4310-a67d-c058ec3e0806.png",
+      "original_sha256": "79ebf187cf643cc9b3567d364e27558356fc969faeb90ab3c26b0cbfe56f4032",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-summer-house-malaga-1-g0240/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-log-cabin-malaga1-g0240-01.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-log-cabin-malaga1-g0240-03.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-log-cabin-malaga1-g0240-05.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-log-cabin-malaga1-g0240-08.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0240 exact exterior and isometric (SKU G0240) show broad 698\u00d7398 cm apex cabin with three tall separate glazed front openings across main room and recessed right roofed porch with separate entrance and small side window. Regenerated to correct three panels. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-17",
+      "asset": "assets/img/f829aecf89cca359.webp",
+      "sha256": "f829aecf89cca359cdcd46b750796228976060691c32187d636f9393efec63a0",
+      "atlas_product_id": "recXnoELVoiRNfgzR",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Summer House Sophia with Veranda",
+      "source_file": "exec-2c06ac47-5fd4-4f33-834a-75735de315af.png",
+      "original_file": "exec-2c06ac47-5fd4-4f33-834a-75735de315af.png",
+      "original_sha256": "ad1d945401cd5b5fe57112be763913b90d05c306cf975ee6ee2050d6ac3ee43b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-summer-house-with-veranda-sophia-g0105/; https://summerhouse24.ie/wp-content/uploads/2024/06/g0105-sophia-with-terrace-1-uk-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/g0105-sophia-with-terrace-2-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/g0105-sophia-with-terrace-1-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0105 exact exterior views show 778\u00d7328 cm listed dimensions, low pitched full-width roof over open left covered veranda with solid rear timber and posts, right enclosed room and timber double entry and tall side/front narrow glazing. Background house roof not part of building. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-18",
+      "asset": "assets/img/597940c453b59290.webp",
+      "sha256": "597940c453b592904ae421dc01c03eda9ea13547912d9feb46a847c2e8637cf2",
+      "atlas_product_id": "recFbjneFCeQ95d9U",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Summer House Studio XL",
+      "source_file": "exec-39ac9ec2-c79b-4ea4-8b41-46be12e4e621.png",
+      "original_file": "exec-39ac9ec2-c79b-4ea4-8b41-46be12e4e621.png",
+      "original_sha256": "3b5f3493e5d94645852ad6ef07499cd3b601704103144fd9f5c2e4e030d273b7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-summer-house-studio-xl-g0253/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-studio-xl-g0253.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-studio-xl-g0253-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-studio-xl-g0253-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0253-hansa-studio-xl-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0253 exact exterior perspectives and plan show 577\u00d7502 cm low apex structure, full-front veranda on posts including open left bay and right enclosed room; double timber entry and tall narrow windows. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-19",
+      "asset": "assets/img/1ef07731391c034b.webp",
+      "sha256": "1ef07731391c034b3222f9fc8d28d89ed30faa55fc980cb5ac2c7b122372e424",
+      "atlas_product_id": "rec4j76czA6CK2y75",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Golf Simulator Cabin Ibiza",
+      "source_file": "exec-044d68b1-e188-43e9-9879-b583dc4f9d73.png",
+      "original_file": "exec-044d68b1-e188-43e9-9879-b583dc4f9d73.png",
+      "original_sha256": "829e65ebfd0ba504aaf7865692dc17be6d79481449942fd354599387fe2f296e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/golf-simulator-cabin-ibiza-g0410/; https://summerhouse24.ie/wp-content/uploads/2026/03/golf-simulator-cabin-ibiza-g0410-01.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/golf-simulator-cabin-ibiza-g0410-02.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/golf-simulator-cabin-ibiza-g0410-03.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/golf-simulator-cabin-ibiza-g0410-04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0410 exact exterior perspectives show 920\u00d7410 cm tall pent golf simulator room, broad two-group aluminium sliding door arrangement across long wall with solid left section and adjacent end glazing; high solid timber header. No equipment claim. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-20",
+      "asset": "assets/img/cd5d4747739b0117.webp",
+      "sha256": "cd5d4747739b011749c5ba0d52c78973e9dc6b48791a2afe9bf281d0b36ad76c",
+      "atlas_product_id": "recdqMIoZCYMeRVgw",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Golf Simulator Garden Room Sim 5",
+      "source_file": "exec-41303f39-af9f-4e15-98a3-4d847f0ce1b9.png",
+      "original_file": "exec-41303f39-af9f-4e15-98a3-4d847f0ce1b9.png",
+      "original_sha256": "e173cb851b800f5e2f2a67c532eceb89f1e448f2ce04c6968b9a79c7c7e6636f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-golf-sim-5-g0398/; https://summerhouse24.ie/wp-content/uploads/2024/10/golf-simulator-room-5-G0398-01.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/golf-simulator-room-5-G0398-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/golf-simulator-room-5-G0398-03.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/golf-simulator-room-5-G0398-04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0398 exact alternate views show 640\u00d7490 cm tall pent room, two adjacent aluminium sliding glazed openings low in wall and ample high timber. 405cm listed height, not a dimension guarantee. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-21",
+      "asset": "assets/img/913d93f2ceab5127.webp",
+      "sha256": "913d93f2ceab51272cbfc93f4672d07880e8cf79302c34fad5b748b5347ea4c3",
+      "atlas_product_id": "recAtLJPMIqn2fXMJ",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Corner Summer House Hansa Deluxe A",
+      "source_file": "exec-d197e5ee-ae05-45ea-8b48-e2bbc239109a.png",
+      "original_file": "exec-d197e5ee-ae05-45ea-8b48-e2bbc239109a.png",
+      "original_sha256": "4a6d70bf1143ae4b4eca9dbfcf5e705dfa3c50cdeecace16f144de6ef9a80356",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/large-corner-summer-house-deluxe-a-g0200/; https://summerhouse24.ie/wp-content/uploads/2024/06/large-corner-summer-house-deluxe-a-g0200.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-corner-summer-house-deluxe-a-g0200-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-corner-summer-house-deluxe-a-g0200-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0200-hansa-corner-deluxe-a-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0200 exact exterior and plan/isometric show L-shaped large corner room with flat squared fascia, roofed open left veranda, enclosed right wing and separate narrow window/single door/side glazing; distinct from gabled Hansa Deluxe B. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-22",
+      "asset": "assets/img/f6b82f3baf02d89e.webp",
+      "sha256": "f6b82f3baf02d89e465cefc4e2837343a9d199fce0a5f19daa139afe235b9442",
+      "atlas_product_id": "reccpfjXSuc2gt9vi",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Garden House Bruno 1 with Sleeping Loft",
+      "source_file": "exec-b227db24-6c44-48fe-8671-7cc201adcb0e.png",
+      "original_file": "exec-b227db24-6c44-48fe-8671-7cc201adcb0e.png",
+      "original_sha256": "95cc41824c18127f4f06829ae58c0d7d40218352df12f936061dff4e1b47643e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-loft-bruno-1-g0374/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-1-g0374.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-1-g0374-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-1-g0374-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-1-g0374-7.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0374 exact exterior/plan shows 497\u00d7395 cm high two-level loft cabin with tiny three horizontal clerestory openings over three front ground-level tall openings, short gable window, shallow apex. No installed loft use guarantee. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-23",
+      "asset": "assets/img/de53b0d3ec42215a.webp",
+      "sha256": "de53b0d3ec42215a8f76ccc98a752c570dae85ae0e3c354d70b4eb649aaa4b6a",
+      "atlas_product_id": "recmRlTbKXL0c4FAf",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Garden Office Room Ian A",
+      "source_file": "exec-fc783832-08e8-49d8-ac6d-f0853dc3acc5.png",
+      "original_file": "exec-fc783832-08e8-49d8-ac6d-f0853dc3acc5.png",
+      "original_sha256": "302d0204d3828e2eaa9d19ac3b44c7002d9d18ecab99d90b052a21a3320fc87a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-room-ian-a-g0170/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-room-ian-a-g0170.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-room-ian-a-g0170-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0170 exact exterior image and interior view show 478\u00d7388 cm flat-roof cabin with timber framed multipane double doors and front paired casement windows plus side casement, natural spruce, not contemporary full-height glass. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-24",
+      "asset": "assets/img/11fd112aed207bd6.webp",
+      "sha256": "11fd112aed207bd6f1b683e3e0105f5a5019eabad3189257414caafcc5bd7fb7",
+      "atlas_product_id": "recbfj9EpBAQJVojj",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Garden Room Snooker XL 1",
+      "source_file": "exec-794f9eb4-dc27-44f5-aa91-8b32075cfbba.png",
+      "original_file": "exec-794f9eb4-dc27-44f5-aa91-8b32075cfbba.png",
+      "original_sha256": "2320bf7639c458d8b444570fab6b033e9c0aef27cf362c8503447e356ef9957e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/large-garden-room-snooker-xl-1-g0300/; https://summerhouse24.ie/wp-content/uploads/2024/06/large-garden-room-snooker-xl-1-g0300.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-garden-room-snooker-xl-1-g0300-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-garden-room-snooker-xl-1-g0300-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0300-snooker-xl-i-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0300 exact exterior alternate views and floor plan show 798\u00d7562 cm low broad flat-roof room, two-leaf timber glazed door on left with four separate tall windows across remaining front, plain short end. Regenerated to avoid extra window. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-25",
+      "asset": "assets/img/2e79701a776f1ed6.webp",
+      "sha256": "2e79701a776f1ed687ab13bedceedfe5ab285036ab4576660ba3c39648ac3891",
+      "atlas_product_id": "recY4qougMHHxJ2BX",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Modern Garden Room Rebeka",
+      "source_file": "exec-c5f988ec-0ba6-4b46-a55f-42b8c233e2d1.png",
+      "original_file": "exec-c5f988ec-0ba6-4b46-a55f-42b8c233e2d1.png",
+      "original_sha256": "c01dff56be4248573c5969ff751110053457adc76aa59778f47e1b8735b23b44",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/large-modern-garden-room-rebeka-g0394/; https://summerhouse24.ie/wp-content/uploads/2024/06/large-modern-garden-room-rebeka-g0394.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-modern-garden-room-rebeka-g0394-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-modern-garden-room-rebeka-g0394-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-modern-garden-room-rebeka-g0394-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0394 exact exterior/alternate and top-down view show 863\u00d7385 cm elongated flat box, paired 3.63m black aluminium sliding groups split by natural wood center pier, solid timber returns. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-26",
+      "asset": "assets/img/bde9b16aabc23775.webp",
+      "sha256": "bde9b16aabc2377551862dc719df303ae1e40e7de69f634e74d1e6807828f4ec",
+      "atlas_product_id": "recPf1sgAK27FBATY",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Garden House Hansa Lounge",
+      "source_file": "exec-cacbed41-f4e2-4546-ac36-1fb829288778.png",
+      "original_file": "exec-cacbed41-f4e2-4546-ac36-1fb829288778.png",
+      "original_sha256": "e1b2f7e8772a5df9b18004efc67f2a264d9b2c6fe8743e8ca6b58940f387ab96",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-garden-house-hansa-lounge-g0100/; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-house-hansa-lounge-g0100.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-house-hansa-lounge-g0100-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-house-hansa-lounge-g0100-2.jpeg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0100-hansa-lounge-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0100 exact named official exterior alternate views and floor plan show 497cm frontage low box fascia, left sheltered veranda, right timber glazed double entry flanked by tall narrow windows. Natural finish. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-27",
+      "asset": "assets/img/7a4aa4e09c85245e.webp",
+      "sha256": "7a4aa4e09c85245ed9bc3df39b84c95d75e62a8b3e59110667f6cdc01be2949b",
+      "atlas_product_id": "rec0IMBwT7pLSTX7s",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Garden House Hansa Lounge XL",
+      "source_file": "exec-789cc13f-902e-41e2-af2e-5d7f3649d3b2.png",
+      "original_file": "exec-789cc13f-902e-41e2-af2e-5d7f3649d3b2.png",
+      "original_sha256": "fefc8727cc9cbc5d58e7db14f954171c58a08109dac81df872b497cfced9362d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-garden-house-hansa-lounge-xl-g0101/; https://summerhouse24.ie/wp-content/uploads/2024/06/g0101-hansa-lounge-xl.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/g0101-hansa-lounge-xl-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0101-hansa-lounge-xl-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0101-hansa-lounge-xl-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0101 exact named official exterior, floor plan and isometric demonstrate 592cm wide larger lounge, open left porch, right enclosed cabin with double glazed entry and narrow windows, thick squared low roof. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-28",
+      "asset": "assets/img/fb42904d556f94a9.webp",
+      "sha256": "fb42904d556f94a9551b73a10b9ff1033521d155fe29a0465ff439ffdd560709",
+      "atlas_product_id": "recBJkV2lgaMdBYAj",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Garden Room Clara",
+      "source_file": "exec-b1b4e7d5-082e-4113-b995-35368f579150.png",
+      "original_file": "exec-b1b4e7d5-082e-4113-b995-35368f579150.png",
+      "original_sha256": "68eb25826bc77eb7da18e203e7bab383da069218c0b9e72fb35fede16df11f97",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-garden-room-clara-g0417/; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-house-clara-g0417-01.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-house-clara-g0417-02.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-house-clara-g0417-03.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-house-clara-g0417-04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0417 exact source alternate exteriors show 477cm broad slim raised pent roof with exposed rafters, black full-height glazed left/front corner and solid right return; charcoal is one supplier-shown finish. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-29",
+      "asset": "assets/img/fc0a2433fc7b5746.webp",
+      "sha256": "fc0a2433fc7b57466af31cbdc1d33eb5bc562db91c103d7bf8dd1555a72c15c1",
+      "atlas_product_id": "rec1wl0WdZT3fqtYU",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Garden Room Elias XL with Veranda",
+      "source_file": "exec-53c0642e-5b00-4d84-a94b-bac5708e1595.png",
+      "original_file": "exec-53c0642e-5b00-4d84-a94b-bac5708e1595.png",
+      "original_sha256": "f3b54a471ef684273a1e3619d371648eb3b16675b365e23b6eddd90901422c0f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-garden-room-with-veranda-elias-xl-g0327/; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-with-veranda-elias-xl-g0327.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-with-veranda-elias-xl-g0327-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-with-veranda-elias-xl-g0327-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0327 exact alternate exteriors and top-down view show 657cm wide pavilion, glazed timber framed left room and open right roofed veranda with horizontal slatted screens. Larger XL version, natural finish. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-30",
+      "asset": "assets/img/70410c9940972f7c.webp",
+      "sha256": "70410c9940972f7c6c39b0c0b9a8790e9a8ed95f56e550f77cbde58372d356a5",
+      "atlas_product_id": "recriVSJZvTvJCC3N",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Garden Room Elias with Veranda",
+      "source_file": "exec-b77e2797-db41-4d52-a80f-ae34e168a141.png",
+      "original_file": "exec-b77e2797-db41-4d52-a80f-ae34e168a141.png",
+      "original_sha256": "28ebddf6a1ed05a0fae011704bb34fdcced03da48db0ec6b41249228eda600b9",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-veranda-elias-g0326/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-veranda-elias-g0326.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-veranda-elias-g0326-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-veranda-elias-g0326-3.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-veranda-elias-g0326-4.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0326 exact exterior three views and top-down show narrower 567cm pavilion, glazed left room divided by timber lower horizontal transoms, open right roofed veranda with horizontal slatted screens. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-31",
+      "asset": "assets/img/9f16a2036e1c026a.webp",
+      "sha256": "9f16a2036e1c026a45cd0fe55339ce78eb32d30f3abfe75b07537545d6a10fea",
+      "atlas_product_id": "recMzNDRbqdvQzU3l",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Garden Room Grace",
+      "source_file": "exec-8380a01d-5902-4a96-a4a1-c99179b82b06.png",
+      "original_file": "exec-8380a01d-5902-4a96-a4a1-c99179b82b06.png",
+      "original_sha256": "ae4cf96d16e5f1e5b898fabba435cbc15e29543c1f0916d24da62f272330ee6e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-garden-room-grace-g0369/; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-grace-g0369.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-grace-g0369-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-grace-g0369-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0369-garden-room-grace-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0369 exact exterior alternate views and floor plan show 783cm low flat log room, paired glazed door on left, three single narrow tall front windows and one narrow side window. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-32",
+      "asset": "assets/img/41fad16f909b5182.webp",
+      "sha256": "41fad16f909b5182413894ffd181f68305b21c329fb71dae3a13a53a4206df25",
+      "atlas_product_id": "recnT8CvqYEU89nBO",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Garden Room Luna",
+      "source_file": "exec-2b307ef6-0839-4fd9-ae06-7c520c3abe76.png",
+      "original_file": "exec-2b307ef6-0839-4fd9-ae06-7c520c3abe76.png",
+      "original_sha256": "b40453feb20a0b32c873aaa3c0495c8b44ae443c86fac84fd8c6d4f2d1032c67",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-luna-g0399/; https://summerhouse24.ie/wp-content/uploads/2024/10/modern-summer-house-luna-G0399-01-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/modern-summer-house-luna-G0399-03-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/modern-summer-house-luna-G0399-02-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/modern-summer-house-luna-G0399-04-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0399 exact exterior alternate views and plan show 740cm broad flat-roof unit, open left porch with solid rear timber, black sliding front glazed enclosed right room and side glazing at porch, solid timber right return. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-33",
+      "asset": "assets/img/bbe0bcd4e326494b.webp",
+      "sha256": "bbe0bcd4e326494b5023732a3b8d75ccdcbe0cdef33535a2776ec6935a69484b",
+      "atlas_product_id": "recCzU3zoDU8Kh3E5",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Summer House Arnold with Side Shed",
+      "source_file": "exec-a89a6f52-d4cf-463b-92c4-1ac537730848.png",
+      "original_file": "exec-a89a6f52-d4cf-463b-92c4-1ac537730848.png",
+      "original_sha256": "12c6723f5e2318f2cd8eab4be056bd99eaacfb6b4a29b043029e8b1c7801a680",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-summer-house-with-side-shed-arnold-g0391/; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-summer-house-with-side-shed-arnold-g0391.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-summer-house-with-side-shed-arnold-g0391-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-summer-house-with-side-shed-arnold-g0391-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-summer-house-with-side-shed-arnold-g0391-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0391 exact exterior alternate views and floor plan show 595cm low pent cabin, black glazed front and left corner return, separate right shed with solid door under shared continuous roof. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-34",
+      "asset": "assets/img/47e49683daf9230c.webp",
+      "sha256": "47e49683daf9230c5f717cb9ee1cfb1c5154037c308d00751e80ca49a75eea55",
+      "atlas_product_id": "recR72cgr3K378iBJ",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Summer House Hansa Lounge XXL with Shed",
+      "source_file": "exec-2663a3d9-f2dc-4c1c-b207-449c38e03367.png",
+      "original_file": "exec-2663a3d9-f2dc-4c1c-b207-449c38e03367.png",
+      "original_sha256": "23ee9ee4bef435ed84afa742edcfeda0203cbd9cb87f5365f6957116f830c610",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-shed-hansa-lounge-xxl-g0163/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-hansa-lounge-xxl-g0163.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-hansa-lounge-xxl-g0163-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-hansa-lounge-xxl-g0163-3.webp; https://summerhouse24.ie/wp-content/uploads/2025/10/g0163-hansa-lounge-xxl-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0163 exact exterior perspectives and plan show 784cm elongated flat-roof structure with separate left store solid timber door, middle glazed room with paired entrance and narrow side windows, open right covered porch. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-35",
+      "asset": "assets/img/ddec2871db4e6536.webp",
+      "sha256": "ddec2871db4e65368832bd14c07d19bf84361845ba87877443441a3ff8416fd7",
+      "atlas_product_id": "recMl4iXshSpnRiW7",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Modern Summer House Remo 1 with Veranda",
+      "source_file": "exec-4d462e61-0af1-4777-b086-9606728754ed.png",
+      "original_file": "exec-4d462e61-0af1-4777-b086-9606728754ed.png",
+      "original_sha256": "98c73cd80c754277793de4971651aac6344f6ea4783751953a6b3a67cf530b6e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-summer-house-with-veranda-remo-1-g0223/; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-summer-house-with-veranda-remo-1-g0223.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-summer-house-with-veranda-remo-1-g0223-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0223-remo-1-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0223-remo-1-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0223 exact alternate exterior and floor plan/isometric show 773cm wide low square-fascia timber cabin with L-shaped open covered veranda wrapping front and one end, central timber glazed door and windows, slender exterior posts. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-36",
+      "asset": "assets/img/aab7c1bc12dc5c71.webp",
+      "sha256": "aab7c1bc12dc5c712feb66df8a1a1183821780d96f6487159627bf7ff95a8950",
+      "atlas_product_id": "recJoiGxpDME4NpKs",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Outdoor Garden Room Eamon",
+      "source_file": "exec-31192364-3a14-43e8-9afe-4641ce4b5e4a.png",
+      "original_file": "exec-31192364-3a14-43e8-9afe-4641ce4b5e4a.png",
+      "original_sha256": "5cba184cb6b8e83af4e2940513c480e634126cb89b18e70bc824d678611edeeb",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/outdoor-garden-room-eamon-g0199/; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-eamon-g0199.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-eamon-g0199-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-eamon-g0199-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-eamon-g0199-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0199 exact three exterior perspectives show 573cm wide irregular traditional log cabin, projecting gable entrance attached to broad side gable, paired glazed timber entry and tall side/front narrow windows, dark roof. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-37",
+      "asset": "assets/img/99abb94d6462394f.webp",
+      "sha256": "99abb94d6462394fc60e53469e1a548f788e4f2d9348156fecce413f582efefe",
+      "atlas_product_id": "rectYErBjekO7S60e",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small Garden Office Avalon",
+      "source_file": "exec-159fa90d-8517-43d6-baff-c4796225b619.png",
+      "original_file": "exec-159fa90d-8517-43d6-baff-c4796225b619.png",
+      "original_sha256": "bdedbcf73343dedf1d938b9bbcc7ce83641d55420388507c261f4028d02d767a",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-avalon-g0397/; https://summerhouse24.ie/wp-content/uploads/2024/10/small-garden-office-avalon-g0397-01.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/small-garden-office-avalon-g0397-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/small-garden-office-avalon-g0397-03.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/small-garden-office-avalon-g0397-04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0397 exact alternate exteriors, interior and plan show 288cm very compact single-room pent roof office, central timber glazed door flanked by tall glazed panels, narrow window on side end, broad front overhang. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-38",
+      "asset": "assets/img/85c5b6ee6ea289cf.webp",
+      "sha256": "85c5b6ee6ea289cf14c6d02296e9666b094a6522cb93020b2dbac23baf476df5",
+      "atlas_product_id": "recELvKJfjXzAr9s8",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small Garden Office Hansa Lounge Mini",
+      "source_file": "exec-e0e86f82-c675-43cf-a706-ec8b3f0fbca2.png",
+      "original_file": "exec-e0e86f82-c675-43cf-a706-ec8b3f0fbca2.png",
+      "original_sha256": "25f29808439dce469127d573a3d586b296b10880e8b1a12868d3c06287951d47",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/small-garden-office-hansa-lounge-mini-g0174/; https://summerhouse24.ie/wp-content/uploads/2024/06/small-garden-office-hansa-lounge-mini-g0174.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0174-mini-hansa-lounge-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0174-mini-hansa-lounge-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0174 exact exterior, floor plan and isometric show 447cm compact lounge mini, squared flat fascia, narrow open left sheltered porch and small right enclosure with glazed paired door and tall narrow windows. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-39",
+      "asset": "assets/img/600b4a89049fcce5.webp",
+      "sha256": "600b4a89049fcce5d3824247c47b5a7f3f8763c30699e473e0cb2f687babab87",
+      "atlas_product_id": "recQMkJPkm4K51WWb",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small Garden Room Noah",
+      "source_file": "exec-b67d159c-525e-4a73-97b2-e8abcb04873e.png",
+      "original_file": "exec-b67d159c-525e-4a73-97b2-e8abcb04873e.png",
+      "original_sha256": "ab7ea98ca1e72f7ec9253d36febd6f12ddb5fe70c168051cbe1a1dfefd520b52",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-noah-g0325/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-noah-g0325.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-noah-g0325-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-noah-g0325-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-noah-g0325-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0325 exact exterior alternate finishes and top-down room plan show compact 288\u00d7288cm charcoal pent-roof pavilion with exposed rafters, timber glazing wrapping front/left corner, horizontal lower glazing transoms and solid side return. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-40",
+      "asset": "assets/img/80afce7df05c80f6.webp",
+      "sha256": "80afce7df05c80f66540411d5c419357e70d6bfe9240e337ab65651a9f4db802",
+      "atlas_product_id": "recoUUxGGtvWFcywn",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small Garden Room Remo 2 with Veranda",
+      "source_file": "exec-552f793a-7da8-4327-9b85-1ecc5959489d.png",
+      "original_file": "exec-552f793a-7da8-4327-9b85-1ecc5959489d.png",
+      "original_sha256": "eb07aa4555e41521f6d3847b6f5090ee825b9a38c487c925e6443d5cf0116699",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-veranda-remo-2-g0224/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-veranda-remo-2-g0224.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-veranda-remo-2-g0224-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0224 exact two first-party exterior perspectives show 408\u00d7498cm garden room with large deep front veranda, thick squared low roof fascia, two corner posts, recessed timber glazed double entry and windows. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-41",
+      "asset": "assets/img/3a15748519584063.webp",
+      "sha256": "3a15748519584063a8fefd65be975103b0ce9622f3e4ac32376fb7786aecbef1",
+      "atlas_product_id": "recpGXhZ31shUKDRF",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small Garden Room Remo 3 with Large Veranda",
+      "source_file": "exec-26b5f8fe-dbf4-441c-9925-e0c68498aac9.png",
+      "original_file": "exec-26b5f8fe-dbf4-441c-9925-e0c68498aac9.png",
+      "original_sha256": "b1c8d923b65e2c298b1277eba307ce9c8e5b8a5d1d05a1431e3006654e93ac86",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-large-veranda-remo-3-g0225/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-large-veranda-remo-3-g0225.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-large-veranda-remo-3-g0225-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0225 exact two exterior perspectives show 553\u00d7398cm squat summerhouse with broad squared flat roof fascia, small right recessed room and large covered left/front veranda with timber posts. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-42",
+      "asset": "assets/img/2f238f69933c151c.webp",
+      "sha256": "2f238f69933c151ca114ce9cb44a7b9920af463685cb6966aa88fdac382cd9e2",
+      "atlas_product_id": "recN0eyXwNoGQcVOe",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Spacious Summer House Roger with Veranda",
+      "source_file": "exec-880e51bc-1b76-45b9-9de3-dfa6dcf238f1.png",
+      "original_file": "exec-880e51bc-1b76-45b9-9de3-dfa6dcf238f1.png",
+      "original_sha256": "4792422463ba4105101c602dc7f025adb11436d6cc8e5ac711f02f36507e1b41",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/spacious-summer-house-with-veranda-roger-g0393/; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-summer-house-with-veranda-roger-g0393.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-summer-house-with-veranda-roger-g0393-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-summer-house-with-veranda-roger-g0393-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-summer-house-with-veranda-roger-g0393-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0393 exact exterior alternate perspectives and plan show 639\u00d7616cm broad square room with thick low roof fascia, corner glazed timber entry and long windows facing wraparound deck, shallow roof projection and posts. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-43",
+      "asset": "assets/img/93dd56d59be62e93.webp",
+      "sha256": "93dd56d59be62e931875cf13752f7918fa1c77b236ff25dd0d125668ac854e53",
+      "atlas_product_id": "recM7eVMG0vS0FGUe",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House Armin XL with Veranda",
+      "source_file": "exec-5688bdc9-41f3-44ac-8100-f0588789fee2.png",
+      "original_file": "exec-5688bdc9-41f3-44ac-8100-f0588789fee2.png",
+      "original_sha256": "9565ba8722e9f48145076bb3763cb365e922bd266d940e84fae7f53d3970a7f3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-veranda-armin-xl-g0020/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-veranda-armin-xl-g0020.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-veranda-armin-xl-g0020-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-veranda-armin-xl-g0020-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0020-armin-xl-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0020 exact exterior perspectives, top-down and floor plan show 512\u00d7769cm traditional deep log cabin with projecting front gable veranda, posts, small decorative gable feature, low cutout rails and short rectangular windows beside paired doors. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-44",
+      "asset": "assets/img/550c783a557d22e4.webp",
+      "sha256": "550c783a557d22e4c46661648b7e33e83d9f504c4175fc2a49c0d2fe4034638a",
+      "atlas_product_id": "recks5ktWZQGQ26e4",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House Arthur with Large Canopy",
+      "source_file": "exec-64fa304e-8013-4688-9534-c5eaa98f7e58.png",
+      "original_file": "exec-64fa304e-8013-4688-9534-c5eaa98f7e58.png",
+      "original_sha256": "f0a61f6651c1051cbdfc80e5d7aa8b899727e4630ae7a0469b689c1ec1446198",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-large-canopy-arthur-g0385/; https://summerhouse24.ie/wp-content/uploads/2024/06/timber-carport-with-shed-arthur-g0080-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0385 exact named official product primary exterior shows 678\u00d7328cm traditional apex shelter, small left closed room with paired timber glazed entry, large right open canopy with solid rear timber and two posts. Other visuals not assumed. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-45",
+      "asset": "assets/img/b115f953ca4b3f73.webp",
+      "sha256": "b115f953ca4b3f7347f58834b4bbd687bb947584bb0c037e113ce7f93fe132df",
+      "atlas_product_id": "recJDyyw8FJfN9j1a",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House David 1 with Premium Folding Doors",
+      "source_file": "exec-40a48ac7-17e7-4924-ad12-12e61c18f113.png",
+      "original_file": "exec-40a48ac7-17e7-4924-ad12-12e61c18f113.png",
+      "original_sha256": "d0f0102ae15e7e32490cee753165452ccacc08698aea10ed89475fdbc265e983",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-premium-folding-doors-david-1-g0312/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-premium-folding-doors-david-1-g0312.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-premium-folding-doors-david-1-g0312-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-premium-folding-doors-david-1-g0312-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0312-david-i-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0312 exact exterior alternate angles and floor plan show David 1 with shallow pent roof, four tall long-wall glazed areas and large right canopy over the end opening, timber folding door type. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-46",
+      "asset": "assets/img/9b3e8ad6201c3677.webp",
+      "sha256": "9b3e8ad6201c3677b8835936cf6e1dcf3b25c78a7fbfc773004b4ab23b503f87",
+      "atlas_product_id": "recCYOPggfliZAvQW",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House David 2 with Premium Folding Doors",
+      "source_file": "exec-6ea0704f-0f86-458c-b46a-81333da74f30.png",
+      "original_file": "exec-6ea0704f-0f86-458c-b46a-81333da74f30.png",
+      "original_sha256": "f4d7e95372a578570e56f3453a890576b59b9aef764d35696132baeff7bc531d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-premium-folding-doors-david-2-g0313/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-premium-folding-doors-david-2-g0313.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-premium-folding-doors-david-2-g0313-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-premium-folding-doors-david-2-g0313-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-premium-folding-doors-david-2-g0313-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0313 exact exterior alternate angles and top-down room view show David 2 with shallow gable roof, four tall long-wall glazed areas, right canopy and end opening. Roof differs from David 1. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-47",
+      "asset": "assets/img/30d180cfda0fbae5.webp",
+      "sha256": "30d180cfda0fbae58d9f278acf29960d10ebe5be76c0dd5801063e0625eab0f6",
+      "atlas_product_id": "rec74jHDrOU6IOM32",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House Heinz with Shed and Terrace",
+      "source_file": "exec-dc5989ac-89ef-4a96-88b8-680cb1daf078.png",
+      "original_file": "exec-dc5989ac-89ef-4a96-88b8-680cb1daf078.png",
+      "original_sha256": "aa510ec03f6e3d73c4f28f4e1cc5364d8381981939067f196a43a971570af6b7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-shed-terrace-heinz-g0102/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-terrace-heinz-g0102.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-heinz-g0102-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-heinz-g0102-03.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-heinz-g0102-04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0102 exact exterior alternate finishes and floor plan/isometric show long 883\u00d7393cm low apex cabin, left separate store, middle paired casement and entrance, right covered gable terrace and low rails. Decorative railing details illustrative. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-48",
+      "asset": "assets/img/8f189904189b3dc5.webp",
+      "sha256": "8f189904189b3dc5de52cdf578678ba8e2d48ff543282c4f3e36daccd2c80fd6",
+      "atlas_product_id": "recyeygxZoAXfut9Z",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House Paula with Side Store Shed",
+      "source_file": "exec-69c5e64f-7448-4366-bc35-e688fb54d175.png",
+      "original_file": "exec-69c5e64f-7448-4366-bc35-e688fb54d175.png",
+      "original_sha256": "36e576357c55ee6b49d00fc8bb69ea23636f13fd771370e281878c4e83886cd3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-side-shed-paula-g0126/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-side-shed-paula-G0126-01.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-side-shed-paula-G0126-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-paula-g0126-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-side-shed-paula-G0126-03.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0126 exact primary exterior and plan show 706\u00d7297cm flat-roof Paula with left sheltered porch and low cutout rail, central glazed timber double entry and tall side windows, separate right opaque timber door. Alternate finish/example has reversed layout; primary configuration shown. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-49",
+      "asset": "assets/img/867a37e6ff34fdf5.webp",
+      "sha256": "867a37e6ff34fdf5dcef9200873f7be248a90de9d6e5a7c30b96acb9c216e069",
+      "atlas_product_id": "recHz87seqU3XQXRL",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House Robin with Side Shed and Porch",
+      "source_file": "exec-55c83d6c-30cd-47e4-90b7-23d9da6f8bee.png",
+      "original_file": "exec-55c83d6c-30cd-47e4-90b7-23d9da6f8bee.png",
+      "original_sha256": "031644f965054f8a2276eb5c2e86b3fcad132f7268ae4949f17d9ccdd3e36971",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-shed-porch-robin-g0154/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-porch-robin-g0154.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-porch-robin-g0154-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0154-robin-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0154-robin-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0154 exact exterior and site example plus plan/isometric show 885\u00d7395cm long apex layout with two rooms, timber glazed entrances and windows, open right roofed porch with solid rear. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-11-50",
+      "asset": "assets/img/58e67027302e0129.webp",
+      "sha256": "58e67027302e0129af64b7e6ccaba431b6bd6c97244c7e15d81fb2e8f2496e48",
+      "atlas_product_id": "rec1pR9uJl4GJdulC",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House Sommerland A with Porch",
+      "source_file": "exec-ba3be5ae-5974-4684-8642-fb42d3b26a86.png",
+      "original_file": "exec-ba3be5ae-5974-4684-8642-fb42d3b26a86.png",
+      "original_sha256": "ea92da6cdc9378cfc85e753bfd439a45265b869930905b4fb3c9898351b93841",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-porch-sommerland-a-g0140/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-porch-sommerland-a-g0140.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-porch-sommerland-a-g0140-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-porch-sommerland-a-g0140-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-porch-sommerland-a-g0140-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0140 exact exterior views including shop render and installation photos show 388\u00d7545cm traditional gabled cabin, forward roof over porch, decorative cross-cutout railings, half-height casements and double timber part-glazed entrance. Ornamental details illustrative. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    }
+  ]
+}

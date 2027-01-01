@@ -4151,6 +4151,662 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-11",
+      "record": "governance/living-garden-rooms-11-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-11-01",
+          "atlas_product_id": "recc8L2y90pwVkaSd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/029576bfbede4390.webp",
+            "alt": "AI concept illustration of Carroz, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-02",
+          "atlas_product_id": "reckmUiP9cOyZqvWX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c808269fd0c867a4.webp",
+            "alt": "AI concept illustration of Domeo 10, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-03",
+          "atlas_product_id": "recqlTeGlYmQPLEPc",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/62b4aeffaef01076.webp",
+            "alt": "AI concept illustration of Miami 2.0, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-04",
+          "atlas_product_id": "recP919wrvdMWbonl",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/89f9802d74effd41.webp",
+            "alt": "AI concept illustration of New Orleans, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-05",
+          "atlas_product_id": "rec5GQJc6JkQnKEQb",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/39885b13cc46cbc6.webp",
+            "alt": "AI concept illustration of New York, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-06",
+          "atlas_product_id": "recCHp7HhaDdDm2dG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3e49248854c5b680.webp",
+            "alt": "AI concept illustration of Orinoco, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-07",
+          "atlas_product_id": "recqSEwvfVhTRbzBn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/51bde1cb209f02c7.webp",
+            "alt": "AI concept illustration of Sacramento, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-08",
+          "atlas_product_id": "recYXzu6v4toDzUMF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/91bcff6e07c8c0ad.webp",
+            "alt": "AI concept illustration of Irish Log Cabins \u2014 Dingle Log Cabin 5m x 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the documented Dingle design family at the listed nominal size. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-09",
+          "atlas_product_id": "rec4dBfSJaa42sAfS",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8e4e39b42fe1c2d2.webp",
+            "alt": "AI concept illustration of Irish Log Cabins \u2014 Dingle Log Cabin 5m x 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the documented Dingle design family at the listed nominal size. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-10",
+          "atlas_product_id": "reccrnXRZotxAmCgb",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/657c3920771561c4.webp",
+            "alt": "AI concept illustration of Irish Log Cabins \u2014 Dingle Log Cabin 6m x 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the documented Dingle design family at the listed nominal size. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-11",
+          "atlas_product_id": "rec8tUc1TgnwE7bPd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/08b28e4edb9d22df.webp",
+            "alt": "AI concept illustration of Irish Log Cabins \u2014 Achill Log Cabin A 5m x 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-12",
+          "atlas_product_id": "reczbwzic42zd7twf",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bec09789c87facd6.webp",
+            "alt": "AI concept illustration of ECO Garden Room 9.2m \u00d7 4.4m \u2014 Thermowood finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Thermowood configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-13",
+          "atlas_product_id": "recODrrEjdVVhjlIF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7b51315c17f444dc.webp",
+            "alt": "AI concept illustration of ECO Garden Room 9.2m \u00d7 4.4m \u2014 External Rendering finish, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible external rendered finish. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-14",
+          "atlas_product_id": "recpvyuLmexYLqi7p",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a49ec9bcbb3019b3.webp",
+            "alt": "AI concept illustration of Garden Summer House Costa A, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-15",
+          "atlas_product_id": "recrFFekZa6jNZsKe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d5b46a476f88cf2d.webp",
+            "alt": "AI concept illustration of Garden Summer House Franz with Porch, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-16",
+          "atlas_product_id": "recJrM9Ubx8WyWXCS",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6756e372e952441a.webp",
+            "alt": "AI concept illustration of Garden Summer House Malaga 1, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-17",
+          "atlas_product_id": "recXnoELVoiRNfgzR",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f829aecf89cca359.webp",
+            "alt": "AI concept illustration of Garden Summer House Sophia with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-18",
+          "atlas_product_id": "recFbjneFCeQ95d9U",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/597940c453b59290.webp",
+            "alt": "AI concept illustration of Garden Summer House Studio XL, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-19",
+          "atlas_product_id": "rec4j76czA6CK2y75",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1ef07731391c034b.webp",
+            "alt": "AI concept illustration of Golf Simulator Cabin Ibiza, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-20",
+          "atlas_product_id": "recdqMIoZCYMeRVgw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cd5d4747739b0117.webp",
+            "alt": "AI concept illustration of Golf Simulator Garden Room Sim 5, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-21",
+          "atlas_product_id": "recAtLJPMIqn2fXMJ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/913d93f2ceab5127.webp",
+            "alt": "AI concept illustration of Large Corner Summer House Hansa Deluxe A, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-22",
+          "atlas_product_id": "reccpfjXSuc2gt9vi",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f6b82f3baf02d89e.webp",
+            "alt": "AI concept illustration of Large Garden House Bruno 1 with Sleeping Loft, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-23",
+          "atlas_product_id": "recmRlTbKXL0c4FAf",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/de53b0d3ec42215a.webp",
+            "alt": "AI concept illustration of Large Garden Office Room Ian A, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-24",
+          "atlas_product_id": "recbfj9EpBAQJVojj",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/11fd112aed207bd6.webp",
+            "alt": "AI concept illustration of Large Garden Room Snooker XL 1, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-25",
+          "atlas_product_id": "recY4qougMHHxJ2BX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2e79701a776f1ed6.webp",
+            "alt": "AI concept illustration of Large Modern Garden Room Rebeka, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-26",
+          "atlas_product_id": "recPf1sgAK27FBATY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bde9b16aabc23775.webp",
+            "alt": "AI concept illustration of Modern Garden House Hansa Lounge, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-27",
+          "atlas_product_id": "rec0IMBwT7pLSTX7s",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7a4aa4e09c85245e.webp",
+            "alt": "AI concept illustration of Modern Garden House Hansa Lounge XL, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-28",
+          "atlas_product_id": "recBJkV2lgaMdBYAj",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fb42904d556f94a9.webp",
+            "alt": "AI concept illustration of Modern Garden Room Clara, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-29",
+          "atlas_product_id": "rec1wl0WdZT3fqtYU",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fc0a2433fc7b5746.webp",
+            "alt": "AI concept illustration of Modern Garden Room Elias XL with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-30",
+          "atlas_product_id": "recriVSJZvTvJCC3N",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/70410c9940972f7c.webp",
+            "alt": "AI concept illustration of Modern Garden Room Elias with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-31",
+          "atlas_product_id": "recMzNDRbqdvQzU3l",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9f16a2036e1c026a.webp",
+            "alt": "AI concept illustration of Modern Garden Room Grace, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-32",
+          "atlas_product_id": "recnT8CvqYEU89nBO",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/41fad16f909b5182.webp",
+            "alt": "AI concept illustration of Modern Garden Room Luna, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-33",
+          "atlas_product_id": "recCzU3zoDU8Kh3E5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bbe0bcd4e326494b.webp",
+            "alt": "AI concept illustration of Modern Summer House Arnold with Side Shed, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-34",
+          "atlas_product_id": "recR72cgr3K378iBJ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/47e49683daf9230c.webp",
+            "alt": "AI concept illustration of Modern Summer House Hansa Lounge XXL with Shed, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-35",
+          "atlas_product_id": "recMl4iXshSpnRiW7",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ddec2871db4e6536.webp",
+            "alt": "AI concept illustration of Modern Summer House Remo 1 with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-36",
+          "atlas_product_id": "recJoiGxpDME4NpKs",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/aab7c1bc12dc5c71.webp",
+            "alt": "AI concept illustration of Outdoor Garden Room Eamon, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-37",
+          "atlas_product_id": "rectYErBjekO7S60e",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/99abb94d6462394f.webp",
+            "alt": "AI concept illustration of Small Garden Office Avalon, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-38",
+          "atlas_product_id": "recELvKJfjXzAr9s8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/85c5b6ee6ea289cf.webp",
+            "alt": "AI concept illustration of Small Garden Office Hansa Lounge Mini, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-39",
+          "atlas_product_id": "recQMkJPkm4K51WWb",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/600b4a89049fcce5.webp",
+            "alt": "AI concept illustration of Small Garden Room Noah, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-40",
+          "atlas_product_id": "recoUUxGGtvWFcywn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/80afce7df05c80f6.webp",
+            "alt": "AI concept illustration of Small Garden Room Remo 2 with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-41",
+          "atlas_product_id": "recpGXhZ31shUKDRF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3a15748519584063.webp",
+            "alt": "AI concept illustration of Small Garden Room Remo 3 with Large Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-42",
+          "atlas_product_id": "recN0eyXwNoGQcVOe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2f238f69933c151c.webp",
+            "alt": "AI concept illustration of Spacious Summer House Roger with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-43",
+          "atlas_product_id": "recM7eVMG0vS0FGUe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/93dd56d59be62e93.webp",
+            "alt": "AI concept illustration of Summer House Armin XL with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-44",
+          "atlas_product_id": "recks5ktWZQGQ26e4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/550c783a557d22e4.webp",
+            "alt": "AI concept illustration of Summer House Arthur with Large Canopy, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-45",
+          "atlas_product_id": "recJDyyw8FJfN9j1a",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b115f953ca4b3f73.webp",
+            "alt": "AI concept illustration of Summer House David 1 with Premium Folding Doors, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-46",
+          "atlas_product_id": "recCYOPggfliZAvQW",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9b3e8ad6201c3677.webp",
+            "alt": "AI concept illustration of Summer House David 2 with Premium Folding Doors, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-47",
+          "atlas_product_id": "rec74jHDrOU6IOM32",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/30d180cfda0fbae5.webp",
+            "alt": "AI concept illustration of Summer House Heinz with Shed and Terrace, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-48",
+          "atlas_product_id": "recyeygxZoAXfut9Z",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8f189904189b3dc5.webp",
+            "alt": "AI concept illustration of Summer House Paula with Side Store Shed, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-49",
+          "atlas_product_id": "recHz87seqU3XQXRL",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/867a37e6ff34fdf5.webp",
+            "alt": "AI concept illustration of Summer House Robin with Side Shed and Porch, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-11-50",
+          "atlas_product_id": "rec1pR9uJl4GJdulC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/58e67027302e0129.webp",
+            "alt": "AI concept illustration of Summer House Sommerland A with Porch, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
