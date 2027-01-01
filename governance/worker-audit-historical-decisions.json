@@ -44,5 +44,23 @@
       "change": "Not identified by Cloudflare; left unconfirmed",
       "reason": "Manual Studio work by the founder on 1 Dec 2026 at about 07:26 Irish time (UTC), during the A4/A5 cutover morning; confirmed by the founder on 5 Dec 2026 (register Q2d). Cloudflare labels the deployment 'Manually deployed, Wrangler'. Superseded at about 07:41 UTC by the governed Studio deploy run 46599226935. Reported by audit run 47519229755 (ops alert #153)."
     }
+  ],
+  "recovered_material_baselines": [
+    {
+      "status": "founder-approved",
+      "worker": "plotnua-site",
+      "founder": "colin-macaulay-dcu",
+      "review_evidence": "On 1 January 2027 at 16:05:55 Dublin, founder Colin MacAulay selected \u201cYes, approve the audit correction\u201d for this exact historical predecessor recovery, keeping all production safeguards intact.",
+      "run": 52767579132,
+      "host_job": 163323782469,
+      "production_job": 163338779102,
+      "commit": "252b4ca7d5b84f0f93da2e3da92f42a260ee5980",
+      "version": "55ac85e3-68b9-427b-b95a-380a098acd0d",
+      "predecessor_run": 52746021462,
+      "predecessor_job": 163254254147,
+      "predecessor_commit": "04b5eff6941f0b988b5b9985b288792e6dbd44b3",
+      "predecessor_version": "de0d4441-aee2-446c-969d-d9a41acfa9a2",
+      "decision": "Exact historical predecessor recovery only. Original host was material with unknown baseline, original production checked founder approval and logged the immediately preceding version. No future authorisation and no approval exemption."
+    }
   ]
 }
