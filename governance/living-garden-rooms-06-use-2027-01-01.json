@@ -1,0 +1,330 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Sixteen private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 2d7b00e3c35fa7135f31782ba7053d44d3e0b8f87f914fc71618b16f563e7695; frozen candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-06-01",
+      "asset": "assets/img/cf9fd08c12d8f831.webp",
+      "sha256": "cf9fd08c12d8f831156098e7201bab6f89a29536ae10d289b78638f6c739412f",
+      "atlas_product_id": "recg5tg469ZKE9UwC",
+      "collection": "rooms",
+      "organisation": "All In One Cabins",
+      "product": "The Corry (Single Room Cabin)",
+      "source_file": "exec-8e64ee30-3281-47f7-bb5a-82130d0433d7.png",
+      "original_file": "exec-8e64ee30-3281-47f7-bb5a-82130d0433d7.png",
+      "original_sha256": "da4a5fcd8486c88d68892e342e1dbb995baa64b14b56bc20d84f4789686d9877",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://allinonecabins.ie/single-room-cabins/; https://allinonecabins.ie/wp-content/uploads/2025/02/Corry-Cabin-Exterior-Type-A.jpg; https://allinonecabins.ie/wp-content/uploads/2025/02/Corry-Cabin-Exterior-Type-B.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-02",
+      "asset": "assets/img/f2fbbfd9dac3aef6.webp",
+      "sha256": "f2fbbfd9dac3aef64a2544c728d7b9b2e3bcdf7a1468d3a032d1d7375380ddea",
+      "atlas_product_id": "recz1fNk9SoCzF2QN",
+      "collection": "rooms",
+      "organisation": "All In One Cabins",
+      "product": "The Kilglass (Single Room Cabin)",
+      "source_file": "exec-cd89423d-4f19-43c1-b3f7-0e7719c4efec.png",
+      "original_file": "exec-cd89423d-4f19-43c1-b3f7-0e7719c4efec.png",
+      "original_sha256": "22c5c1803b36dbe348fe0ddb0ce8c4f7807e01f99bfc1ac317079332567f8bf9",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://allinonecabins.ie/single-room-cabins/; https://allinonecabins.ie/wp-content/uploads/2025/02/Kilglass-Cabin-Exterior-Type-C.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-03",
+      "asset": "assets/img/4d02ae92ddbb5ad2.webp",
+      "sha256": "4d02ae92ddbb5ad26dfdab87daec3f017cb7e616edc802649f6636bab2f08e3e",
+      "atlas_product_id": "recsp5WcfaTUUPUEe",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 4 \u00d7 4",
+      "source_file": "exec-9d3051e7-276f-4a5b-8201-260479fdb407.png",
+      "original_file": "exec-9d3051e7-276f-4a5b-8201-260479fdb407.png",
+      "original_sha256": "629cc1c379cba3bd0934c79ea01ed855d81e6cd8da3c03b87da5d23dd1c1667d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-log-cabin-dreux-34-mm-4x4-m-13x13-16-m2.html; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/a/5/f/d/a5fdf2ce3044c6230a963526b94dd46adcb3da5b_DP_DREUX_34_AR_S_4.00x4.00_2_Front.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/5/6/a/8/56a8f43ce5318d6c8d5d2bd781c28be06fbbe833_DP_DREUX_34_AR_S_4.00x4.00_5_Side_Right.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-04",
+      "asset": "assets/img/64fa8ace77ea5f94.webp",
+      "sha256": "64fa8ace77ea5f94152b75910c7541ce975a080ff3e2fb4339acb77ef5d833de",
+      "atlas_product_id": "recydqpN5Lb53S5QH",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 4 \u00d7 4 m \u2014 44 mm",
+      "source_file": "exec-0662ca7c-6166-4dda-a53b-f2a0c4c918e8.png",
+      "original_file": "exec-0662ca7c-6166-4dda-a53b-f2a0c4c918e8.png",
+      "original_sha256": "40c75dda3f47241233fa47da7a204eb91cb5e526314d928eddc4a481703306db",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-log-cabin-dreux-44-mm-4x4-m-13x13-16-m2.html",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-05",
+      "asset": "assets/img/b9632cc413ece447.webp",
+      "sha256": "b9632cc413ece447de5e9429fde626748cbcdeab1b4647d1c943b7c1b9aa9a9e",
+      "atlas_product_id": "rec47JjB2uMP5gkBd",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 4 \u00d7 4 m \u2014 66 mm",
+      "source_file": "exec-7eecf66f-cbc3-4290-b67b-9ccf2e0bcc14.png",
+      "original_file": "exec-7eecf66f-cbc3-4290-b67b-9ccf2e0bcc14.png",
+      "original_sha256": "de4f25ec4c178f6c34ae719e1f44638c8b81a87be828a5460becdd34c6a4a775",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-log-cabin-dreux-66-mm-4x4-m-13x13-16-m2.html",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-06",
+      "asset": "assets/img/31cc493dc426c922.webp",
+      "sha256": "31cc493dc426c92235abc8d9154dbb294a5db0377ad939cfc8aabba19f6d5365",
+      "atlas_product_id": "recXsqRqhNvo7d9jt",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 5 \u00d7 5 m \u2014 44 mm",
+      "source_file": "exec-cf7d9e21-aa2c-4fb7-aee5-3e1d31709663.png",
+      "original_file": "exec-cf7d9e21-aa2c-4fb7-aee5-3e1d31709663.png",
+      "original_sha256": "23fa42dd6ee949f3a570d29cebddcc474c2f787dd4755033839062d71fe98986",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/log-cabin-dreux-44-mm-5x5-m-16x16-25-m2.html",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-07",
+      "asset": "assets/img/81a2349081cb42d7.webp",
+      "sha256": "81a2349081cb42d72b141ca1ead9c340f9d4f80a4bcfd6d09fdc5aadf3568dea",
+      "atlas_product_id": "recQJtDL60DynZGY8",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 6 \u00d7 6",
+      "source_file": "exec-21126099-4cb7-47fe-919e-b34d5a69cf03.png",
+      "original_file": "exec-21126099-4cb7-47fe-919e-b34d5a69cf03.png",
+      "original_sha256": "f745976ee591977fa35b839f615a4d8fbaae0d44cd150511d9cdfb03323aec11",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/log-cabin-dreux-6m-x-6m-20x20-ft-44-mm.html; https://www.quick-garden.co.uk/log-cabin-dreux-44-mm-6x6-m-20x20-36-m-2.html; https://www.pineca.ie/log-cabin-dreux-44-mm-6x6-m-20x20-36-m2.html; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/9/9/f/e/99fe2830c47e3b41966b36ba82788e4f40288f24_AV031_dreux_6x6_plan02.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-08",
+      "asset": "assets/img/2fe7c9f61623d35a.webp",
+      "sha256": "2fe7c9f61623d35a7d96968bdaca935aee262cbc6637b9440a6e02f390fa689a",
+      "atlas_product_id": "recYuLnuUG6i1kS9V",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 6 \u00d7 6 m \u2014 44 mm",
+      "source_file": "exec-c63e649b-8dfb-4a34-b770-ddd0ae17c30b.png",
+      "original_file": "exec-c63e649b-8dfb-4a34-b770-ddd0ae17c30b.png",
+      "original_sha256": "06bed2a248351eac723fbcd9293f46666cdea96dacf2d303aca0ff8690a74bd0",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/log-cabin-dreux-6m-x-6m-20x20-ft-44-mm.html; https://www.quick-garden.co.uk/log-cabin-dreux-44-mm-6x6-m-20x20-36-m-2.html; https://www.pineca.ie/log-cabin-dreux-44-mm-6x6-m-20x20-36-m2.html; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/9/9/f/e/99fe2830c47e3b41966b36ba82788e4f40288f24_AV031_dreux_6x6_plan02.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-09",
+      "asset": "assets/img/0746712f81123603.webp",
+      "sha256": "0746712f81123603294d9780e128a2ea1b176f081765d37af50d164c1c8e2434",
+      "atlas_product_id": "rec5ELeTdtQfsZ0oi",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "LILLE Garden Office 4 \u00d7 5 m",
+      "source_file": "exec-132560dc-86c1-448d-9b7f-2fa7a8dbb2d8.png",
+      "original_file": "exec-132560dc-86c1-448d-9b7f-2fa7a8dbb2d8.png",
+      "original_sha256": "aea6a4c84e1739fb23675b637043c0375a26a54a672bb326db993fcb37ac7c2b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/log-cabin-lille-34-mm-4x5-m-13x16-20-m2.html; https://www.quick-garden.co.uk/log-cabin-lille-34-34-mm-insulation-4-x-5-m-13-x-16-20-m2.html; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/a/d/4/5/ad452b3f38e299ea617a651a7f909ac5559bbfca_Log_Cabin_LILLE_4m_x_5m_plan02.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-10",
+      "asset": "assets/img/abff3324a62c571a.webp",
+      "sha256": "abff3324a62c571ae2e09b2e8881a7e7233d940350242b00613353ca7d35388d",
+      "atlas_product_id": "rec2K9ejMLjEPRKoq",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "LILLE Garden Office 4 \u00d7 5 m \u2014 Insulated",
+      "source_file": "exec-ecc44873-2ade-4198-843a-8718ec279957.png",
+      "original_file": "exec-ecc44873-2ade-4198-843a-8718ec279957.png",
+      "original_sha256": "2765be995b2c13fcd781d67c78fea6559ab1a5fc1ebf4c9832ca5a8fb11b7aa6",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/log-cabin-lille-34-34-mm-insulation-4-x-5-m-13-x-16-20-m2.html; https://www.quick-garden.co.uk/log-cabin-lille-34-mm-4x5-m-13x16-20-m2.html; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/a/d/4/5/ad452b3f38e299ea617a651a7f909ac5559bbfca_Log_Cabin_LILLE_4m_x_5m_plan02.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-11",
+      "asset": "assets/img/70da67adb3ec38ed.webp",
+      "sha256": "70da67adb3ec38edde686a38cc74bb3b1001ac21a6cfa50f21ff13d5ce75c197",
+      "atlas_product_id": "recXaAApdni8k0SQb",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "PREMIUM Garden Office 5 \u00d7 3 m",
+      "source_file": "exec-aa494ff4-15b5-44b7-b6b4-af02bb6d823e.png",
+      "original_file": "exec-aa494ff4-15b5-44b7-b6b4-af02bb6d823e.png",
+      "original_sha256": "1102410472dd440a5460bcb20abfc56ec0a522106c2aa045e58b5c16e2fda54e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-room-with-terrace-premium-34-mm-cladding-5x3-m-16x10-15-m2-9-m2.html; https://www.quick-garden.co.uk/media/cache/sylius_shop_product_hero/2/1/9/8/21987048cb80bbf337fbaf0bdeb448f5964f1aaf_0_PREMIUM_5x3_ext_1.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/f/7/7/0/f770454a0b0e2a6de1ae012687a266fdb053d7d6_AV2191_PREMIUM_34_C_CV_PR_S_8.00X3.00_MO_W_18_2.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-12",
+      "asset": "assets/img/f7352d89a61803a2.webp",
+      "sha256": "f7352d89a61803a23d8dbf51f760ed2f56246f2c89ea3e9ab052972d9d3d7cb6",
+      "atlas_product_id": "recnCy08NkmZJhddo",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "PREMIUM Garden Office 6 \u00d7 4 m",
+      "source_file": "exec-63e47955-c242-44c5-b12c-f853255be39f.png",
+      "original_file": "exec-63e47955-c242-44c5-b12c-f853255be39f.png",
+      "original_sha256": "e478760c2bcdcf0d317859f98e22bb0a11accc575fd73ec86895c8831fb994cd",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-room-premium-34-mm-cladding-6x4-m-20x13-24-m2.html; https://www.quick-garden.co.uk/media/cache/sylius_shop_product_hero/9/3/7/5/937568a99cbe92afff73b09674c34d813ff5519b_0_PREMIUM_6x4_1.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/4/2/b/5/42b584c2e19001ede3ae3b3056875023a459e833_2.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-13",
+      "asset": "assets/img/169643d6e5c5055c.webp",
+      "sha256": "169643d6e5c5055c80694866a3be6f11f0c322a7df08c3b9267667a27250c602",
+      "atlas_product_id": "recCdvhzJuoDrj3F0",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "PREMIUM L Office Pod 2 \u00d7 2 m",
+      "source_file": "exec-3484baac-6010-4918-870f-b194909e289e.png",
+      "original_file": "exec-3484baac-6010-4918-870f-b194909e289e.png",
+      "original_sha256": "df1e22428ddc733b6fa2739c93586451ef286b3a17d8688afbd62da18576a332",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-office-pod-premium-l-34mm-cladding-2x2m-66x66-4m2.html; https://www.quick-garden.co.uk/media/cache/sylius_shop_product_hero/0/0/5/d/005d369c4a746b46a6a8723be1b1682ecdff001b_II_GOP__34_C__2x2_1.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/3/c/a/8/3ca8b4c486f9eafe3b6effc344fab3bf1d5d2a95_2.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-14",
+      "asset": "assets/img/4d21486954c0bfc5.webp",
+      "sha256": "4d21486954c0bfc528530738b9b3a6d527bb1dcb2f87b928adadbd8e2530d20b",
+      "atlas_product_id": "recGiUv7TVW9ZWgJu",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "STRONGHOLD Office 3 \u00d7 6 m \u2014 Twin Skin",
+      "source_file": "exec-2a8719c4-966c-4b17-a517-8d89c44a49eb.png",
+      "original_file": "exec-2a8719c4-966c-4b17-a517-8d89c44a49eb.png",
+      "original_sha256": "c32e35859395e86a10ff78cbe8c3da01d0013d48a625f8d68e0bf91fc0b366d5",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/insulated-log-cabin-stronghold-3m-x-6m-10x20-ft-twinskin.html; https://www.quick-garden.co.uk/garden-log-cabin-stronghold-44-44-mm-insulation-3x6-m-10x20-18-m2.html; https://www.quick-garden.co.uk/media/cache/sylius_shop_product_hero/d/e/e/8/dee8da10a335f8294e8deb7afb6f88a48dcecd00_stronghold_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-15",
+      "asset": "assets/img/c3d46a8d51db747c.webp",
+      "sha256": "c3d46a8d51db747c7f9050d32ba9f1aa33ebcf1d2d5205eb2a5a31083a502550",
+      "atlas_product_id": "recAwfzWN7yA1UNaH",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "STRONGHOLD Office 3 \u00d7 10 m \u2014 Twin Skin",
+      "source_file": "exec-b2de2b08-009f-4397-98cb-124146bbd1e4.png",
+      "original_file": "exec-b2de2b08-009f-4397-98cb-124146bbd1e4.png",
+      "original_sha256": "fd13e3e2605e5e0bbe4763ad6ba09b5223d1396575091b898dd41e7b4a9c33e2",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/insulated-log-cabin-stronghold-3m-x-10m-10x33-ft-twinskin.html; https://www.quick-garden.co.uk/garden-log-cabin-stronghold-44-44-mm-insulation-3x10-m-10x33-30-m2.html; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/e/9/8/c/e98cb6472a664b8625133a98b4c47a2cf4f317fe_Stronghold_3x10_plan_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    },
+    {
+      "id": "GR-06-16",
+      "asset": "assets/img/8132f4bba6f004cb.webp",
+      "sha256": "8132f4bba6f004cba71d53836bd0c17db3d689be1bc119a8a2433b06f125c345",
+      "atlas_product_id": "reczTXdqSKKYAYLI2",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "WISSOUS Garden Office 5 \u00d7 3 m",
+      "source_file": "exec-5a2fd6cc-7bc2-45d5-8464-3277e3ddf082.png",
+      "original_file": "exec-5a2fd6cc-7bc2-45d5-8464-3277e3ddf082.png",
+      "original_sha256": "b48d11faf84ab3de91acac9cc1c3117b57f8d037cefb3aa0437a516766cf6b17",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-log-cabin-wissous-5m-x-3m-16x10-ft-44-mm.html; https://www.quick-garden.co.uk/garden-log-cabin-wissous-44-mm-5x3-m-16x10-15-m-2.html; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/0/4/4/f/044ff863bf62ac8caffc1708b48ae2206b26018b_AV1934_WISSOUS_34_AR_S_5.00x3.00_2_2._PRIEKIS.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      ]
+    }
+  ],
+  "supersedes": {
+    "decision": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2",
+    "item": "B5",
+    "atlas_product_id": "recsp5WcfaTUUPUEe",
+    "asset": "assets/img/5f987e5961dc06b4.webp",
+    "sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86",
+    "reason": "Old DREUX illustration had windows flanking central door; verified front elevation has paired window left and single door right. Replace only this asset and keep all other data unchanged."
+  }
+}

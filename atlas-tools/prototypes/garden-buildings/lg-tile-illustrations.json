@@ -11,19 +11,6 @@
       "record": "governance/living-garden-batch-2-use-2026-12-22.json",
       "items": [
         {
-          "id": "B5",
-          "atlas_product_id": "recsp5WcfaTUUPUEe",
-          "collection": "rooms",
-          "img": {
-            "src": "assets/img/5f987e5961dc06b4.webp",
-            "alt": "AI concept illustration of a square natural timber log cabin with a low gabled roof, a front overhang, a door and a window on each side of it",
-            "kind": "ai",
-            "credit": null,
-            "creditLink": null,
-            "caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-          }
-        },
-        {
           "id": "B6",
           "atlas_product_id": "rectLIGqPbuuTcz1f",
           "collection": "rooms",
@@ -2203,6 +2190,220 @@
           "img": {
             "src": "assets/img/e6ab78753fe33172.webp",
             "alt": "AI concept illustration of Hansa24 Super Lucas E with Shed and Veranda.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "record": "governance/living-garden-rooms-06-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-06-01",
+          "atlas_product_id": "recg5tg469ZKE9UwC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cf9fd08c12d8f831.webp",
+            "alt": "AI concept illustration of The Corry (Single Room Cabin), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-02",
+          "atlas_product_id": "recz1fNk9SoCzF2QN",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f2fbbfd9dac3aef6.webp",
+            "alt": "AI concept illustration of The Kilglass (Single Room Cabin), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-03",
+          "atlas_product_id": "recsp5WcfaTUUPUEe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4d02ae92ddbb5ad2.webp",
+            "alt": "AI concept illustration of DREUX Garden Office 4 \u00d7 4, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-04",
+          "atlas_product_id": "recydqpN5Lb53S5QH",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/64fa8ace77ea5f94.webp",
+            "alt": "AI concept illustration of DREUX Garden Office 4 \u00d7 4 m \u2014 44 mm, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-05",
+          "atlas_product_id": "rec47JjB2uMP5gkBd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b9632cc413ece447.webp",
+            "alt": "AI concept illustration of DREUX Garden Office 4 \u00d7 4 m \u2014 66 mm, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-06",
+          "atlas_product_id": "recXsqRqhNvo7d9jt",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/31cc493dc426c922.webp",
+            "alt": "AI concept illustration of DREUX Garden Office 5 \u00d7 5 m \u2014 44 mm, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-07",
+          "atlas_product_id": "recQJtDL60DynZGY8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/81a2349081cb42d7.webp",
+            "alt": "AI concept illustration of DREUX Garden Office 6 \u00d7 6, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-08",
+          "atlas_product_id": "recYuLnuUG6i1kS9V",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2fe7c9f61623d35a.webp",
+            "alt": "AI concept illustration of DREUX Garden Office 6 \u00d7 6 m \u2014 44 mm, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-09",
+          "atlas_product_id": "rec5ELeTdtQfsZ0oi",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0746712f81123603.webp",
+            "alt": "AI concept illustration of LILLE Garden Office 4 \u00d7 5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-10",
+          "atlas_product_id": "rec2K9ejMLjEPRKoq",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/abff3324a62c571a.webp",
+            "alt": "AI concept illustration of LILLE Garden Office 4 \u00d7 5 m \u2014 Insulated, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-11",
+          "atlas_product_id": "recXaAApdni8k0SQb",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/70da67adb3ec38ed.webp",
+            "alt": "AI concept illustration of PREMIUM Garden Office 5 \u00d7 3 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-12",
+          "atlas_product_id": "recnCy08NkmZJhddo",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f7352d89a61803a2.webp",
+            "alt": "AI concept illustration of PREMIUM Garden Office 6 \u00d7 4 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-13",
+          "atlas_product_id": "recCdvhzJuoDrj3F0",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/169643d6e5c5055c.webp",
+            "alt": "AI concept illustration of PREMIUM L Office Pod 2 \u00d7 2 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-14",
+          "atlas_product_id": "recGiUv7TVW9ZWgJu",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4d21486954c0bfc5.webp",
+            "alt": "AI concept illustration of STRONGHOLD Office 3 \u00d7 6 m \u2014 Twin Skin, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-15",
+          "atlas_product_id": "recAwfzWN7yA1UNaH",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c3d46a8d51db747c.webp",
+            "alt": "AI concept illustration of STRONGHOLD Office 3 \u00d7 10 m \u2014 Twin Skin, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-06-16",
+          "atlas_product_id": "reczTXdqSKKYAYLI2",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8132f4bba6f004cb.webp",
+            "alt": "AI concept illustration of WISSOUS Garden Office 5 \u00d7 3 m, one possible configuration.",
             "kind": "ai",
             "credit": null,
             "creditLink": null,

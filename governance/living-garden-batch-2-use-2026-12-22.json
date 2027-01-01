@@ -14,19 +14,6 @@
   "rule": "each image only on its own building's listing in the page's on-page gallery, in the collection named, labelled 'AI illustration' with its recorded visible caption; it gives way to a cleared supplier image for that building",
   "items": [
     {
-      "id": "B5",
-      "asset": "assets/img/5f987e5961dc06b4.webp",
-      "sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86",
-      "atlas_product_id": "recsp5WcfaTUUPUEe",
-      "collection": "rooms",
-      "organisation": "Quick-Garden",
-      "product": "DREUX Garden Office 4 × 4",
-      "source_file": "B5-dreux.jpg",
-      "original_file": "exec-30ab2d04-5cf5-48c0-8d4a-1c0831abee40.png",
-      "original_sha256": "e7ff456164251412a204f7ee595d59d192d8c559e205d24a4ed36623e2d10054",
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending."
-    },
-    {
       "id": "B6",
       "asset": "assets/img/f3616077b792390a.webp",
       "sha256": "f3616077b792390ad93752b974923a7efdd84171973ab42b4b78231474efc7b4",
@@ -60,6 +47,26 @@
       "date": "2026-12-24",
       "decision": "PN-FDR-2026-12-24-LG-AI-WITHDRAWALS-3",
       "reason": "Visual accuracy audit (24 Dec 2026, Part 2): insufficient evidence — the illustration cannot be supported by official evidence for the named model, size or configuration. Removed from Living in the Garden and Your Plot; text-only fallback."
+    },
+    {
+      "id": "B5",
+      "asset": "assets/img/5f987e5961dc06b4.webp",
+      "sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86",
+      "atlas_product_id": "recsp5WcfaTUUPUEe",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "DREUX Garden Office 4 × 4",
+      "source_file": "B5-dreux.jpg",
+      "original_file": "exec-30ab2d04-5cf5-48c0-8d4a-1c0831abee40.png",
+      "original_sha256": "e7ff456164251412a204f7ee595d59d192d8c559e205d24a4ed36623e2d10054",
+      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
+      "withdrawn_by": "Colin MacAulay (founder)",
+      "date": "2027-01-01",
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "reason": "Founder approved exact corrected DREUX image after supplier elevations showed paired front window left and single door right. Superseded, not approved for current use.",
+      "superseded_by_asset": "assets/img/4d02ae92ddbb5ad2.webp",
+      "superseded_by_sha256": "4d02ae92ddbb5ad26dfdab87daec3f017cb7e616edc802649f6636bab2f08e3e",
+      "prior_record_sha256": "7f739053fb5b681b3973447bb368e61e04fd718cd61c2bbdc08ffd8ab46ab106"
     }
   ]
 }

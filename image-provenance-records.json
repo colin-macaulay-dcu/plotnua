@@ -57071,63 +57071,6 @@
       "work_slug": "pet-portrait-example"
     },
     {
-      "asset": "assets/img/5f987e5961dc06b4.webp",
-      "sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86",
-      "bytes": 200710,
-      "pixels": [
-        1200,
-        900
-      ],
-      "class": "AI_ILLUSTRATION",
-      "what": "Living in the Garden Batch 2 overview tile illustration (B5), Garden Rooms: DREUX Garden Office 4 × 4",
-      "decision_ref": "PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2",
-      "atlas_product_id": "recsp5WcfaTUUPUEe",
-      "depicts_named_product": true,
-      "depicts_named_organisation": false,
-      "generated": {
-        "tool": "OpenAI ImageGen (in ChatGPT)",
-        "date": "2026-12-22"
-      },
-      "prompt": "Make a realistic architectural illustration of the named building only, in an ordinary Irish back garden under soft overcast daylight. Landscape 4:3, 1448 x 1086 px. Show the whole building in a three-quarter front view, centred, with clear space on all sides: the gallery crops to the centre at 4:3, down to about 326 x 245 px on phones. No text, logos, watermarks, people, pets, cars, furniture visible through glazing, or brand marks. Do not add any feature the brief does not list: no extra windows or doors, decking, steps, canopies, gutters, lighting, solar panels or planters on the building. Where the brief marks a detail UNVERIFIED, keep it plain and neutral exactly as instructed; never elaborate it. Keep proportions to the stated dimensions.\n\nB5 · Garden Rooms · card 59 · Quick-Garden — \"DREUX Garden Office 4 × 4\" (Atlas recsp5WcfaTUUPUEe)\nSupplier page: https://www.quick-garden.co.uk/garden-log-cabin-dreux-34-mm-4x4-m-13x13-16-m2.html\nVerified: external 4.00 m x 4.00 m; 34 mm interlocking slow-grown spruce log walls, natural untreated; low gabled roof at 12 degrees, eaves 2.02 m, ridge 2.43 m; roof overhang 70 cm at the front, 30 cm at the back, 20 cm at the sides; one door 85 x 192 cm; two windows 138 x 105 cm; double glazing.\nUNVERIFIED (keep neutral): door and window positions (draw the door and both windows on the gable front, one window each side of the door); roof covering is optional (draw plain dark bitumen shingles); no canopy, no terrace.",
-      "prompt_basis": {
-        "status": "SUPPLIED_BY_FOUNDER",
-        "statement": "Exact full prompt sent, from PlotNua-Batch-2-ImageGen-Manifest.json supplied by Colin MacAulay (founder) on 22 Dec 2026, stored word for word. The manifest records no image inputs."
-      },
-      "reference_inputs": [],
-      "unverified_details": [
-        "Opening positions and roof finish are illustrative."
-      ],
-      "original": {
-        "filename": "exec-30ab2d04-5cf5-48c0-8d4a-1c0831abee40.png",
-        "sha256": "e7ff456164251412a204f7ee595d59d192d8c559e205d24a4ed36623e2d10054",
-        "bytes": 2720638,
-        "pixels": [
-          1448,
-          1086
-        ],
-        "source": "/Users/colinmacaulay/Documents/ChatGPT/PlotNua/generated_images/exec-30ab2d04-5cf5-48c0-8d4a-1c0831abee40.png (hash verified in the build workspace, 22 Dec 2026); exported unchanged in size as B5-dreux.jpg (Living-in-the-Garden-Batch-2)",
-        "content_credentials": "Embedded C2PA manifest read with c2pa-python 0.39.2: issuer OpenAI OpCo, LLC (OpenAI Media Service API), signed 2026-12-22T10:43:35.496154+00:00; actions c2pa.created (digital source type trainedAlgorithmicMedia), c2pa.converted, c2pa.watermarked.unbound; 0 ingredients; validation Valid (signingCredential.untrusted)."
-      },
-      "derivative": {
-        "process": "Pillow 13.0.0: from B5-dreux.jpg (1448 x 1086 JPEG export of the original, SHA-256 7a2df940ace2ba514a9c903bd60e8170b14a55404bb9424ad58ebb7f0f2f96f4) RGB, LANCZOS resize to 1200 x 900, WebP quality 86, method 6; no crop, no other edit. The web derivative does not carry the original's C2PA credential.",
-        "sha256": "5f987e5961dc06b45eb9ffe6977f42d9e49f233c6ba9b822cbf7d722c0597c86"
-      },
-      "supplier_permission": {
-        "status": "NOT_GRANTED",
-        "statement": "Generated without any supplier image as an input. Supplier-approved imagery pending."
-      },
-      "visible_caption": "AI concept illustration. Design details may vary. Supplier-approved imagery pending.",
-      "permitted_surfaces": [
-        "discovery"
-      ],
-      "review_status": "APPROVED by Colin MacAulay (founder), 22 Dec 2026, for Atlas record recsp5WcfaTUUPUEe on discovery-living-in-the-garden.html only; temporary until a verified supplier image is cleared",
-      "human_review": {
-        "reviewer": "Colin MacAulay (founder)",
-        "date": "2026-12-22",
-        "attests": "Reviewed B5-dreux.jpg as shown on its Garden Rooms overview card in the Batch 2 preview (desktop and phone) and approved it for temporary use as a labelled AI illustration on that building only (PN-FDR-2026-12-22-LIVING-GARDEN-BATCH-2)."
-      }
-    },
-    {
       "asset": "assets/img/f3616077b792390a.webp",
       "sha256": "f3616077b792390ad93752b974923a7efdd84171973ab42b4b78231474efc7b4",
       "bytes": 170422,
@@ -73732,6 +73675,886 @@
         "reviewer": "Colin MacAulay (founder)",
         "date": "2027-01-01",
         "attests": "At 09:43:45 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 60 images\u201d in reply to the question: \u201cApprove all 60 images in batches 03\u201305 for one consolidated protected release, with the existing gallery and listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/e6ab78753fe33172.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/cf9fd08c12d8f831.webp",
+      "sha256": "cf9fd08c12d8f831156098e7201bab6f89a29536ae10d289b78638f6c739412f",
+      "bytes": 177532,
+      "pixels": [
+        1200,
+        675
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-01): All In One Cabins \u2014 The Corry (Single Room Cabin); one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recg5tg469ZKE9UwC",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Create a single independently composed ultra-photorealistic architectural exterior photograph style illustration of this specific timber garden cabin configuration. Not a real supplier installation, no reference photographs provided. The actual architectural shape and opening count must be faithful to the following specification; plain realistic garden surroundings, quiet natural daylight, believable wood grain, optical realism, no logos, branding, text, dimensions, signage, people, vehicles, fanciful additions, or collage. Building fills 75% of landscape frame, all roof and walls visible. Pale untreated horizontal interlocking log timber cabin, rectangular. Very low simple gabled roof with ridge running from the left gabled side to the right gabled side, dark grey shingle covering, broad continuous eave along front. Front left quarter recessed covered timber porch, visible solid rear wall, open front, narrow timber deck within roof footprint, structural stacked timber corner post splitting porch from main fa\u00e7ade. Remaining front wall has ONE single tall rectangular pane centered in wall to left of a pair of tall part-glazed pale timber double doors with solid lower panels on right. Right gabled side has two separate tall narrow rectangular windows near front, rest solid timber. No external deck beyond sheltered porch. Take an almost straight front view, with just enough right side to show roof ridge, no additional doorway.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://allinonecabins.ie/single-room-cabins/",
+      "original": {
+        "filename": "exec-8e64ee30-3281-47f7-bb5a-82130d0433d7.png",
+        "sha256": "da4a5fcd8486c88d68892e342e1dbb995baa64b14b56bc20d84f4789686d9877",
+        "bytes": 2752260,
+        "pixels": [
+          1672,
+          941
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "cf9fd08c12d8f831156098e7201bab6f89a29536ae10d289b78638f6c739412f"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recg5tg469ZKE9UwC on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/cf9fd08c12d8f831.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/f2fbbfd9dac3aef6.webp",
+      "sha256": "f2fbbfd9dac3aef64a2544c728d7b9b2e3bcdf7a1468d3a032d1d7375380ddea",
+      "bytes": 203634,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-02): All In One Cabins \u2014 The Kilglass (Single Room Cabin); one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recz1fNk9SoCzF2QN",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Create a single independently composed ultra-photorealistic architectural exterior photograph style illustration of this specific timber garden cabin configuration. Not a real supplier installation, no reference photographs provided. The actual architectural shape and opening count must be faithful to the following specification; plain realistic garden surroundings, quiet natural daylight, believable wood grain, optical realism, no logos, branding, text, dimensions, signage, people, vehicles, fanciful additions, or collage. Building fills 75% of landscape frame, all roof and walls visible. Pale untreated horizontal interlocking timber log cabin, high front gable, dark grey scalloped shingle roof. Two separate large triangular glazed panes sit under front gable separated by broad timber mullion and timber framing, mirroring roof slope. Ground floor centered pair of part-glazed timber doors with solid lower panels, one tall rectangular window to left and one tall rectangle to right. Left side visible, a glazed side bay of four narrow vertical tall windows grouped across the side, centered small projecting intersecting gable above side windows with two triangular panes. Not an A-frame, vertical sidewalls, modest footprint. Camera slightly from front-left, property surrounded by natural grass and low mature hedge.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://allinonecabins.ie/single-room-cabins/",
+      "original": {
+        "filename": "exec-cd89423d-4f19-43c1-b3f7-0e7719c4efec.png",
+        "sha256": "22c5c1803b36dbe348fe0ddb0ce8c4f7807e01f99bfc1ac317079332567f8bf9",
+        "bytes": 2859998,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "f2fbbfd9dac3aef64a2544c728d7b9b2e3bcdf7a1468d3a032d1d7375380ddea"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recz1fNk9SoCzF2QN on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/f2fbbfd9dac3aef6.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/4d02ae92ddbb5ad2.webp",
+      "sha256": "4d02ae92ddbb5ad26dfdab87daec3f017cb7e616edc802649f6636bab2f08e3e",
+      "bytes": 250942,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-03): Quick-Garden \u2014 DREUX Garden Office 4 \u00d7 4; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recsp5WcfaTUUPUEe",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Create a single independently composed ultra-photorealistic architectural exterior photograph style illustration of this specific timber garden cabin configuration. Not a real supplier installation, no reference photographs provided. The actual architectural shape and opening count must be faithful to the following specification; plain realistic garden surroundings, quiet natural daylight, believable wood grain, optical realism, no logos, branding, text, dimensions, signage, people, vehicles, fanciful additions, or collage. Building fills 75% of landscape frame, all roof and walls visible. Square 4m by 4m simple interlocking horizontal pale spruce log cabin with exposed corner notches. Shallow symmetric front gable at 12 degrees, eaves about 2m and ridge about 2.43m, grey charcoal roof with approximately 70cm overhang across front. Front wall viewed facing directly: precisely ONE rectangular window unit to the LEFT with two panes side-by-side, medium height and timber sill, and precisely ONE single narrow part-glazed timber entrance door on the RIGHT with solid lower panel. No window to right of door, no center door, no double doors. On right side wall precisely ONE paired rectangular window centered, no other openings. Right front three-quarter view. Plain gravel path and natural lawn, no canopy supports.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/garden-log-cabin-dreux-34-mm-4x4-m-13x13-16-m2.html",
+      "original": {
+        "filename": "exec-9d3051e7-276f-4a5b-8201-260479fdb407.png",
+        "sha256": "629cc1c379cba3bd0934c79ea01ed855d81e6cd8da3c03b87da5d23dd1c1667d",
+        "bytes": 3144842,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "4d02ae92ddbb5ad26dfdab87daec3f017cb7e616edc802649f6636bab2f08e3e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recsp5WcfaTUUPUEe on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/4d02ae92ddbb5ad2.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/64fa8ace77ea5f94.webp",
+      "sha256": "64fa8ace77ea5f94152b75910c7541ce975a080ff3e2fb4339acb77ef5d833de",
+      "bytes": 196252,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-04): Quick-Garden \u2014 DREUX Garden Office 4 \u00d7 4 m \u2014 44 mm; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recydqpN5Lb53S5QH",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Create a single independently composed ultra-photorealistic architectural exterior photograph style illustration of this specific timber garden cabin configuration. Not a real supplier installation, no reference photographs provided. The actual architectural shape and opening count must be faithful to the following specification; plain realistic garden surroundings, quiet natural daylight, believable wood grain, optical realism, no logos, branding, text, dimensions, signage, people, vehicles, fanciful additions, or collage. Building fills 75% of landscape frame, all roof and walls visible. Square compact 4 x 4m pale untreated spruce horizontal interlocking log garden cabin, moderately shallow front gable dark charcoal felt-shingle roof 12 degree with generous projecting front eave. At front, the ONLY window is a paired rectangular timber framed unit on LEFT half, shorter than door; one single narrow tall part-glazed timber entrance door on RIGHT. No other front openings or central door. Right side wall has one paired mid-height rectangular window centrally placed. Exposed interlocking corner logs; no porch or decking. Modest semi-rural hedged Irish garden, level grass and compact stepping-stone path. Front-right shallow three-quarter view.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/garden-log-cabin-dreux-44-mm-4x4-m-13x13-16-m2.html",
+      "original": {
+        "filename": "exec-0662ca7c-6166-4dda-a53b-f2a0c4c918e8.png",
+        "sha256": "40c75dda3f47241233fa47da7a204eb91cb5e526314d928eddc4a481703306db",
+        "bytes": 2822927,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "64fa8ace77ea5f94152b75910c7541ce975a080ff3e2fb4339acb77ef5d833de"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recydqpN5Lb53S5QH on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/64fa8ace77ea5f94.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/b9632cc413ece447.webp",
+      "sha256": "b9632cc413ece447de5e9429fde626748cbcdeab1b4647d1c943b7c1b9aa9a9e",
+      "bytes": 248100,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-05): Quick-Garden \u2014 DREUX Garden Office 4 \u00d7 4 m \u2014 66 mm; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "rec47JjB2uMP5gkBd",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Create a single independently composed ultra-photorealistic architectural exterior photograph style illustration of this specific timber garden cabin configuration. Not a real supplier installation, no reference photographs provided. The actual architectural shape and opening count must be faithful to the following specification; plain realistic garden surroundings, quiet natural daylight, believable wood grain, optical realism, no logos, branding, text, dimensions, signage, people, vehicles, fanciful additions, or collage. Building fills 75% of landscape frame, all roof and walls visible. Square compact 4 x 4m horizontal spruce interlocking log cabin with appreciably robust exposed notched timber corners and broad extended dark-gray shallow gabled roof, broader roof overhang than standard 4x4 version. Eaves approximately 2m, ridge about 2.43m, simple symmetric front gable. Exactly one timber framed paired rectangular medium height window to left on front wall, single narrow part glazed timber door with solid lower panel to right, absolutely no central door or extra front openings. On right wall one middle paired rectangular window. Front-right at ground level, rural green lawn with no furniture or extras, credible construction.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/garden-log-cabin-dreux-66-mm-4x4-m-13x13-16-m2.html",
+      "original": {
+        "filename": "exec-7eecf66f-cbc3-4290-b67b-9ccf2e0bcc14.png",
+        "sha256": "de4f25ec4c178f6c34ae719e1f44638c8b81a87be828a5460becdd34c6a4a775",
+        "bytes": 3083039,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "b9632cc413ece447de5e9429fde626748cbcdeab1b4647d1c943b7c1b9aa9a9e"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record rec47JjB2uMP5gkBd on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/b9632cc413ece447.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/31cc493dc426c922.webp",
+      "sha256": "31cc493dc426c92235abc8d9154dbb294a5db0377ad939cfc8aabba19f6d5365",
+      "bytes": 211916,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-06): Quick-Garden \u2014 DREUX Garden Office 5 \u00d7 5 m \u2014 44 mm; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recXsqRqhNvo7d9jt",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Create a single independently composed ultra-photorealistic architectural exterior photograph style illustration of this specific timber garden cabin configuration. Not a real supplier installation, no reference photographs provided. The actual architectural shape and opening count must be faithful to the following specification; plain realistic garden surroundings, quiet natural daylight, believable wood grain, optical realism, no logos, branding, text, dimensions, signage, people, vehicles, fanciful additions, or collage. Building fills 75% of landscape frame, all roof and walls visible. One slightly larger square 5 x 5m interlocking horizontal solid spruce log cabin. Shallow front gable with ridge approximately 2.56m, extended front roof overhang, dark graphite shingle roof, timber eaves and exposed corner log notches. Front elevation exactly ONE double-paned rectangular window of ordinary width on left portion and ONE single narrow part-glazed wooden door on right portion, both human-scale amid larger solid timber facade. No other front window and no central door. Right wall one paired window. Photographed front-right on a level discreet paving slab and quiet grassy garden, no porch, canopy extension or decking.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/log-cabin-dreux-44-mm-5x5-m-16x16-25-m2.html",
+      "original": {
+        "filename": "exec-cf7d9e21-aa2c-4fb7-aee5-3e1d31709663.png",
+        "sha256": "23fa42dd6ee949f3a570d29cebddcc474c2f787dd4755033839062d71fe98986",
+        "bytes": 2909909,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "31cc493dc426c92235abc8d9154dbb294a5db0377ad939cfc8aabba19f6d5365"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recXsqRqhNvo7d9jt on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/31cc493dc426c922.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/81a2349081cb42d7.webp",
+      "sha256": "81a2349081cb42d72b141ca1ead9c340f9d4f80a4bcfd6d09fdc5aadf3568dea",
+      "bytes": 210944,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-07): Quick-Garden \u2014 DREUX Garden Office 6 \u00d7 6; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recQJtDL60DynZGY8",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed professional photorealistic architectural catalogue concept, as realistic as a DSLR photograph in a quiet new garden setting. The described actual form takes priority over styling. Not a real supplier installation, no reference photographs used, no text, brands, people, furniture, dimension graphics or extensions. Use original neutral natural surroundings and natural overcast light, beautiful realistic grain and glazing, restrained landscaping, entire cabin and roof visible. A large square approximately 6m by 6m traditional interlocking horizontal spruce log cabin, exposed log notches at corners, wide low symmetric front gable, eaves about 2.16m and ridge 2.835m, dark charcoal roofing, front overhang approximately 70cm. Exact visible front arrangement: one ordinary paired rectangular timber framed window left of center, one single narrow tall part-glazed timber entrance door on right half, solid wood lower panel, abundant horizontal timber between and around them. Do not double the number of openings or make them bigger for larger building. No central or double door, no right window. Use a straight front elevation-like camera with subtle perspective so no side window placement is invented. Quiet green lawn with simple narrow paving to the door.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.pineca.ie/log-cabin-dreux-6m-x-6m-20x20-ft-44-mm.html",
+      "original": {
+        "filename": "exec-21126099-4cb7-47fe-919e-b34d5a69cf03.png",
+        "sha256": "f745976ee591977fa35b839f615a4d8fbaae0d44cd150511d9cdfb03323aec11",
+        "bytes": 2958072,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "81a2349081cb42d72b141ca1ead9c340f9d4f80a4bcfd6d09fdc5aadf3568dea"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recQJtDL60DynZGY8 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/81a2349081cb42d7.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/2fe7c9f61623d35a.webp",
+      "sha256": "2fe7c9f61623d35a7d96968bdaca935aee262cbc6637b9440a6e02f390fa689a",
+      "bytes": 174574,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-08): Quick-Garden \u2014 DREUX Garden Office 6 \u00d7 6 m \u2014 44 mm; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recYuLnuUG6i1kS9V",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed professional photorealistic architectural catalogue concept, as realistic as a DSLR photograph in a quiet new garden setting. The described actual form takes priority over styling. Not a real supplier installation, no reference photographs used, no text, brands, people, furniture, dimension graphics or extensions. Use original neutral natural surroundings and natural overcast light, beautiful realistic grain and glazing, restrained landscaping, entire cabin and roof visible. A broad square 5.95m by 5.95m pale natural horizontal spruce log garden cabin with robust interlocking corner logs; wide very shallow front gable above simple one-storey walls, 2.16m eaves and 2.835m ridge, charcoal shingle roof and generous projecting eaves. Faithful exact front opening pattern, one paired medium-height rectangular window left of center and one single narrow part-glazed timber door right of center. No other front apertures, no extension, no large glass wall. The two openings are normal-sized in the broad facade, not overscaled. Near straight-on camera with slight angle, but the side opening position is not shown. Gravel strip, muted soft daylight, distant mature hedging.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/log-cabin-dreux-6m-x-6m-20x20-ft-44-mm.html",
+      "original": {
+        "filename": "exec-c63e649b-8dfb-4a34-b770-ddd0ae17c30b.png",
+        "sha256": "06bed2a248351eac723fbcd9293f46666cdea96dacf2d303aca0ff8690a74bd0",
+        "bytes": 2729177,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "2fe7c9f61623d35a7d96968bdaca935aee262cbc6637b9440a6e02f390fa689a"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recYuLnuUG6i1kS9V on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/2fe7c9f61623d35a.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/0746712f81123603.webp",
+      "sha256": "0746712f81123603294d9780e128a2ea1b176f081765d37af50d164c1c8e2434",
+      "bytes": 199056,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-09): Quick-Garden \u2014 LILLE Garden Office 4 \u00d7 5 m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "rec5ELeTdtQfsZ0oi",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed professional photorealistic architectural catalogue concept, as realistic as a DSLR photograph in a quiet new garden setting. The described actual form takes priority over styling. Not a real supplier installation, no reference photographs used, no text, brands, people, furniture, dimension graphics or extensions. Use original neutral natural surroundings and natural overcast light, beautiful realistic grain and glazing, restrained landscaping, entire cabin and roof visible. Traditional rectangular natural pale spruce interlocking horizontal log cabin, 4m gabled FRONT across by 5m depth, eaves about 2m, ridge 2.43m low symmetric 12-degree dark grey pitched roof. Overhanging roof projects 70cm in front with no post structure. Exactly FRONT LEFT pair of timber double entrance doors with glazed upper sections in rectangular grid divided light pattern and solid lower timber panels; to RIGHT one normal paired rectangular double window unit with traditional cross-muntins. No additional doors or windows front. Not modern full-height glazing. Classic simple wooden structure, exposed corner log ends. Nearly straight-on image, not show uncertain side window orientation. Level small paver path and lawn.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/log-cabin-lille-34-mm-4x5-m-13x16-20-m2.html",
+      "original": {
+        "filename": "exec-132560dc-86c1-448d-9b7f-2fa7a8dbb2d8.png",
+        "sha256": "aea6a4c84e1739fb23675b637043c0375a26a54a672bb326db993fcb37ac7c2b",
+        "bytes": 2781746,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "0746712f81123603294d9780e128a2ea1b176f081765d37af50d164c1c8e2434"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record rec5ELeTdtQfsZ0oi on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/0746712f81123603.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/abff3324a62c571a.webp",
+      "sha256": "abff3324a62c571ae2e09b2e8881a7e7233d940350242b00613353ca7d35388d",
+      "bytes": 228530,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-10): Quick-Garden \u2014 LILLE Garden Office 4 \u00d7 5 m \u2014 Insulated; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "rec2K9ejMLjEPRKoq",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed professional photorealistic architectural catalogue concept, as realistic as a DSLR photograph in a quiet new garden setting. The described actual form takes priority over styling. Not a real supplier installation, no reference photographs used, no text, brands, people, furniture, dimension graphics or extensions. Use original neutral natural surroundings and natural overcast light, beautiful realistic grain and glazing, restrained landscaping, entire cabin and roof visible. Traditional pale timber horizontal interlocking log cabin, documented twin-wall 34+34mm configuration but exterior same form as ordinary 4m wide front by 5m depth. Broad low front-facing gabled charcoal roof, gentle slope, eave height approx 2m and ridge 2.43m, projecting front overhang, no extra canopy. On front LEFT exactly one double entrance door with classically divided glazed upper panels and timber solid lower sections. On front RIGHT exactly one paired rectangular timber window with grid muntins. The walls are natural light spruce and not stark modern cladding. Do not invent a visible insulation detail. Front-on architectural shot with all cabin visible in an original garden, subtle gravel base, no deck, no additional front openings or side bay.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/log-cabin-lille-34-34-mm-insulation-4-x-5-m-13-x-16-20-m2.html",
+      "original": {
+        "filename": "exec-ecc44873-2ade-4198-843a-8718ec279957.png",
+        "sha256": "2765be995b2c13fcd781d67c78fea6559ab1a5fc1ebf4c9832ca5a8fb11b7aa6",
+        "bytes": 2953074,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "abff3324a62c571ae2e09b2e8881a7e7233d940350242b00613353ca7d35388d"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record rec2K9ejMLjEPRKoq on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/abff3324a62c571a.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/70da67adb3ec38ed.webp",
+      "sha256": "70da67adb3ec38edde686a38cc74bb3b1001ac21a6cfa50f21ff13d5ce75c197",
+      "bytes": 179704,
+      "pixels": [
+        1200,
+        614
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-11): Quick-Garden \u2014 PREMIUM Garden Office 5 \u00d7 3 m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recXaAApdni8k0SQb",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed highly realistic exterior architectural photograph style illustration, closely grounded in the actual described model geometry, not an actual supplier photograph. Natural realistic wood texture, restrained ordinary Irish garden, soft daylight, camera at human eye level, original setting, whole building visible, no text, brands, people, implied extras, collage, copied composition or watermarks. Modern rectangular 5m by 3m enclosed garden room with attached 3m by 3m open covered right-side terrace under a single continuous low flat roof, overall approximately 8m across. All exterior walls clad in pale natural vertical timber boards, very thin dark roof edge and full-height squared broad deep cedar timber fascia. On leftmost front three tall equal charcoal-framed glazed modules including paired entrance doors, rest of enclosed front wall is completely solid timber. On the rightmost 3m of overall front, large rectangular open portal cut into timber wall, roof covering terrace, open front and large open right side framed by solid timber columns across full height, no glazing to close terrace. Inside covered opening one tall glazed opening in side of enclosed room. Show entire wide structure from slight front-right angle, natural lawn and paving, no furniture.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/garden-room-with-terrace-premium-34-mm-cladding-5x3-m-16x10-15-m2-9-m2.html",
+      "original": {
+        "filename": "exec-aa494ff4-15b5-44b7-b6b4-af02bb6d823e.png",
+        "sha256": "1102410472dd440a5460bcb20abfc56ec0a522106c2aa045e58b5c16e2fda54e",
+        "bytes": 2951733,
+        "pixels": [
+          1752,
+          897
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "70da67adb3ec38edde686a38cc74bb3b1001ac21a6cfa50f21ff13d5ce75c197"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recXaAApdni8k0SQb on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/70da67adb3ec38ed.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/f7352d89a61803a2.webp",
+      "sha256": "f7352d89a61803a23d8dbf51f760ed2f56246f2c89ea3e9ab052972d9d3d7cb6",
+      "bytes": 172956,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-12): Quick-Garden \u2014 PREMIUM Garden Office 6 \u00d7 4 m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recnCy08NkmZJhddo",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed highly realistic exterior architectural photograph style illustration, closely grounded in the actual described model geometry, not an actual supplier photograph. Natural realistic wood texture, restrained ordinary Irish garden, soft daylight, camera at human eye level, original setting, whole building visible, no text, brands, people, implied extras, collage, copied composition or watermarks. Rectangular 6m wide x 4m deep modern simple garden room. Very low almost flat roof with thin dark roof edge, pale vertical natural timber cladding continues uninterrupted to top, no projecting porch or roof overhang. Front left half four tall adjacent anthracite glazed modules, two fixed tall windows and a pair of tall glazed entrance doors; broad right half of front plain solid vertical timber with absolutely no additional opening. Right side has one single small vertical medium height rectangular window. Strictly no glass on right corner, no extra terrace or canopy, no deck, no porch. Front-right shallow three-quarter view on compact paving and lawn.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/garden-room-premium-34-mm-cladding-6x4-m-20x13-24-m2.html",
+      "original": {
+        "filename": "exec-63e47955-c242-44c5-b12c-f853255be39f.png",
+        "sha256": "e478760c2bcdcf0d317859f98e22bb0a11accc575fd73ec86895c8831fb994cd",
+        "bytes": 2661173,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "f7352d89a61803a23d8dbf51f760ed2f56246f2c89ea3e9ab052972d9d3d7cb6"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recnCy08NkmZJhddo on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/f7352d89a61803a2.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/169643d6e5c5055c.webp",
+      "sha256": "169643d6e5c5055c80694866a3be6f11f0c322a7df08c3b9267667a27250c602",
+      "bytes": 282990,
+      "pixels": [
+        1200,
+        1200
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-13): Quick-Garden \u2014 PREMIUM L Office Pod 2 \u00d7 2 m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recCdvhzJuoDrj3F0",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed highly realistic exterior architectural photograph style illustration, closely grounded in the actual described model geometry, not an actual supplier photograph. Natural realistic wood texture, restrained ordinary Irish garden, soft daylight, camera at human eye level, original setting, whole building visible, no text, brands, people, implied extras, collage, copied composition or watermarks. Compact square 2.15m by 2.15m upright office pod clad in pale narrow vertical boards, simple high box 2.5m with thin charcoal flat roof edge. Near front-left edge one narrow tall anthracite glazed vertical panel or visible doorway recess, front right at seated eye level wide short horizontal anthracite-framed window with a matching horizontal window wrapping around right corner on right wall, continuous corner glazing form, solid vertical timber panels above and below both windows. Actual entrance from left side (not visible from this angle). No oversized room or broad glass wall, keep compact cubic proportions. Photograph from front-right view at gentle distance, lawn and discreet base.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/garden-office-pod-premium-l-34mm-cladding-2x2m-66x66-4m2.html",
+      "original": {
+        "filename": "exec-3484baac-6010-4918-870f-b194909e289e.png",
+        "sha256": "df1e22428ddc733b6fa2739c93586451ef286b3a17d8688afbd62da18576a332",
+        "bytes": 2862122,
+        "pixels": [
+          1254,
+          1254
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "169643d6e5c5055c80694866a3be6f11f0c322a7df08c3b9267667a27250c602"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recCdvhzJuoDrj3F0 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/169643d6e5c5055c.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/4d21486954c0bfc5.webp",
+      "sha256": "4d21486954c0bfc528530738b9b3a6d527bb1dcb2f87b928adadbd8e2530d20b",
+      "bytes": 204082,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-14): Quick-Garden \u2014 STRONGHOLD Office 3 \u00d7 6 m \u2014 Twin Skin; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recGiUv7TVW9ZWgJu",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed highly realistic exterior architectural photograph style illustration, closely grounded in the actual described model geometry, not an actual supplier photograph. Natural realistic wood texture, restrained ordinary Irish garden, soft daylight, camera at human eye level, original setting, whole building visible, no text, brands, people, implied extras, collage, copied composition or watermarks. Traditional narrow elongated rectangular cabin, approximately 3m narrow gabled end by 6m long side, low shallow symmetric charcoal gabled roof with timber eaves and short 20cm overhang, horizontal pale spruce interlocking logs with notched corners. On the narrow gabled front end exactly a centrally placed large double timber French door with traditional window grids and solid lower panels. Long LEFT side visible exactly two equally spaced modest double paired rectangular timber windows with divided panes, no additional door. Both rear end and opposite side out of sight are plain. Eye-level view from front-left, unobstructed walls, natural lawn and paving.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/insulated-log-cabin-stronghold-3m-x-6m-10x20-ft-twinskin.html",
+      "original": {
+        "filename": "exec-2a8719c4-966c-4b17-a517-8d89c44a49eb.png",
+        "sha256": "c32e35859395e86a10ff78cbe8c3da01d0013d48a625f8d68e0bf91fc0b366d5",
+        "bytes": 2854727,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "4d21486954c0bfc528530738b9b3a6d527bb1dcb2f87b928adadbd8e2530d20b"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recGiUv7TVW9ZWgJu on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/4d21486954c0bfc5.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/c3d46a8d51db747c.webp",
+      "sha256": "c3d46a8d51db747c7f9050d32ba9f1aa33ebcf1d2d5205eb2a5a31083a502550",
+      "bytes": 189418,
+      "pixels": [
+        1200,
+        614
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-15): Quick-Garden \u2014 STRONGHOLD Office 3 \u00d7 10 m \u2014 Twin Skin; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "recAwfzWN7yA1UNaH",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed highly realistic exterior architectural photograph style illustration, closely grounded in the actual described model geometry, not an actual supplier photograph. Natural realistic wood texture, restrained ordinary Irish garden, soft daylight, camera at human eye level, original setting, whole building visible, no text, brands, people, implied extras, collage, copied composition or watermarks. Traditional extremely elongated rectangular narrow 3m by 10m cabin with horizontal pale untreated spruce interlocking logs and exposed junction notches, low shallow charcoal gabled roof ridge along long 10m axis and small 20cm overhang, 2.08m eaves and 2.49m ridge. Narrow 3m gabled entry end exactly central pair of timber French doors with grids in upper glazing and solid lower panels. Visible 10m long left side exactly three evenly distributed paired modest rectangular windows with timber cross muntins, no extra door, no uninterrupted glass wall. Show entire long cabin from one front-left three quarter angle so long rectangular proportions unmistakable, realistic perspective, simple grass and unobtrusive ground path.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/insulated-log-cabin-stronghold-3m-x-10m-10x33-ft-twinskin.html",
+      "original": {
+        "filename": "exec-b2de2b08-009f-4397-98cb-124146bbd1e4.png",
+        "sha256": "fd13e3e2605e5e0bbe4763ad6ba09b5223d1396575091b898dd41e7b4a9c33e2",
+        "bytes": 3021684,
+        "pixels": [
+          1752,
+          897
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "c3d46a8d51db747c7f9050d32ba9f1aa33ebcf1d2d5205eb2a5a31083a502550"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record recAwfzWN7yA1UNaH on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/c3d46a8d51db747c.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
+      }
+    },
+    {
+      "asset": "assets/img/8132f4bba6f004cb.webp",
+      "sha256": "8132f4bba6f004cba71d53836bd0c17db3d689be1bc119a8a2433b06f125c345",
+      "bytes": 225522,
+      "pixels": [
+        1200,
+        800
+      ],
+      "class": "AI_ILLUSTRATION",
+      "what": "Living in the Garden, Garden Rooms listing concept (GR-06-16): Quick-Garden \u2014 WISSOUS Garden Office 5 \u00d7 3 m; one possible configuration, not a supplier photograph",
+      "decision_ref": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-06",
+      "atlas_product_id": "reczTXdqSKKYAYLI2",
+      "depicts_named_product": true,
+      "depicts_named_organisation": false,
+      "generated": {
+        "tool": "OpenAI ImageGen (in ChatGPT)",
+        "date": "2027-01-01"
+      },
+      "prompt": "Single independently composed highly realistic exterior architectural photograph style illustration, closely grounded in the actual described model geometry, not an actual supplier photograph. Natural realistic wood texture, restrained ordinary Irish garden, soft daylight, camera at human eye level, original setting, whole building visible, no text, brands, people, implied extras, collage, copied composition or watermarks. Traditional squat rectangular garden log cabin approximately 5m broad gabled frontage and 3m deep, shallow symmetric front gable dark charcoal shingle roof, 2.02m eaves and 2.56m ridge with projecting 70cm front eave. Pale horizontal interlocking spruce timbers and corner notches. Exactly on front left tall glazed timber double entrance doors with solid lower panels; front right one paired rectangular timber window, mid-height not full height. Right wall one separate paired horizontal rectangular window. No extra front aperture or wall bay. Front-right three quarter view, small garden base and planting, cabin fills frame.",
+      "prompt_basis": {
+        "status": "RECORDED_AT_GENERATION",
+        "statement": "Exact prompt recorded at generation in the frozen, privately retained candidate manifest; no external image input."
+      },
+      "reference_inputs": [],
+      "product_source": "https://www.quick-garden.co.uk/garden-log-cabin-wissous-5m-x-3m-16x10-ft-44-mm.html",
+      "original": {
+        "filename": "exec-5a2fd6cc-7bc2-45d5-8464-3277e3ddf082.png",
+        "sha256": "b48d11faf84ab3de91acac9cc1c3117b57f8d037cefb3aa0437a516766cf6b17",
+        "bytes": 3039520,
+        "pixels": [
+          1536,
+          1024
+        ],
+        "source": "Privately retained original PNG from Garden Rooms review batch 06; candidate manifest SHA-256 a0e1b6016b77aa3fd876390eace5788f8f16355d1a299ce1d39abe4bc4db5555",
+        "content_credentials": "Embedded C2PA marker observed in original PNG; cryptographic signature, issuer, and ingredient count not independently validated."
+      },
+      "derivative": {
+        "process": "Pillow 13.0.0, RGB LANCZOS resize to 1200px wide, quality 86 WebP method 6, no crop or other edit; original PNG preserved privately.",
+        "sha256": "8132f4bba6f004cba71d53836bd0c17db3d689be1bc119a8a2433b06f125c345"
+      },
+      "supplier_permission": {
+        "status": "NOT_GRANTED",
+        "statement": "No supplier photo permission relied upon for this generated image or its publication. No supplier photograph was a generation input."
+      },
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "permitted_surfaces": [
+        "discovery"
+      ],
+      "review_status": "APPROVED by Colin MacAulay (founder), 2027-01-01, for Atlas record reczTXdqSKKYAYLI2 on discovery-living-in-the-garden.html only (gallery tile, maker range and building detail); temporary until a cleared exact-model image is available.",
+      "human_review": {
+        "reviewer": "Colin MacAulay (founder)",
+        "date": "2027-01-01",
+        "attests": "At 11:08:17 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 16 images\u201d in reply to the question: \u201cApprove these 15 new AI images and the one corrected DREUX image together for one protected release, with all other listing information unchanged?\u201d. Approved exact reviewed derivative assets/img/8132f4bba6f004cb.webp with caption AI concept illustration of one possible configuration. Design details vary.. Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation. Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data."
       }
     }
   ],
