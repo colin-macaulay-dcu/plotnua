@@ -1,0 +1,1018 @@
+{
+  "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-09",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-01",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Fifty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1 January 2027. Delivered review PDF SHA-256 6dcc0f519b0ac875d68d7de5eef2ea0ebc96739532ed8bffb9f974f135067ddf; frozen candidate manifest SHA-256 bd7fa3f98f17e650d90bb9f9c9b995b920723ca1ba67f0dbc9b4d1e6ccb4c448. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 15:29:33 Dublin on 2027-01-01, Colin MacAulay selected \u201cYes, approve all 50 images\u201d in reply to the question: \u201cApprove all 50 reviewed illustrations for one protected release once the checks clear, leaving all other listing information unchanged?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-09-01",
+      "asset": "assets/img/74461b57eb2f5907.webp",
+      "sha256": "74461b57eb2f5907ac363e6d562d0c2d665e6d54d8faad65bdc31b658e550946",
+      "atlas_product_id": "recBNvHGTweLtP11Q",
+      "collection": "rooms",
+      "organisation": "Quinn Offsite Ltd",
+      "product": "Quinn Offsite Studio Collection",
+      "source_file": "exec-717e7d44-355c-491a-aced-ca2fb985fa17.png",
+      "original_file": "exec-717e7d44-355c-491a-aced-ca2fb985fa17.png",
+      "original_sha256": "eb20a8711b1a741c189e0b247669600fb10de23812d5a4f96704432dac84737b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quinnoffsite.com/timber-frame-garden-rooms-1; https://primary.jwwb.nl/public/m/v/o/temp-slcrvzdqazirjamcdwcs/nano-collection-high.png?crop=1%3A1&enable=upscale&enable-io=true&width=800",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "One independently rendered example of this customisable collection; not exact measured dimensions."
+      ]
+    },
+    {
+      "id": "GR-09-02",
+      "asset": "assets/img/ecd9683f363bcfb2.webp",
+      "sha256": "ecd9683f363bcfb2ddc81cbf537719ef5a79ff8cf1f3f4feba72c7481fa9978a",
+      "atlas_product_id": "recV5fkX17bQhKyK6",
+      "collection": "rooms",
+      "organisation": "Quinn Offsite Ltd",
+      "product": "Quinn Offsite Luxuriance Collection",
+      "source_file": "exec-ba01263a-8ced-4d7c-a96f-2178ea44ef1c.png",
+      "original_file": "exec-ba01263a-8ced-4d7c-a96f-2178ea44ef1c.png",
+      "original_sha256": "977bba9ee9f953161a2c01975c22f3377dd889951ccd96e3a41912c8c62e306b",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quinnoffsite.com/timber-frame-garden-rooms-1; https://primary.jwwb.nl/public/m/v/o/temp-slcrvzdqazirjamcdwcs/deluxe-collection-high.png?crop=1%3A1&enable=upscale&enable-io=true&width=800",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "One independently rendered customisable collection example, not measured specification."
+      ]
+    },
+    {
+      "id": "GR-09-03",
+      "asset": "assets/img/905d86c56dc6f428.webp",
+      "sha256": "905d86c56dc6f42840d13085e0156d4f069d08bc0b278d8fac7b963b67abad16",
+      "atlas_product_id": "recVIn52BXtBRL0XY",
+      "collection": "rooms",
+      "organisation": "Sonic Box Studios",
+      "product": "Sonic Box SB-4 (Pro)",
+      "source_file": "exec-0cda4aa3-83c8-4900-8ea1-a49bc024759c.png",
+      "original_file": "exec-0cda4aa3-83c8-4900-8ea1-a49bc024759c.png",
+      "original_sha256": "f51498e06b8718d27b2f3d6fd81ffa34a84899e51ab7f20d0ccd0948e7f0f916",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.sonicboxstudios.co.uk/sonic-box-models; https://sonicboxstudios.co.uk/kent-bz83x/",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "One supplier-documented bespoke SB-4 installation configuration, not a standard exterior or guarantee of included finishes."
+      ]
+    },
+    {
+      "id": "GR-09-04",
+      "asset": "assets/img/b338b357161179a5.webp",
+      "sha256": "b338b357161179a54366afe8d17aada2f8c0824fdeef5bf9ff7cf5efefd54623",
+      "atlas_product_id": "recn7Scwt64Udigb5",
+      "collection": "rooms",
+      "organisation": "Waltons",
+      "product": "The Classic Insulated Garden Room 6m x 4m",
+      "source_file": "exec-0f536855-2f9f-4ded-9b22-2e3276aa5ce3.png",
+      "original_file": "exec-0f536855-2f9f-4ded-9b22-2e3276aa5ce3.png",
+      "original_sha256": "59e86ec8ad49164755ec6e1ef6784277296fb6898e7f74c7ef8edaa329f28d0f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.waltons.co.uk/products/the-classic-insulated-garden-room; https://www.elbecgardenbuildings.co.uk/the-mercia-classic-insulated-garden-room-6m-x-4m/p5779; https://www.elbecgardenbuildings.co.uk/images/products/standard/5779_1330.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Specific 6\u00d74 Mercia/Waltons model with consistent SKU and dimensions; one possible timber-framed opening configuration."
+      ]
+    },
+    {
+      "id": "GR-09-05",
+      "asset": "assets/img/c2396483405d2690.webp",
+      "sha256": "c2396483405d2690e23ce46350baf2ec277da9497a36abd790ac01e64b1343f3",
+      "atlas_product_id": "recmUztxenbT07NQD",
+      "collection": "rooms",
+      "organisation": "Waltons",
+      "product": "The Thoresby Premium Insulated Garden Room 4m x 3m",
+      "source_file": "exec-2e2eb817-3aba-4f98-8ec9-dc0f3a3acdd8.png",
+      "original_file": "exec-2e2eb817-3aba-4f98-8ec9-dc0f3a3acdd8.png",
+      "original_sha256": "faf0a7cb11df91d3a12a97ba9f87f111ef63aa02d67d620b45168c93339a2887",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.waltons.co.uk/products/the-thoresby-premium-insulated-garden-room; https://merciagardenproducts.co.uk/products/the-thoresby-premium-insulated-garden-room?Size=4m+x+3m&Windows+and+Doors=Wooden+Windows+%26+Doors; https://www.elbecgardenbuildings.co.uk/images/products/standard/7513_20329.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 4\u00d73 model, timber window and door selection; opening positions configurable."
+      ]
+    },
+    {
+      "id": "GR-09-06",
+      "asset": "assets/img/83b9f8ce56843b21.webp",
+      "sha256": "83b9f8ce56843b214d700368ab16bd58e7e422d9763c14a4717e00ca04d25891",
+      "atlas_product_id": "recFQ6LsmRjnd581W",
+      "collection": "rooms",
+      "organisation": "Waltons",
+      "product": "The Thoresby Premium Insulated Garden Room 5m x 3m",
+      "source_file": "exec-ebb9fd2f-b75c-49f1-b83e-bf36110d4aef.png",
+      "original_file": "exec-ebb9fd2f-b75c-49f1-b83e-bf36110d4aef.png",
+      "original_sha256": "e08564754f08e4e1970958138c79056dffd5fb7320697edb6b14dbd782797e80",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.waltons.co.uk/products/the-thoresby-premium-insulated-garden-room; https://merciagardenproducts.co.uk/products/the-thoresby-premium-insulated-garden-room?Size=5m+x+3m&Windows+and+Doors=Wooden+Windows+%26+Doors; https://www.elbecgardenbuildings.co.uk/images/products/standard/7520_20347.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 5\u00d73 model, timber window and door selection; opening positions configurable."
+      ]
+    },
+    {
+      "id": "GR-09-07",
+      "asset": "assets/img/b4e5c3619a10e4f8.webp",
+      "sha256": "b4e5c3619a10e4f89a9e209bc8f9173495d408118b4620c067080adb727d70e8",
+      "atlas_product_id": "recErdzg5LWrkYNas",
+      "collection": "rooms",
+      "organisation": "SIPS-House",
+      "product": "SIPS Garden Office IRIS",
+      "source_file": "exec-437e1c3d-a364-4ff5-957b-1e1b9470814b.png",
+      "original_file": "exec-437e1c3d-a364-4ff5-957b-1e1b9470814b.png",
+      "original_sha256": "efaf48a7f272da4d87113149381ee5a9693295301f5a00a3f611cb229f732701",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sips-house.com/product/sips-grarden-office-iris/; https://sips-house.com/wp-content/uploads/2025/10/02-SIPS-Garden-Room-Office-IRIS-\u2013-Home-Working-Space-in-Garden-www.sips-house.com_-600x600.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "nominal 4.2\u00d72.5m; front left single glazed door immediately abutting wide picture window; blank portion timber at right."
+      ]
+    },
+    {
+      "id": "GR-09-08",
+      "asset": "assets/img/15e72b3f3b160054.webp",
+      "sha256": "15e72b3f3b1600548f1789a6a4b58a99612fadaee6e4b2e9566a0d46ef5cdd06",
+      "atlas_product_id": "recMEoBeFD3t9qknz",
+      "collection": "rooms",
+      "organisation": "SIPS-House",
+      "product": "SIPS Garden Office LILLY",
+      "source_file": "exec-e38380b7-dbff-414a-bbff-40da55d09ae0.png",
+      "original_file": "exec-e38380b7-dbff-414a-bbff-40da55d09ae0.png",
+      "original_sha256": "676af0662a232f739a7fbe682a786140c9eff31cc331c69d812da5edd1165720",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sips-house.com/product/garden-office-lilly-sips-kit/; https://sips-house.com/wp-content/uploads/2025/11/5x3m-garden-office-kit-sips-natural-pine-cladding-Lilly-SIPS-HOUSE-600x600.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "nominal 5.2\u00d73m; pine finish, single glazed door + wide picture panel in grouped left opening, solid wall right."
+      ]
+    },
+    {
+      "id": "GR-09-09",
+      "asset": "assets/img/25ebe3c19f7b2753.webp",
+      "sha256": "25ebe3c19f7b2753691a83f8672ddec4cf24a515eaf78e2c96f9e02955bdbe22",
+      "atlas_product_id": "recd1HzZxLve2wQal",
+      "collection": "rooms",
+      "organisation": "SIPS-House",
+      "product": "SIPS Garden Office DAISY",
+      "source_file": "exec-b72b5773-2613-45b4-8f79-e8db452bd988.png",
+      "original_file": "exec-b72b5773-2613-45b4-8f79-e8db452bd988.png",
+      "original_sha256": "43a08624e59a4e9b61c6fe286b7564130de298748506d701e1e68807aac26dd2",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sips-house.com/product/garden-office-daisy-5x4m/; https://sips-house.com/wp-content/uploads/2025/11/5x4-contemporary-garden-room-with-natural-larch-exterior-cladding-in-a-landscaped-garden-setting-SIPS-HOUSE-DAISY-600x600.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "nominal 5.2\u00d74m; weathered larch cladding, front grouped door and large fixed picture panel left, solid right."
+      ]
+    },
+    {
+      "id": "GR-09-10",
+      "asset": "assets/img/f0549c5abaa08b7b.webp",
+      "sha256": "f0549c5abaa08b7b69ea89e1972c15aba688fe5aa6aa55b88477211ad723cb0a",
+      "atlas_product_id": "recVNmE92vIrF71er",
+      "collection": "rooms",
+      "organisation": "SIPS-House",
+      "product": "SIPS Garden Room ALOE",
+      "source_file": "exec-ed608bb7-d3e5-466c-b36f-49317bfc4f2e.png",
+      "original_file": "exec-ed608bb7-d3e5-466c-b36f-49317bfc4f2e.png",
+      "original_sha256": "20d0b8253135c5556d816f09f9b0c44f5d217d96bebdba6898050ea38c5654ec",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sips-house.com/product/garden-room-aloe-6x4m/; https://sips-house.com/wp-content/uploads/2025/11/20-8m2-garden-room-nordic-thermowood-exterior-SIPS-HOUSE-600x600.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "nominal 6.4\u00d73.9m; vertical thermowood, wide solid right half, single glazed door adjoining panoramic fixed pane left."
+      ]
+    },
+    {
+      "id": "GR-09-11",
+      "asset": "assets/img/83e01272b7f10598.webp",
+      "sha256": "83e01272b7f10598d9133a45ed05a03b5e6e998b3bd0d995da7a4c55a48b1a39",
+      "atlas_product_id": "recLFcbd91L8vYyeC",
+      "collection": "rooms",
+      "organisation": "SIPS-House",
+      "product": "SIPS Garden Room POPPY",
+      "source_file": "exec-7fad017a-938e-456c-a71f-33ee7bd766d6.png",
+      "original_file": "exec-7fad017a-938e-456c-a71f-33ee7bd766d6.png",
+      "original_sha256": "6370295fe7f699c0f40644eb829c089c3a9fd757ea97e816e6f9b9f119af1024",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sips-house.com/product/garden-room-poppy-6x5m/; https://sips-house.com/wp-content/uploads/2025/11/nordic-thermowood-sips-garden-room-POPPY-SIPS-HOUSE-600x600.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "nominal 6.2\u00d75m; gold thermowood; grouped one door and wide pane left, solid right, tall narrow dark opening on left return."
+      ]
+    },
+    {
+      "id": "GR-09-12",
+      "asset": "assets/img/5d3c267d4ee8ef26.webp",
+      "sha256": "5d3c267d4ee8ef26aab27fa35135bf7fd9f968320805651630359a526c03cc4e",
+      "atlas_product_id": "recWfFQ7j7PLFXDwz",
+      "collection": "rooms",
+      "organisation": "SIPS-House",
+      "product": "SIPS Garden Room LOTUS",
+      "source_file": "exec-470ffa8f-bdd6-4926-8787-718a3d19ee6f.png",
+      "original_file": "exec-470ffa8f-bdd6-4926-8787-718a3d19ee6f.png",
+      "original_sha256": "119ae3560209644c4057b96ee2b8a8def7009a16aa76a50de71cce73a92960ae",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sips-house.com/product/garden-room-lotus-11-8x-5-0m/; https://sips-house.com/wp-content/uploads/2025/11/SIP_GardenRoom_48_4m2_Exterior-600x600.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "nominal 11.8\u00d75.0m; long facade with left wide picture window, central broad glazed opening and narrower tall right window with solid separators."
+      ]
+    },
+    {
+      "id": "GR-09-13",
+      "asset": "assets/img/a3cf2732f0c7b923.webp",
+      "sha256": "a3cf2732f0c7b923118f1813a31bd17c88f03b1c9c6e11aca8b9ead21f3bb9be",
+      "atlas_product_id": "rec2kgqP990nZPkmN",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Room Barbados Plus with Storage",
+      "source_file": "exec-39c3b9dd-a203-4490-af30-6f23977e8344.png",
+      "original_file": "exec-39c3b9dd-a203-4490-af30-6f23977e8344.png",
+      "original_sha256": "3ce7c65fb844bd60b951bed63e72dceb187581d4f65a00cab5ef7798fea44945",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-storage-shed-barbados-plus-g0295/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-storage-shed-barbados-plus-g0295.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0295 primary render: pent roof, full timber shed entrance left, four tall front windows and double door."
+      ]
+    },
+    {
+      "id": "GR-09-14",
+      "asset": "assets/img/c90a4795c3ed5f7e.webp",
+      "sha256": "c90a4795c3ed5f7eb4cd8b9c4fa47824208cbfbf6bad14e079b60bd3cde6d853",
+      "atlas_product_id": "recQIhbMjC2B1EJvR",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Modern Garden Room Roberta",
+      "source_file": "exec-f9a8f8cc-f2ce-48d0-91b6-b718dd5fd1db.png",
+      "original_file": "exec-f9a8f8cc-f2ce-48d0-91b6-b718dd5fd1db.png",
+      "original_sha256": "ff0938e85c6e7beae13bc4d100409aef2cf42c515ef6764efd728fc45b7ac06f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/modern-garden-room-roberta-g0396/; https://summerhouse24.ie/wp-content/uploads/2024/06/modern-garden-room-roberta-g0396.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0396 primary render: flat timber fascia, two wide triple-panel aluminium sliding doors across front."
+      ]
+    },
+    {
+      "id": "GR-09-15",
+      "asset": "assets/img/00e74d20e9b4d479.webp",
+      "sha256": "00e74d20e9b4d479e809f3d408dc1b8b70afa1732eeeff754f0f98cc77a34033",
+      "atlas_product_id": "recTm0jDWfdkDrV1T",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Garden Room Hansa E",
+      "source_file": "exec-53592788-977f-412e-bbe6-06b096ac4f09.png",
+      "original_file": "exec-53592788-977f-412e-bbe6-06b096ac4f09.png",
+      "original_sha256": "2c0d7829c3f7483cdd8f7d29b643991d1419a582909c1fb17fc8ef7e4c8f4902",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-hansa-e-g0251/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-hansa-e-g0251.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0251 direct render and specifications approximately 6.98\u00d73.98m flat, front two tall windows, double door, one tall window right, two tall side."
+      ]
+    },
+    {
+      "id": "GR-09-16",
+      "asset": "assets/img/0e7e81641b5da57d.webp",
+      "sha256": "0e7e81641b5da57d9ccf656fcf97505a11b7646102a22cd58ae9c33521e55560",
+      "atlas_product_id": "recrTAV9qTBQqNMhB",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Garden Room Hansa F",
+      "source_file": "exec-214253b3-a423-46dc-88f7-d23c55c035b5.png",
+      "original_file": "exec-214253b3-a423-46dc-88f7-d23c55c035b5.png",
+      "original_sha256": "2fa9222f9c0f086e3b9c04fa8bcd418ee79361497651e8a8d5bc6cca4f5b2aa8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-hansa-f-g0252/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-hansa-f-g0252-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0252 direct render: apex roof ridge parallel long frontage; two tall windows left, double doors, one tall window right; right return blank."
+      ]
+    },
+    {
+      "id": "GR-09-17",
+      "asset": "assets/img/299bf9dd91f63767.webp",
+      "sha256": "299bf9dd91f63767b144092e05b76b5522b377bd0dc463a26b7332da2031009f",
+      "atlas_product_id": "recw0oy0R5hOJwoAs",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large Garden Room C",
+      "source_file": "exec-6c3e5645-1e58-488a-81e3-ed348f442ad2.png",
+      "original_file": "exec-6c3e5645-1e58-488a-81e3-ed348f442ad2.png",
+      "original_sha256": "a372a50b3e3f4d3938aa824bf21405da7eea05d5ca209af11d80cf05cf0b3259",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/large-garden-room-c-g0228/; https://summerhouse24.ie/wp-content/uploads/2024/06/large-garden-room-c-g0228-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0228 direct render ~7.98\u00d73.98m, apex, four tall windows front two either side of double door, two side windows possible."
+      ]
+    },
+    {
+      "id": "GR-09-18",
+      "asset": "assets/img/242700621a5d1e06.webp",
+      "sha256": "242700621a5d1e069477d75c5bad339f387d992dce3c84599c633796f174d08e",
+      "atlas_product_id": "recgzy5w1BEgaXIWh",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Table-Tennis Room Hansa A",
+      "source_file": "exec-d6b744dc-95b6-4074-b605-f097f9b40716.png",
+      "original_file": "exec-d6b744dc-95b6-4074-b605-f097f9b40716.png",
+      "original_sha256": "15ec504ecf4d87435941a285b5ac80ba4dd637db4c9537d5ca05bd08525726d2",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-table-tennis-room-hansa-a-g0194/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-table-tennis-room-hansa-a-g0194.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0194 lead render flat roof and front four windows flanking central double door; supplier dimensional suffix inconsistent, proportions only."
+      ]
+    },
+    {
+      "id": "GR-09-19",
+      "asset": "assets/img/ecf0a07127f178f6.webp",
+      "sha256": "ecf0a07127f178f659c084d981e96a964ed7b242e6671ad6f31bdc7a3e62cbfd",
+      "atlas_product_id": "recjtDoDYtp7TKCze",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden Snooker Room Hansa B",
+      "source_file": "exec-f3808cd9-c250-4a85-a9c9-ceb39b6138c4.png",
+      "original_file": "exec-f3808cd9-c250-4a85-a9c9-ceb39b6138c4.png",
+      "original_sha256": "513395dd0284122bfc68e8d92cd94bf8a084c638e86692e67882423c6c27d6c3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-snooker-room-hansa-b-g0195/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-snooker-room-hansa-b-g0195.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0195 direct render ~7.98\u00d74.98, flat roof and symmetrical tall windows/double doors."
+      ]
+    },
+    {
+      "id": "GR-09-20",
+      "asset": "assets/img/b3c80d9468ee110a.webp",
+      "sha256": "b3c80d9468ee110a80ab58c468f0f9f5b494b00f6c8b496aef1278c7409b5b3e",
+      "atlas_product_id": "rechyfJmxqpq0gXar",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Contemporary Garden Room Aurora",
+      "source_file": "exec-25a50cea-fc90-4c50-b6e0-9507157bc92f.png",
+      "original_file": "exec-25a50cea-fc90-4c50-b6e0-9507157bc92f.png",
+      "original_sha256": "b95bd323be653f61ce721b9ddcd1023462e55e90c8534ad375b52c01bd58b741",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/contemporary-garden-room-aurora-g0384/; https://summerhouse24.ie/wp-content/uploads/2024/06/contemporary-garden-room-aurora-G0384-01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0384 model render: two dark aluminium sliding assemblies meeting left corner, front right two tall pale timber-framed windows, flat roof."
+      ]
+    },
+    {
+      "id": "GR-09-21",
+      "asset": "assets/img/ec8134c02c73e909.webp",
+      "sha256": "ec8134c02c73e909b9eb7f154fdb50925a869220b71dd430589a883d26a47c61",
+      "atlas_product_id": "rec6JXaajiwtnUdwY",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 3 m x 3 m - woodgrain composite",
+      "source_file": "exec-ebd83341-e402-4be6-9fe6-a15a0023d89d.png",
+      "original_file": "exec-ebd83341-e402-4be6-9fe6-a15a0023d89d.png",
+      "original_sha256": "5169c79ef27e19c97c7d19f4cdd1099b298f3c719b3f0162fc13f75315af7b0f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://www.steeltechsheds.ie/wp-content/uploads/Steeltech-Downloadable-Brochure-0225.pdf#page=14",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Matrix verifies exact size and woodgrain composite finish; standard half-glazed door and window are documented family configuration; no exact 3\u00d73 woodgrain photo verified."
+      ]
+    },
+    {
+      "id": "GR-09-22",
+      "asset": "assets/img/1e2e98d2a5b9198f.webp",
+      "sha256": "1e2e98d2a5b9198f4be7ad2f5cf59dce4f8005708625b009e577483d38e20b9e",
+      "atlas_product_id": "recjgqTDUHFpSLnQd",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 4 m x 3 m - grey",
+      "source_file": "exec-3f8818d1-ec9e-4598-bbad-1e3b470029ab.png",
+      "original_file": "exec-3f8818d1-ec9e-4598-bbad-1e3b470029ab.png",
+      "original_sha256": "bbf148763b12adf61a201ea929387f78f5c0cfb30f637ea865e7e81ae8c0eaa8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://www.steeltechsheds.ie/wp-content/uploads/Steeltech-Downloadable-Brochure-0225.pdf#page=14; https://www.steeltechsheds.ie/wp-content/uploads/4m-x-3m-gw-office.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 4\u00d73 grey first-party example visually verified, rendered independently, standard size and appearance."
+      ]
+    },
+    {
+      "id": "GR-09-23",
+      "asset": "assets/img/8bc3412c998b8090.webp",
+      "sha256": "8bc3412c998b809000b6cb42edcc08cde2348f84c8463e8c34dc4c0528eac55d",
+      "atlas_product_id": "recF5h6dy0Aa4h2o9",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 4 m x 3 m - woodgrain composite",
+      "source_file": "exec-a2aef888-9907-4525-9019-50f52eaa672a.png",
+      "original_file": "exec-a2aef888-9907-4525-9019-50f52eaa672a.png",
+      "original_sha256": "1c7e518db85e276dc5a4c42e00361f32a3e23f56499290ade2a9f4bffa9abba8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://www.steeltechsheds.ie/wp-content/uploads/Steeltech-Downloadable-Brochure-0225.pdf#page=14; https://www.steeltechsheds.ie/wp-content/uploads/4m-x-3m-wg-office.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 4\u00d73 woodgrain first-party example visually verified; wood effect is composite steel, not timber."
+      ]
+    },
+    {
+      "id": "GR-09-24",
+      "asset": "assets/img/5a2f66c19465d956.webp",
+      "sha256": "5a2f66c19465d956643263ee9070a0a7f7c6b9ac946fe198313090ebb959e099",
+      "atlas_product_id": "recLnwgY1hYQ7RoFZ",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 5 m x 3 m - grey",
+      "source_file": "exec-618ad889-4211-4383-8453-52b14a2c9c88.png",
+      "original_file": "exec-618ad889-4211-4383-8453-52b14a2c9c88.png",
+      "original_sha256": "53c5d4ffdb7c8d19f7216230027a3a4672aaea63cb304febec1698f8dacb6f4d",
+      "visible_caption": "AI concept illustration of one possible upgraded glazing configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://www.steeltechsheds.ie/wp-content/uploads/Steeltech-Downloadable-Brochure-0225.pdf#page=14; https://www.steeltechsheds.ie/wp-content/uploads/5m-x-3m-office.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 5\u00d73 grey example, triple tall panes and separate glazed entrance shown as an upgraded example, not guaranteed standard."
+      ]
+    },
+    {
+      "id": "GR-09-25",
+      "asset": "assets/img/7e1f3275ba0f4ae3.webp",
+      "sha256": "7e1f3275ba0f4ae33af536bf180403acc967f551e270bc632a3e2e413370351c",
+      "atlas_product_id": "recdwhLA4peghJDCp",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 5 m x 3 m - woodgrain composite",
+      "source_file": "exec-97924bb2-8867-40ee-944c-d4bb9d186672.png",
+      "original_file": "exec-97924bb2-8867-40ee-944c-d4bb9d186672.png",
+      "original_sha256": "1754026c952b5ee3de9667990edaada1ede0eec8c973179135df0b539ad47e39",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://www.steeltechsheds.ie/wp-content/uploads/Steeltech-Downloadable-Brochure-0225.pdf#page=14",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Size and selectable woodgrain steel composite option verified; standard family half-glazed door and separate window, not exact facade."
+      ]
+    },
+    {
+      "id": "GR-09-26",
+      "asset": "assets/img/374f9484bd57a3ed.webp",
+      "sha256": "374f9484bd57a3edf46ffd57c2a9718649c8ef57712a353e2d6af78bca2dd1b4",
+      "atlas_product_id": "rec5fNhz7DqBLYWCj",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 6 m x 3 m - grey",
+      "source_file": "exec-d1061c62-9d15-4b26-a0dc-0d01d2809898.png",
+      "original_file": "exec-d1061c62-9d15-4b26-a0dc-0d01d2809898.png",
+      "original_sha256": "cbfb6483e1f482b262116b5416c0a087e4535ddeed33bdfa92cdba9e7a5ac924",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://thecarlowyard.com/wp-content/uploads/2024/07/HOME-OFFICE-GARDEN-ROOM-Brochure-06-24.pdf#page=5",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 6\u00d73 standard named in Steeltech brochure page 5; half-glazed hinge door and mid-rail window; placement flexible."
+      ]
+    },
+    {
+      "id": "GR-09-27",
+      "asset": "assets/img/668e65b7de45fc2b.webp",
+      "sha256": "668e65b7de45fc2b80a64611016d5c9174e5135083bc4fc16fe5de430cf43cbf",
+      "atlas_product_id": "recuWKnbVWYbEhrK3",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 6 m x 3 m - woodgrain composite",
+      "source_file": "exec-4b5ca2e0-3544-4fc5-ae16-9ac0600a8b4b.png",
+      "original_file": "exec-4b5ca2e0-3544-4fc5-ae16-9ac0600a8b4b.png",
+      "original_sha256": "3c8b5d0e8144419c84b049b00cf62ee771df1869ca3a0731f498de955ec8df53",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://thecarlowyard.com/wp-content/uploads/2024/07/HOME-OFFICE-GARDEN-ROOM-Brochure-06-24.pdf#page=5",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact standard 6\u00d73 layout quoted in brochure and woodgrain finish verified in supplier matrix; configurable finish adaptation."
+      ]
+    },
+    {
+      "id": "GR-09-28",
+      "asset": "assets/img/5c96adb50c3e4392.webp",
+      "sha256": "5c96adb50c3e4392bd9d6719ea1e4f70a220a333fe4dab0faa7516fbfdc661d4",
+      "atlas_product_id": "recUKmP4ZlYiDeVLd",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 5 m x 3 m Shed/Office Combo - grey",
+      "source_file": "exec-84ab7107-c142-4936-a11a-170ed38b5d1f.png",
+      "original_file": "exec-84ab7107-c142-4936-a11a-170ed38b5d1f.png",
+      "original_sha256": "c82440668867c0e0171ae1c541cfb69ff384eeecfdaf5c0bb24db58bd05c3941",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://thecarlowyard.com/wp-content/uploads/2024/07/HOME-OFFICE-GARDEN-ROOM-Brochure-06-24.pdf#page=4",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 5\u00d73 combo named in Steeltech-branded brochure, full-glazed office door, tall office window, separate solid storage door."
+      ]
+    },
+    {
+      "id": "GR-09-29",
+      "asset": "assets/img/be292c99cd57d408.webp",
+      "sha256": "be292c99cd57d408be01168b4a70bb3637ea8719d0b92396c8d30912c94c00dc",
+      "atlas_product_id": "recW7uUuoy4Wfm9q5",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 5 m x 3 m Shed/Office Combo - woodgrain composite",
+      "source_file": "exec-c66e0cdf-93c0-4dd9-b5b0-4d3d12bdb912.png",
+      "original_file": "exec-c66e0cdf-93c0-4dd9-b5b0-4d3d12bdb912.png",
+      "original_sha256": "4a7dc0acb623e398b74c956141a14bd6a98070164fff45c56632535c10cefda7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://thecarlowyard.com/wp-content/uploads/2024/07/HOME-OFFICE-GARDEN-ROOM-Brochure-06-24.pdf#page=4",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 5\u00d73 combo layout from Steeltech-branded brochure, woodgrain finish verified selectable in matrix; not an actual installed product photo."
+      ]
+    },
+    {
+      "id": "GR-09-30",
+      "asset": "assets/img/35b24a8b21cd2ced.webp",
+      "sha256": "35b24a8b21cd2ced4b2a961f652d8e2c5197f3c560739c5f398c73b7124845f0",
+      "atlas_product_id": "recMoOtahhXPEK7xM",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 6 m x 3 m Shed/Office Combo - grey",
+      "source_file": "exec-463dcdb4-90a4-46df-a001-b2f634bdeb7f.png",
+      "original_file": "exec-463dcdb4-90a4-46df-a001-b2f634bdeb7f.png",
+      "original_sha256": "8271442c352d961371b7f3b89d2ce3dea3e44397b17a68b9fbc0eab8f0d3d650",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://thecarlowyard.com/wp-content/uploads/2024/07/HOME-OFFICE-GARDEN-ROOM-Brochure-06-24.pdf#page=5; https://www.steeltechsheds.ie/wp-content/uploads/half-shed-half-office.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 6\u00d73 combo and independent visual inspection of Irish site example: shallow apex with long ridge, two doors at opposite ends and office side window."
+      ]
+    },
+    {
+      "id": "GR-09-31",
+      "asset": "assets/img/5bce6dc9ee7931e8.webp",
+      "sha256": "5bce6dc9ee7931e81d084b1b74ea36bf71b0e3d4e4186e164209e83fcb0d7e10",
+      "atlas_product_id": "recoyHTOe3a23d2xv",
+      "collection": "rooms",
+      "organisation": "Steeltech Sheds",
+      "product": "Steeltech Home Office 6 m x 3 m Shed/Office Combo - woodgrain composite",
+      "source_file": "exec-ca91ada8-da6c-44ae-b4d7-c6c9a3749094.png",
+      "original_file": "exec-ca91ada8-da6c-44ae-b4d7-c6c9a3749094.png",
+      "original_sha256": "a12b29b5e283f80e5402664cc9f32b0b56de26d18174c5ecc1d03253c766ef6a",
+      "visible_caption": "AI concept illustration of one possible upgraded glazing configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.steeltechsheds.ie/products/home-offices/; https://thecarlowyard.com/wp-content/uploads/2024/07/HOME-OFFICE-GARDEN-ROOM-Brochure-06-24.pdf#page=5",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact 6\u00d73 combo brochure pent example with four-part sliding glazing, opening casement and solid store door. Woodgrain option verified; optional glazing, not standard guarantee."
+      ]
+    },
+    {
+      "id": "GR-09-32",
+      "asset": "assets/img/0d49eb1ac1187506.webp",
+      "sha256": "0d49eb1ac11875060dd43c97808659c193ccb1a624ba40abc359fcb221d4f584",
+      "atlas_product_id": "recI4u9qUr2DfWHdo",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 3m Composite Black \u2014 Sliding Door",
+      "source_file": "exec-6a8c9770-88db-47d1-a2d4-db05e899c980.png",
+      "original_file": "exec-6a8c9770-88db-47d1-a2d4-db05e899c980.png",
+      "original_sha256": "c1c13241531d897cafea60db4bc03b67635ab7f1f2e6793e3b197de66b81311e",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 3m Composite Black, 2m slide door and 1x1m window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-33",
+      "asset": "assets/img/2074889e86240e04.webp",
+      "sha256": "2074889e86240e047c82700e2e062a1c77a3ddcd7e3d82468c565aa3285580be",
+      "atlas_product_id": "rec7va4elQhxQ0YvV",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 3m Siberian Larch \u2014 Extended Canopy",
+      "source_file": "exec-5d37fd29-c07b-46b4-9c01-d38c59f95d85.png",
+      "original_file": "exec-5d37fd29-c07b-46b4-9c01-d38c59f95d85.png",
+      "original_sha256": "cb6f35187de5dfe008a1ab48cbf707fc6a05a640cea097f75a77369e92f4ae04",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 3m Siberian larch, 2m slide door and extended canopy. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-34",
+      "asset": "assets/img/90d74a9ad13108cc.webp",
+      "sha256": "90d74a9ad13108ccc71c054ee7ebf0f2e3da49e5cb601e9ec2a6242239bdef9e",
+      "atlas_product_id": "recoxB8dRxrqmSg7L",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 3m Siberian Larch \u2014 Sliding Door + Window",
+      "source_file": "exec-af12ff35-c10f-4399-bc64-b1879848f66d.png",
+      "original_file": "exec-af12ff35-c10f-4399-bc64-b1879848f66d.png",
+      "original_sha256": "f1b64c2e8dd053ac530d21a69d26877afd425f9f3fe5fa5a58026ec33e8200b2",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 3m Siberian larch, 2m slide door and 1x1m window (another listed example has 2x1m window); one possible arrangement. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-35",
+      "asset": "assets/img/f2a5bcdacd775f1b.webp",
+      "sha256": "f2a5bcdacd775f1b257b3e56a9ff0d677749a018e3d35d7594e8a60406caf899",
+      "atlas_product_id": "recstfGDfONMJJk4P",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 4m Siberian Larch \u2014 Bifold Doors",
+      "source_file": "exec-fe5bb253-031a-4675-8c3f-11cd2360a24b.png",
+      "original_file": "exec-fe5bb253-031a-4675-8c3f-11cd2360a24b.png",
+      "original_sha256": "627ca1d667871d345fdd7499c370722690fd1fd708b2de7a540f196fa6ae0558",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 4m Siberian larch bifold doors. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-36",
+      "asset": "assets/img/9020570dfab119f0.webp",
+      "sha256": "9020570dfab119f0f86a029e558dcdfc782d061ab13d91beecebbefc5bf5c893",
+      "atlas_product_id": "recdTWdhauaxBp3I8",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 4m Siberian Larch \u2014 French Doors",
+      "source_file": "exec-f2b0849e-0c2d-43bd-9425-aecb9016b532.png",
+      "original_file": "exec-f2b0849e-0c2d-43bd-9425-aecb9016b532.png",
+      "original_sha256": "4d27daaad4f43136964f1c97f4e73e5adf4e069fff1940f825bae91ea2bc6ec0",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 4m Siberian larch 2m French doors. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-37",
+      "asset": "assets/img/68d6b617f3b3e492.webp",
+      "sha256": "68d6b617f3b3e4921d17d0387cf1bb51b960d0b45a6aedeb0bff755c52ae99d1",
+      "atlas_product_id": "recJhNR1MNaNySnqE",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 4m Siberian Larch \u2014 Room + Store",
+      "source_file": "exec-67df6a01-fe20-4881-a609-509f7ff35e02.png",
+      "original_file": "exec-67df6a01-fe20-4881-a609-509f7ff35e02.png",
+      "original_sha256": "70d7ce5fc2feb90b81e38f9f6f5d6e04f21871ae6a1ff062a693f001af80c6a8",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 4m Siberian larch 1m glazed room door and 1m solid store door. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-38",
+      "asset": "assets/img/a0281b3c7e1b1433.webp",
+      "sha256": "a0281b3c7e1b14333c4df19e32960667a21e048180dcda9879ab30d8b01dee52",
+      "atlas_product_id": "recmSMswDKnieOdnI",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Composite Teak \u2014 French Doors",
+      "source_file": "exec-cc10fad5-08f7-4ce9-a324-f415e50841ce.png",
+      "original_file": "exec-cc10fad5-08f7-4ce9-a324-f415e50841ce.png",
+      "original_sha256": "807dfb75fcac364d328756423733e1d6d90811240d261627b3a654f04ccf99ce",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m Composite Teak 2m French doors and 1x1m window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-39",
+      "asset": "assets/img/d0210ea9cb67d962.webp",
+      "sha256": "d0210ea9cb67d9624eb3caa8beeac460617d27e60e02bc396094e169429e20b6",
+      "atlas_product_id": "recs7MhTctE0OXJAo",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Composite Teak \u2014 Sliding Doors",
+      "source_file": "exec-587f8ce6-1dce-44d2-b12b-70f440601393.png",
+      "original_file": "exec-587f8ce6-1dce-44d2-b12b-70f440601393.png",
+      "original_sha256": "840e4e33c32b713e70a87a860988117a8db0863e1c6dfa458b7f72458edce6a1",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m Composite Teak 2m slide doors and 2x1m window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-40",
+      "asset": "assets/img/a8b0dd5a65ee655e.webp",
+      "sha256": "a8b0dd5a65ee655ecd0f96164a287cd93e5fe56859b5444cf80185d39d9438d1",
+      "atlas_product_id": "recTmznLRs94g9fls",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Larch \u2014 Letterbox Window",
+      "source_file": "exec-c50670b0-5389-4541-bdaf-bf02741193b5.png",
+      "original_file": "exec-c50670b0-5389-4541-bdaf-bf02741193b5.png",
+      "original_sha256": "f4f0fc68727264e66e04450401b46703cac3fc683349153c1d17626c5fc47b4f",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m larch, finish on two sides, 2m slide doors and 2m letterbox window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-41",
+      "asset": "assets/img/4431c1e04ce31012.webp",
+      "sha256": "4431c1e04ce31012a0d01f62acf69ab74c2893489f76b162171cb617d68ff730",
+      "atlas_product_id": "recltaZF2FYRo2Qg6",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Siberian Larch \u2014 Bifold Doors",
+      "source_file": "exec-31b8e129-c1f8-415a-a98e-074e1bd3a04c.png",
+      "original_file": "exec-31b8e129-c1f8-415a-a98e-074e1bd3a04c.png",
+      "original_sha256": "0ca9c2e1547124a5939ab53fc8956a64804f9964d069214cfefce71403eac035",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m Siberian larch bifold doors. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-42",
+      "asset": "assets/img/17702ecf858ca500.webp",
+      "sha256": "17702ecf858ca500e15078c5ca2c62b94b245567b2e7e4a76c54273db5c2e35f",
+      "atlas_product_id": "recBwIwkgMXs2tLHU",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Siberian Larch \u2014 French Doors",
+      "source_file": "exec-703b3298-fc00-40af-89df-40e31006470e.png",
+      "original_file": "exec-703b3298-fc00-40af-89df-40e31006470e.png",
+      "original_sha256": "77ef6cc9c01b3502520e147c7746a1152338c06939faff5f2329f3f22a0c5973",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m Siberian larch 2m French doors and 1x1m window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-43",
+      "asset": "assets/img/83208892d160ca5c.webp",
+      "sha256": "83208892d160ca5c9ed4523765b09d94cbc269d900ef88f1161b6bb51bc55bb0",
+      "atlas_product_id": "rec4ZpfM1zYyV5DIy",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Siberian Larch \u2014 Sliding Doors",
+      "source_file": "exec-a63f78bc-3d6b-42eb-9804-8386e2de5702.png",
+      "original_file": "exec-a63f78bc-3d6b-42eb-9804-8386e2de5702.png",
+      "original_sha256": "2918cbe548792119ee8abbd24b7e258b732e296c345da0a4e6e8e20eb47dfb3a",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m Siberian larch 2m slide doors and 2x1m window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-44",
+      "asset": "assets/img/c5a2dea281e64a9c.webp",
+      "sha256": "c5a2dea281e64a9c5cc8a30812c039107e56c3b79bbc4396ea60804261daae95",
+      "atlas_product_id": "recIF1lYitX83aO0Z",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Teak \u2014 Bifold Doors",
+      "source_file": "exec-7b4e35e2-8da2-44d3-8947-850988767150.png",
+      "original_file": "exec-7b4e35e2-8da2-44d3-8947-850988767150.png",
+      "original_sha256": "958ef2afbe5b1db11e40e8cad8cd8a9fb5499e055ce523dcc8b40218a781d96b",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m natural teak bifold doors and tilt-turn window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-45",
+      "asset": "assets/img/54a27cfdb6c4769e.webp",
+      "sha256": "54a27cfdb6c4769e1161f5e4a5c535b9b5fc93df469fffd347b357cde166d089",
+      "atlas_product_id": "recu5t35P6aTRSjsd",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Teak \u2014 French Doors + Hidden Store",
+      "source_file": "exec-032baa72-8d47-44f2-bc15-3df21463de54.png",
+      "original_file": "exec-032baa72-8d47-44f2-bc15-3df21463de54.png",
+      "original_sha256": "91c288279722eb7ee10db4947b023db1eacc53e4ae5347f801daa284d7878cab",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m natural teak 3m French doors and hidden store. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-46",
+      "asset": "assets/img/bccaf4e62d6e2ead.webp",
+      "sha256": "bccaf4e62d6e2ead93edfcdf7f2ff74fa87701776c9f54ebea341541312f787e",
+      "atlas_product_id": "recE6YWfhBPoo6rnO",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 5m Teak \u2014 Sliding Doors + Hidden Store",
+      "source_file": "exec-d5e44af4-a81c-4203-90f3-0b8544322752.png",
+      "original_file": "exec-d5e44af4-a81c-4203-90f3-0b8544322752.png",
+      "original_sha256": "1a3f829a0559999cb15a8d5df189bb2fdcb351d37cc3a000b0f0f06ed8a902ae",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 5m natural teak 3m slide doors and hidden store. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-47",
+      "asset": "assets/img/62f140281cc9cb3f.webp",
+      "sha256": "62f140281cc9cb3f5663765687b80479293f8272787bc65dd90b56e686d1a7aa",
+      "atlas_product_id": "recre3F4kjawIxrr3",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 6m Composite Black \u2014 Sliding Doors",
+      "source_file": "exec-4bc041ca-38c1-425f-ae01-d7353a3c2c4a.png",
+      "original_file": "exec-4bc041ca-38c1-425f-ae01-d7353a3c2c4a.png",
+      "original_sha256": "b0aeb416d751cf5b06e63da3fe7861c050c1ef2f74a4681b6f251d87442565a2",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 6m Composite Black 2m slide doors and 2x1m window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-48",
+      "asset": "assets/img/063737fcb7fd97be.webp",
+      "sha256": "063737fcb7fd97be5d98e2776260f558f4818924eb1000b282a6e404a7cc8aea",
+      "atlas_product_id": "recmmVA8lLGddxG2b",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 6m Composite Navy \u2014 Hidden Store",
+      "source_file": "exec-b8311ad9-9826-4f96-b63d-f4c77decd5be.png",
+      "original_file": "exec-b8311ad9-9826-4f96-b63d-f4c77decd5be.png",
+      "original_sha256": "54beaced8df66fbeb26912489be508df49ed9c27312a8e3630b348ffa1aabf30",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 6m Composite Navy 2m French doors, hidden store and 1m letterbox window; the other 6x4m sliding-door testimonial is a distinct example. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-49",
+      "asset": "assets/img/7b71ba4f3f7ab846.webp",
+      "sha256": "7b71ba4f3f7ab8460f2fdd3ecf72642e7cb1525c66f6ed85aaa2fe4d8ffa3910",
+      "atlas_product_id": "recfChiaXoSuRvriV",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 6m Siberian Larch \u2014 Bifold + Picture Window",
+      "source_file": "exec-48df88f0-f758-434d-9d99-8fa4f927d98a.png",
+      "original_file": "exec-48df88f0-f758-434d-9d99-8fa4f927d98a.png",
+      "original_sha256": "808543159e74e8822b541760ab58ca19de554cbb283b481479d3234e6db5414d",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 6m Siberian larch bifold doors and 2x1m window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-09-50",
+      "asset": "assets/img/698e783ea2702f88.webp",
+      "sha256": "698e783ea2702f887de7e03f792d0e67ada165818fd9264f704dfc6f510ca775",
+      "atlas_product_id": "recAg0XHsUdWwBRlr",
+      "collection": "rooms",
+      "organisation": "Sprout Pod",
+      "product": "Sprout Pod 6m Siberian Larch \u2014 Bifold Doors",
+      "source_file": "exec-7e511392-25c5-4ebe-8e9a-7cb46f1cdddc.png",
+      "original_file": "exec-7e511392-25c5-4ebe-8e9a-7cb46f1cdddc.png",
+      "original_sha256": "ae879a0b59c1d608952acfcc7497aca8164d06a8ea1163efe849c41082ead4e4",
+      "visible_caption": "AI concept illustration of one possible bespoke configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://sproutpod.ie/galleries/; https://sproutpod.ie/gallery; https://sproutpod.ie/brochure#page=5; https://sproutpod.ie/faq",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Legacy first-party catalogue/gallery (indexed source before migration) explicitly documents 6m Siberian larch bifold doors without separate window. Current brochure and FAQ corroborate finish and door types and configurable steel-frame shallow roof family. Configuration-level textual evidence, not an actual matching installation photograph; exact position and finish details vary. Published product URL remains intentionally blank."
+      ]
+    }
+  ]
+}

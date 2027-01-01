@@ -2839,6 +2839,662 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-01-LIVING-GARDEN-ROOMS-09",
+      "record": "governance/living-garden-rooms-09-use-2027-01-01.json",
+      "items": [
+        {
+          "id": "GR-09-01",
+          "atlas_product_id": "recBNvHGTweLtP11Q",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/74461b57eb2f5907.webp",
+            "alt": "AI concept illustration of Quinn Offsite Studio Collection, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-02",
+          "atlas_product_id": "recV5fkX17bQhKyK6",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ecd9683f363bcfb2.webp",
+            "alt": "AI concept illustration of Quinn Offsite Luxuriance Collection, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-03",
+          "atlas_product_id": "recVIn52BXtBRL0XY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/905d86c56dc6f428.webp",
+            "alt": "AI concept illustration of Sonic Box SB-4 (Pro), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-04",
+          "atlas_product_id": "recn7Scwt64Udigb5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b338b357161179a5.webp",
+            "alt": "AI concept illustration of The Classic Insulated Garden Room 6m x 4m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-05",
+          "atlas_product_id": "recmUztxenbT07NQD",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c2396483405d2690.webp",
+            "alt": "AI concept illustration of The Thoresby Premium Insulated Garden Room 4m x 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-06",
+          "atlas_product_id": "recFQ6LsmRjnd581W",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/83b9f8ce56843b21.webp",
+            "alt": "AI concept illustration of The Thoresby Premium Insulated Garden Room 5m x 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-07",
+          "atlas_product_id": "recErdzg5LWrkYNas",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b4e5c3619a10e4f8.webp",
+            "alt": "AI concept illustration of SIPS Garden Office IRIS, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-08",
+          "atlas_product_id": "recMEoBeFD3t9qknz",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/15e72b3f3b160054.webp",
+            "alt": "AI concept illustration of SIPS Garden Office LILLY, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-09",
+          "atlas_product_id": "recd1HzZxLve2wQal",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/25ebe3c19f7b2753.webp",
+            "alt": "AI concept illustration of SIPS Garden Office DAISY, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-10",
+          "atlas_product_id": "recVNmE92vIrF71er",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f0549c5abaa08b7b.webp",
+            "alt": "AI concept illustration of SIPS Garden Room ALOE, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-11",
+          "atlas_product_id": "recLFcbd91L8vYyeC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/83e01272b7f10598.webp",
+            "alt": "AI concept illustration of SIPS Garden Room POPPY, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-12",
+          "atlas_product_id": "recWfFQ7j7PLFXDwz",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5d3c267d4ee8ef26.webp",
+            "alt": "AI concept illustration of SIPS Garden Room LOTUS, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-13",
+          "atlas_product_id": "rec2kgqP990nZPkmN",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a3cf2732f0c7b923.webp",
+            "alt": "AI concept illustration of Garden Room Barbados Plus with Storage, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-14",
+          "atlas_product_id": "recQIhbMjC2B1EJvR",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c90a4795c3ed5f7e.webp",
+            "alt": "AI concept illustration of Large Modern Garden Room Roberta, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-15",
+          "atlas_product_id": "recTm0jDWfdkDrV1T",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/00e74d20e9b4d479.webp",
+            "alt": "AI concept illustration of Large Garden Room Hansa E, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-16",
+          "atlas_product_id": "recrTAV9qTBQqNMhB",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0e7e81641b5da57d.webp",
+            "alt": "AI concept illustration of Large Garden Room Hansa F, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-17",
+          "atlas_product_id": "recw0oy0R5hOJwoAs",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/299bf9dd91f63767.webp",
+            "alt": "AI concept illustration of Large Garden Room C, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-18",
+          "atlas_product_id": "recgzy5w1BEgaXIWh",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/242700621a5d1e06.webp",
+            "alt": "AI concept illustration of Garden Table-Tennis Room Hansa A, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-19",
+          "atlas_product_id": "recjtDoDYtp7TKCze",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ecf0a07127f178f6.webp",
+            "alt": "AI concept illustration of Garden Snooker Room Hansa B, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-20",
+          "atlas_product_id": "rechyfJmxqpq0gXar",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b3c80d9468ee110a.webp",
+            "alt": "AI concept illustration of Contemporary Garden Room Aurora, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-21",
+          "atlas_product_id": "rec6JXaajiwtnUdwY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ec8134c02c73e909.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 3 m x 3 m - woodgrain composite, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-22",
+          "atlas_product_id": "recjgqTDUHFpSLnQd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1e2e98d2a5b9198f.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 4 m x 3 m - grey, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-23",
+          "atlas_product_id": "recF5h6dy0Aa4h2o9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8bc3412c998b8090.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 4 m x 3 m - woodgrain composite, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-24",
+          "atlas_product_id": "recLnwgY1hYQ7RoFZ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5a2f66c19465d956.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 5 m x 3 m - grey, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible upgraded glazing configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-25",
+          "atlas_product_id": "recdwhLA4peghJDCp",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7e1f3275ba0f4ae3.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 5 m x 3 m - woodgrain composite, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-26",
+          "atlas_product_id": "rec5fNhz7DqBLYWCj",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/374f9484bd57a3ed.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 6 m x 3 m - grey, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-27",
+          "atlas_product_id": "recuWKnbVWYbEhrK3",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/668e65b7de45fc2b.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 6 m x 3 m - woodgrain composite, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-28",
+          "atlas_product_id": "recUKmP4ZlYiDeVLd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5c96adb50c3e4392.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 5 m x 3 m Shed/Office Combo - grey, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-29",
+          "atlas_product_id": "recW7uUuoy4Wfm9q5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/be292c99cd57d408.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 5 m x 3 m Shed/Office Combo - woodgrain composite, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-30",
+          "atlas_product_id": "recMoOtahhXPEK7xM",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/35b24a8b21cd2ced.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 6 m x 3 m Shed/Office Combo - grey, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-31",
+          "atlas_product_id": "recoyHTOe3a23d2xv",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5bce6dc9ee7931e8.webp",
+            "alt": "AI concept illustration of Steeltech Home Office 6 m x 3 m Shed/Office Combo - woodgrain composite, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible upgraded glazing configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-32",
+          "atlas_product_id": "recI4u9qUr2DfWHdo",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0d49eb1ac1187506.webp",
+            "alt": "AI concept illustration of Sprout Pod 3m Composite Black \u2014 Sliding Door, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-33",
+          "atlas_product_id": "rec7va4elQhxQ0YvV",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2074889e86240e04.webp",
+            "alt": "AI concept illustration of Sprout Pod 3m Siberian Larch \u2014 Extended Canopy, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-34",
+          "atlas_product_id": "recoxB8dRxrqmSg7L",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/90d74a9ad13108cc.webp",
+            "alt": "AI concept illustration of Sprout Pod 3m Siberian Larch \u2014 Sliding Door + Window, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-35",
+          "atlas_product_id": "recstfGDfONMJJk4P",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f2a5bcdacd775f1b.webp",
+            "alt": "AI concept illustration of Sprout Pod 4m Siberian Larch \u2014 Bifold Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-36",
+          "atlas_product_id": "recdTWdhauaxBp3I8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9020570dfab119f0.webp",
+            "alt": "AI concept illustration of Sprout Pod 4m Siberian Larch \u2014 French Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-37",
+          "atlas_product_id": "recJhNR1MNaNySnqE",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/68d6b617f3b3e492.webp",
+            "alt": "AI concept illustration of Sprout Pod 4m Siberian Larch \u2014 Room + Store, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-38",
+          "atlas_product_id": "recmSMswDKnieOdnI",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a0281b3c7e1b1433.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Composite Teak \u2014 French Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-39",
+          "atlas_product_id": "recs7MhTctE0OXJAo",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d0210ea9cb67d962.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Composite Teak \u2014 Sliding Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-40",
+          "atlas_product_id": "recTmznLRs94g9fls",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a8b0dd5a65ee655e.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Larch \u2014 Letterbox Window, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-41",
+          "atlas_product_id": "recltaZF2FYRo2Qg6",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4431c1e04ce31012.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Siberian Larch \u2014 Bifold Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-42",
+          "atlas_product_id": "recBwIwkgMXs2tLHU",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/17702ecf858ca500.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Siberian Larch \u2014 French Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-43",
+          "atlas_product_id": "rec4ZpfM1zYyV5DIy",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/83208892d160ca5c.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Siberian Larch \u2014 Sliding Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-44",
+          "atlas_product_id": "recIF1lYitX83aO0Z",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c5a2dea281e64a9c.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Teak \u2014 Bifold Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-45",
+          "atlas_product_id": "recu5t35P6aTRSjsd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/54a27cfdb6c4769e.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Teak \u2014 French Doors + Hidden Store, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-46",
+          "atlas_product_id": "recE6YWfhBPoo6rnO",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bccaf4e62d6e2ead.webp",
+            "alt": "AI concept illustration of Sprout Pod 5m Teak \u2014 Sliding Doors + Hidden Store, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-47",
+          "atlas_product_id": "recre3F4kjawIxrr3",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/62f140281cc9cb3f.webp",
+            "alt": "AI concept illustration of Sprout Pod 6m Composite Black \u2014 Sliding Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-48",
+          "atlas_product_id": "recmmVA8lLGddxG2b",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/063737fcb7fd97be.webp",
+            "alt": "AI concept illustration of Sprout Pod 6m Composite Navy \u2014 Hidden Store, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-49",
+          "atlas_product_id": "recfChiaXoSuRvriV",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7b71ba4f3f7ab846.webp",
+            "alt": "AI concept illustration of Sprout Pod 6m Siberian Larch \u2014 Bifold + Picture Window, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-09-50",
+          "atlas_product_id": "recAg0XHsUdWwBRlr",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/698e783ea2702f88.webp",
+            "alt": "AI concept illustration of Sprout Pod 6m Siberian Larch \u2014 Bifold Doors, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }
