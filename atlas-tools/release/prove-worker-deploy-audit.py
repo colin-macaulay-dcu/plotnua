@@ -420,7 +420,9 @@ def historical_test(W, run=HIST_RUN, at=HIST_AT, message=None, event="workflow_d
     message = message if message is not None else "test " + CONTENT[:12]
     site_log = site_log if site_log is not None else "Current Version ID: " + HIST_VERSION
     rr = {run: R(at, CONTENT, deployed=False, event=event, branch=branch, site_at=at, site_log=site_log)}
-    return scenario([dep(0, at, message, versions=[HIST_VERSION])], rr, mod=W, hours=200)
+    # Fixed historical fixture: keep its actual deployment within the window whatever day the proof runs.
+    hours = int((NOW - at).total_seconds() // 3600) + 2
+    return scenario([dep(0, at, message, versions=[HIST_VERSION])], rr, mod=W, hours=hours)
 case("R7.1", "an exact named pre-cutover workers.dev-only test deployment is recognised",
      lambda W: (lambda c, o, r: (c == 0 and not r["discrepancies"] and any(x.get("evidence") == "pre-cutover-test"
                                                                                 for x in r["deployments"]), o))(*historical_test(W)))
@@ -673,10 +675,10 @@ MUTATIONS = [
      '        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main" or r.get("event") != "push"',
      '        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main"'),
     ("only a named historical run may count", "R7.2", "w[2] in test_runs and w[4] == \"site\"", "True and w[4] == \"site\""),
-    ("the historical exception ends at the recorded public-site cutover", "R7.3", "when >= cutover", "False"),
+    ("the historical exception ends at the recorded public-site cutover", "R7.3", 'if name != "plotnua-site" or when >= cutover or deployment.get("source") != "wrangler":', 'if name != "plotnua-site" or False or deployment.get("source") != "wrangler":'),
     ("the historical message must match exactly", "R7.4", 're.fullmatch(r"test ([0-9a-f]{12})", msg)',
      're.search(r"test ([0-9a-f]{12})", msg)'),
-    ("the historical run must be workflow_dispatch", "R7.5", 'record.get("event") != "workflow_dispatch"', "False"),
+    ("the historical run must be workflow_dispatch", "R7.5", 'or record.get("event") != "workflow_dispatch" or not job or job.get("name") != "site"', 'or False or not job or job.get("name") != "site"'),
     ("the historical job log must name every deployed version", "R7.6",
      "log is None or not all(v in log for v in versions)", "False"),
     ("an accepted gap must stay wholly inside its reviewed interval", "R7.8",

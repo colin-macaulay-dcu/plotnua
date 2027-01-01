@@ -423,6 +423,80 @@ def visible_predecessor(when, deps, complete):
 _authority, _window_hours = {}, [48]
 
 
+def recovered_historical_material_baseline(record, run, live, head, deployment, deps, host):
+    """Reviewed, exact historical reconciliation only; not a new path for authorising a deployment.
+
+    Recover a missing host baseline only where the actual immediately preceding Cloudflare version
+    and this version both agree with their original successful production jobs. The caller still
+    verifies the material decision, GitHub founder review, and ancestry as usual.
+    """
+    if (record.get("status") != "founder-approved" or record.get("worker") != "plotnua-site"
+            or record.get("founder") != "colin-macaulay-dcu" or not record.get("review_evidence")
+            or record.get("run") != run or record.get("commit") != head
+            or record.get("predecessor_commit") != live or record.get("host_job") != host.get("id")
+            or deployment is None or deps is None):
+        return None
+    if not all(re.fullmatch(r"[0-9a-f]{40}", x) for x in (live, head)):
+        return None
+    hostlog = job_log(host["id"])
+    if (not printed(hostlog, r"Live commit: unknown\s*$")
+            or printed(hostlog, r"Live commit: [0-9a-f]{40}\s*$")
+            or not printed(hostlog, r"DECISION=material\s*$")
+            or not printed(hostlog, r"The live commit cannot be determined: this deploy is treated as MATERIAL \(founder approval\)\s*$")):
+        return None
+    if len([d for d in deps if d.get("id") == deployment.get("id")]) != 1 or not deployment.get("id"):
+        return None
+    now = t(deployment["created_on"])
+    ties = [d for d in deps if t(d["created_on"]) == now]
+    if len(ties) != 1:
+        return None
+    earlier = [d for d in deps if t(d["created_on"]) < now]
+    if not earlier:
+        return None
+    before = max(t(d["created_on"]) for d in earlier)
+    predecessors = [d for d in earlier if t(d["created_on"]) == before]
+    if len(predecessors) != 1:
+        return None
+    prior = predecessors[0]
+    def match_version(d, version, commit):
+        return (d.get("source") == "wrangler"
+                and (d.get("annotations") or {}).get("workers/message") == f"main {commit[:12]}"
+                and len(d.get("versions", [])) == 1
+                and d["versions"][0].get("version_id") == version
+                and d["versions"][0].get("percentage", 100) == 100)
+    previous_version = record.get("predecessor_version")
+    deployed_version = record.get("version")
+    if not (match_version(prior, previous_version, live) and match_version(deployment, deployed_version, head)):
+        return None
+    if now <= before:
+        return None
+    def original_production(run_id, job_id, commit, version, when):
+        r = gh(f"repos/{REPO}/actions/runs/{run_id}")
+        if (r.get("path", "").rsplit("/", 1)[-1] != SITE_WORKFLOW or r.get("head_branch") != "main"
+                or r.get("event") != "push" or r.get("head_sha") != commit):
+            return None
+        jobs = [j for j in run_jobs(run_id) if j.get("id") == job_id and j.get("name") == "production"
+                and j.get("conclusion") == "success" and j.get("started_at") and j.get("completed_at")]
+        if len(jobs) != 1:
+            return None
+        j = jobs[0]
+        if not (t(j["started_at"]) - SLACK_BEFORE <= when <= t(j["completed_at"]) + SLACK_AFTER
+                and isinstance(deployed_at(j), dt.datetime)):
+            return None
+        log = job_log(job_id)
+        if (not printed(log, rf"Current Version ID: {re.escape(version)}\s*$")
+                or said(log, "SUPERSEDED") or said(log, "Rolled back to") or said(log, "ROLLBACK FAILED")):
+            return None
+        return log
+    priorlog = original_production(record["predecessor_run"], record["predecessor_job"], live, previous_version, before)
+    currentlog = original_production(run, record["production_job"], head, deployed_version, now)
+    if not (priorlog and currentlog
+            and printed(currentlog, rf"Rollback target \(version live before this deploy\): {re.escape(previous_version)}\s*$")
+            and printed(currentlog, rf"founder approval confirmed: run {run} approved by colin-macaulay-dcu for plotnua-site-production \(reviewer required, no admin bypass, main only\)\s*$")):
+        return None
+    return live
+
+
 def authority():
     """The deploy authority module and its two GitHub record sets, loaded ONCE per audit.
 
@@ -464,6 +538,8 @@ def main(argv):
     test_runs = {int(r) for r in historical["pre_cutover_test_runs"]}
     cutover = t(historical["plotnua_public_worker_cutover"])
     accepted_gaps = historical["accepted_coverage_gaps"]
+    reviewed_baselines = historical.get("recovered_material_baselines", [])
+    visible_deployments = {}  # only actual version-labelled Cloudflare list entries, never inferred gap entries
     problems, checked, cache, coverage = [], 0, {}, []
     strength = {"verified-version": 0, "verified-commit": 0, "window-only": 0}
     rows = []
@@ -618,6 +694,13 @@ def main(argv):
         if len(seen) != 1:
             return False, f"the host attempts of run {run} recorded different live commits or decisions", False
         L, D = seen.pop()
+        recovered = False
+        if L is None and D == "material" and len(hosts) == 1 and (run, head) in visible_deployments:
+            deployment, deps = visible_deployments[(run, head)]
+            matches = [rec for rec in reviewed_baselines if rec.get("run") == run and rec.get("commit") == head]
+            if len(matches) == 1:
+                L = recovered_historical_material_baseline(matches[0], run, live, head, deployment, deps, hosts[0])
+                recovered = L is not None
         if not (L and D):
             return False, f"run {run}'s host job recorded no live commit or no decision", False
         ran = [j for j in jobs if j.get("name") == "approval" and j.get("conclusion") not in (None, "skipped")]
@@ -632,6 +715,8 @@ def main(argv):
             if not (ran and all(j.get("conclusion") == "success" for j in ran) and founder):
                 return False, f"run {run} recorded decision=material without the founder's approval of that run", False
             how = f"material, approved by the founder in plotnua-site-production in run {run}"
+            if recovered:
+                how += "; separately reviewed exact historical predecessor recovered from Cloudflare and original production logs"
         anc = lambda a, b: a == b or A.git("merge-base", "--is-ancestor", a, b).returncode == 0
         if not anc(live, head):
             return False, f"{head[:12]} does not contain the commit live before it", False
@@ -750,6 +835,8 @@ def main(argv):
                     prev, how = baseline(), "the A4 baseline in flags.json, deployed itself"
                 else:
                     prev, how = None, "not listed by Cloudflare and no deploying run on GitHub"
+            if prev is not None and how == "the previous listed deployment":
+                visible_deployments[(hit[2], hit[3])] = (d, deps)
             judge(hit[3], hit[2], when, prev, how, "")
         if not truncated:
             continue
