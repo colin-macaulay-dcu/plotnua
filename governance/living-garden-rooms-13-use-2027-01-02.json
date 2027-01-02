@@ -1,0 +1,1018 @@
+{
+  "decision": "PN-FDR-2027-01-02-LIVING-GARDEN-ROOMS-13",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-02",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Fifty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 2 January 2027. Delivered review PDF SHA-256 c882748f0a9c3e39d8ed947f45c588fe428381b51e55c4ec2379d7e77e1f1dfd; frozen candidate manifest SHA-256 c2632e9cb92370061e84154edc8171d28651d4a53c22eb4ed8a90e9e1090633b. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 10:38:49 Dublin on 2027-01-02, Colin MacAulay selected \u201cYes, approve all 50 images\u201d in reply to the question: \u201cApprove publication of the exact 50 illustrations in Garden Rooms Batch 13 (including the 18 labelled Ecohouse size-specific design-family concepts and five bespoke Outdoor Living configurations), through the normal protected release?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-13-01",
+      "asset": "assets/img/5ade0acee1e7eae2.webp",
+      "sha256": "5ade0acee1e7eae2626bf77f472b8a5b9c4b5d54d8014e3d16f9abd2b2127e5a",
+      "atlas_product_id": "recGfh1sJT5PoGlPy",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod TONIA Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m)",
+      "source_file": "exec-65d53d47-8606-478b-823c-651d255d5cce.png",
+      "original_file": "exec-65d53d47-8606-478b-823c-651d255d5cce.png",
+      "original_sha256": "31e9a729ea48c24fb900507d6e1b72ac0fb5d34f20167812046c1bae26ce51f3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-tonia-insulated-34mm-cladding-3x3m-10x10-9m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/0/2/2/4/02246e89a4d808d45405678297632b3211d0c9de_Copy_of_Tonia__34_C__3x3_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14\u00d73.14m square footprint, 2.77m shallow asymmetric eaves 2.23m; modern front gable with off-centre ridge and slim graphite roof. Vertical natural wood. Front double full-height charcoal glazed doors centered, right side two adjacent FULL HEIGHT 85\u00d7192cm fixed narrow windows grouped together like a broad two-pane picture window. No porch, no optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-02",
+      "asset": "assets/img/2a6e3725fa17b1b3.webp",
+      "sha256": "2a6e3725fa17b1b3d429b22ff10998e5c05bbc0f0728cb1b5e73d1ad72cce5f9",
+      "atlas_product_id": "recN9D3RTtuasOQZf",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Office Pod PREMIUM L Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m)",
+      "source_file": "exec-f194b7c4-dc94-43e2-8776-d7e98e464f7a.png",
+      "original_file": "exec-f194b7c4-dc94-43e2-8776-d7e98e464f7a.png",
+      "original_sha256": "3f604f985394b8c7d6c37760f55ac977410cd7983ef754eec3ca79d40e9185e7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-premium-l-insulated-plus-34mm-cladding-3x3m-10x10-9m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/4/c/1/0/4c103543928c959d8043dcf7daa4fcfc4ac7da25_II_GOP__34_C__3x3_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14\u00d73.14m square flat parapet roof at 2.5m, natural vertical spruce, slim charcoal cap. Pair 1.30m glazed dark French doors on left frontage; distinct horizontal ribbon corner window on right frontage wrapping around right side: three 105\u00d770 cm horizontal panes, solid wood below. No other visible openings. Optional dark frames, no deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-03",
+      "asset": "assets/img/7bb316a5df570cc4.webp",
+      "sha256": "7bb316a5df570cc42915770f63393b4f31a87c7d2580f7f7a6f4bea3fa3caf5f",
+      "atlas_product_id": "recmVHWJUDvgVkhir",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod PIA Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m)",
+      "source_file": "exec-27f4d2e3-10ca-4a96-803e-cb15a8804068.png",
+      "original_file": "exec-27f4d2e3-10ca-4a96-803e-cb15a8804068.png",
+      "original_sha256": "9e21de0bd121afc497461f4d2dc7eaf3847d5b4cee5a5289943aa49ba454418d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-pia-insulated-34-mm-cladding-3x3-m-10x10-9-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/c/d/6/5/cd65458f593f2917d50cfb511950566148b836ba_Copy_of_Pia__34_C__3x3_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. Nominal 3\u00d73 but exterior footprint 3.14\u00d73.84m; deeper gable roof with front projection forms an integral deeply recessed entry porch framed by thick vertical natural wood and timber soffit. Double dark full-height glazed doors at back of entry alcove; right wall broad two-pane full height fixed glazing. 2.70m apex height dark roofing, natural vertical spruce. No optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-04",
+      "asset": "assets/img/32fba541744581cf.webp",
+      "sha256": "32fba541744581cf8ed3458f687e9e7455282e9e14151f173344c0e259dacd84",
+      "atlas_product_id": "recAKghANvktTh5th",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod EMMY Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m)",
+      "source_file": "exec-83bce2b7-54a0-4af5-855a-bb46c1db4140.png",
+      "original_file": "exec-83bce2b7-54a0-4af5-855a-bb46c1db4140.png",
+      "original_sha256": "48db61dfb9d6859d5f27e456fc5ef1cce7b2c7a2ec5038e0f25b57b396c67b09",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-emmy-insulated-34-mm-cladding-3x3-m-10x10-9-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/2/d/2/2/2d22f7a5a3c7d03005bd3643c6b0aeab83383f68_Copy_of_Emmy__34_C__3x3_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14\u00d73.14m square cabin, 2.70m shallow 11\u00b0 gable roof, ridge along broad front, apex clearly on short RIGHT end with bold dark fascia following both roof edges. Vertical spruce. Dark 1.61m double full glazed doors in frontage with tall adjacent narrow fixed glass; two tall side-by-side 85\u00d7192cm fixed windows on right gable end. No porch or optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-05",
+      "asset": "assets/img/c061bfd9efead5ee.webp",
+      "sha256": "c061bfd9efead5ee1acb2792d7b4134533e4ca12517086c4a7f80bdaccb6c360",
+      "atlas_product_id": "recKdqQuuzZJq5HsA",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room PREMIUM Insulated \u2014 10 m\u00b2 (4.1 \u00d7 2.4 m)",
+      "source_file": "exec-7258d930-087c-48f7-9fc7-e76a907ac409.png",
+      "original_file": "exec-7258d930-087c-48f7-9fc7-e76a907ac409.png",
+      "original_sha256": "aa198681c820648b47dfb75904101e9b0de7e2b480b562204ea73817a122fbe4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-premium-nsulated-plus-34-mm-cladding-4-1x2-4-m-14x8-10-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/7/7/d/577d513b73dd2c36d346272ca3a3a4db9d80f444_0_PREMIUM_4.1x2.4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 4.14m width \u00d72.54m depth, flat parapet roof, 2.5m high and slim dark rim, natural vertical spruce. Broad grouped dark glazed door pair and one adjacent full-height fixed panel toward left of front; solid wood to right, right side one small vertically oriented 70\u00d7105cm window midway up, not floor height. No corner glazing or deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-06",
+      "asset": "assets/img/69f15d71f36febad.webp",
+      "sha256": "69f15d71f36febad2d274e2d69db89c30efc2900940a2dbd00c73669c492f221",
+      "atlas_product_id": "rec4mZnfwNaZY3Cct",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room PREMIUM Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m)",
+      "source_file": "exec-db5b561d-53ea-402f-91ec-0773f3f27078.png",
+      "original_file": "exec-db5b561d-53ea-402f-91ec-0773f3f27078.png",
+      "original_sha256": "86952da106a42113621adb5c9b6ebc1accb30460c4bbe790b6eff529cf040995",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-premium-insulated-plus-34-mm-cladding-5x3-m-16x10-15-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/a/9/4/5a944a5567064dccc77140a190d9f16d42df1e32_0_PREMIUM_5x3_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 5.14m width \u00d73.14m depth flat near-level roof 2.50m height, thin charcoal cap. Vertical natural timber, wide four-panel full-height dark glazed group in left half of front (two central glazed doors and fixed panels beside), solid timber right half. Short right side one small upright window 70\u00d7105cm at normal sill height, not full height. Optional charcoal frames, no deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-07",
+      "asset": "assets/img/80b70dbe352b26c8.webp",
+      "sha256": "80b70dbe352b26c88fe2a427d30b613bf13e914f81559250f74fceb39e511c4c",
+      "atlas_product_id": "recDnzOilx5J3gZkq",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room PREMIUM Insulated \u2014 18 m\u00b2 (6 \u00d7 3 m)",
+      "source_file": "exec-4cb24896-fe4b-46d3-ae51-8e709fa98d04.png",
+      "original_file": "exec-4cb24896-fe4b-46d3-ae51-8e709fa98d04.png",
+      "original_sha256": "62be4e5d5db4652ab0b5107b4ca900b9d29a68e8fe5130f5e95d9ee978122f57",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-premium-nsulated-plus-34-mm-cladding-6x3-m-20x10-18-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/a/3/6/aa3679e1e740be6459fad333bf83b45de9048925_0_PREMIUM_6x3_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09m width \u00d73.14m depth rectangular cabin low flat roof 2.5m, vertical natural spruce. Front grouped four full-height dark glazed panels centered-left (two central doors plus two side fixed panes), plain timber strips either side. Right short wall one small 70\u00d7105cm upright window, centered normal sill. No deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-08",
+      "asset": "assets/img/9f62ddef3c74054a.webp",
+      "sha256": "9f62ddef3c74054a8fb6940647cbeed26ea78c1f542b20f86f6723248840760d",
+      "atlas_product_id": "recSmHx380ErbPKqR",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room PREMIUM Insulated \u2014 20 m\u00b2 (5 \u00d7 4 m)",
+      "source_file": "exec-4bcf6c1f-4a60-4d77-a8fa-59ca77f079f8.png",
+      "original_file": "exec-4bcf6c1f-4a60-4d77-a8fa-59ca77f079f8.png",
+      "original_sha256": "264ca2843722c76927f4e86370cfd296be6c8ab694cccf250b35d3d8544c8b22",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-premium-insulated-plus-34mm-cladding-5x4m-16x13-20m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/1/8/b/518b389147271ec7cbf8275d4776c5656f84a9ee_19.9__PREMIUM_5x4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. Nominal 5\u00d74 but technical table reports 5.14\u00d75.14m; primary exterior shows broad near-square flat-roof single timber room. Dark grouped four panels glazed front with double doors; substantial solid timber corner post/wall separates it from large THREE vertical full-height dark glazed panels on right side, one balcony door amongst them. Vertical natural timber, charcoal slim fascia; show both glazed walls, no deck. Do not silently assert exact external floor measurement. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-09",
+      "asset": "assets/img/c386896ac4364c82.webp",
+      "sha256": "c386896ac4364c82119fbdf9876911ac4c8540cb3c0dc17d84e65891c3d51eb2",
+      "atlas_product_id": "recLJUSuiWceOIhB2",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room PREMIUM Insulated \u2014 24 m\u00b2 (6 \u00d7 4 m)",
+      "source_file": "exec-d3649de7-858e-410f-8b4c-5e233d5d297d.png",
+      "original_file": "exec-d3649de7-858e-410f-8b4c-5e233d5d297d.png",
+      "original_sha256": "a80ea27f58f0ed2a79acee4e2db1ca43e4faa748ddf6955425bdce9cd7f8f751",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-premium-insulated-plus-34-mm-cladding-6x4-m-20x13-24-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/b/e/f/2/bef22e881df21a907e0684e3c965618f284a6490_0_PREMIUM_6x4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09m width \u00d74.14m depth, 2.50m high box with flat near-level roof, thin charcoal cap and natural vertical boards. Group four full-height dark panes on left of FRONT (double entry and fixed panels), wider solid timber section to right; one small upright 70\u00d7105cm side window on right wall near rear, no tall right-side glazing, no deck. Other openings on unseen elevations unspecified. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-10",
+      "asset": "assets/img/7dfb6160dfb26825.webp",
+      "sha256": "7dfb6160dfb268257b5b7a5caa5066a2124d61f9f23aaa4c81955a76cbac2051",
+      "atlas_product_id": "rec7lCEgSoUMphJOK",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room PREMIUM Insulated \u2014 28 m\u00b2 (7 \u00d7 4 m)",
+      "source_file": "exec-b95dc9f9-c47f-436c-80a4-997683b3d614.png",
+      "original_file": "exec-b95dc9f9-c47f-436c-80a4-997683b3d614.png",
+      "original_sha256": "c645459ee8284934ea13a84ccb44433e2db0f6a2ed480300b274f8a8d98aa79c",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-premium-insulated-plus-34-mm-cladding-7x4-m-23x13-28-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/9/d/f/a9df0c6222aaa7fa11e397179e8dcbce77fa59b0_0_PREMIUM_7x4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 7.14m front width \u00d74.14m depth, 2.50m tall with flat parapet roof and slim charcoal line. Vertical natural timber; centered-left broad group of four floor-to-ceiling dark glazed panels, double doors in middle and fixed side panes. Broad plain timber remaining frontage, solid RIGHT end wall as illustrated. No other visible openings, no deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-11",
+      "asset": "assets/img/473d01fee5a8e20d.webp",
+      "sha256": "473d01fee5a8e20d10d27d1549127a4707b2292fdc7a84ababd8f985555f7d8a",
+      "atlas_product_id": "recEEE6kGA3EH47QV",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room + Terrace PREMIUM Insulated \u2014 15 m\u00b2 + 9 m\u00b2 (5 \u00d7 3 m)",
+      "source_file": "exec-df8bf065-1821-459c-930b-046142faf953.png",
+      "original_file": "exec-df8bf065-1821-459c-930b-046142faf953.png",
+      "original_sha256": "2468ab42cbc70c45f60ce2efd78368ed800e8e7dcaec3961efc47154d839f969",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-with-terrace-premium-insulated-plus-34-mm-cladding-5x3-m-16x10-15-m-2-9-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/b/5/e/7/b5e7906afc28dbeb6ce45d0512a85182dd549deb_0_PREMIUM_5x3_ext_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 8.14m overall width \u00d73.14m depth including 5m enclosed room left and SHOW FULL 3m wide integral roofed open terrace on RIGHT. Continuous flat roof and vertical natural spruce fascia, enclosed left broad full-height dark glazed double doors toward left of front with fixed panels beside, plain timber center. Right bay completely open front and open right side framed by solid deep wooden corner posts, roof soffit and right wall of cabin opens to terrace through fully glazed doors. Timber floor in included covered terrace, no optional extra deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-12",
+      "asset": "assets/img/b08b5482d38223bf.webp",
+      "sha256": "b08b5482d38223bfe82d16b65792ef536e4c5abd7af314995c7ae59b72dff464",
+      "atlas_product_id": "recX7MXMp0JZ0U02A",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room LAYLA Insulated 4 \u00d7 3 m \u2014 10 m\u00b2",
+      "source_file": "exec-d4852ca0-8b71-4f7c-b5f2-1d7104e19121.png",
+      "original_file": "exec-d4852ca0-8b71-4f7c-b5f2-1d7104e19121.png",
+      "original_sha256": "2bbc660af7dfc2d3161f403104157fa828c0a4e983da2046c0195dd189d514be",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-layla-insulated-34-cladding-4x3-m-13x10-10-m2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/e/d/5/0/ed50056de194f71e0e30fad7865285ad62f0fe33_AV3018_Kaya_Mini_34_C_CV_CV02_PR_S_4.00x3.00_01.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 4.14m width \u00d73.44m depth rectangular contemporary flat roof, 2.50m height. Portal frame around entire front with deep recessed facade, golden natural vertical timber cladding on sides, top and large outer frame, within recess left narrow full-height vertical dark slatted panel occupying about one fifth of front, right wide 2.46m 3-panel charcoal-framed sliding full-height glazed opening; dark band between glass top and timber lintel. Solid left end, show front-left, no optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-13",
+      "asset": "assets/img/e2be4d71f843c22e.webp",
+      "sha256": "e2be4d71f843c22ecf94832cbf2c921860f67b25a04d738ac4339f11a220b974",
+      "atlas_product_id": "recqCSPBdJNaxXdj8",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room LAYLA Insulated 5 \u00d7 3 m \u2014 13 m\u00b2",
+      "source_file": "exec-c5a2e812-7d72-4895-bc34-783be97adaee.png",
+      "original_file": "exec-c5a2e812-7d72-4895-bc34-783be97adaee.png",
+      "original_sha256": "c80e3c3128da496eb6d9e6ddb49cae9646ed925c8a27666003106fc21611cb36",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-layla-insulated-34-cladding-5x3-m-16x10-13-m2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/6/2/c/c/62ccccf189463b8128bd2cbc62ba35bb95387d00_AV3010_Kaya_Mini_34_C_CV_PR_S_5.00x3.00_01.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 5.14m wide \u00d73.44m depth larger flat-roof pavilion, 2.5m high. Golden vertical spruce outer portal frame surrounds entire front, deeply recessed. Two distinct 2.46m sliding glazed openings: main opening at right front and secondary glazing on perpendicular return of recessed corner on left, forming a visible L-shaped glazed corner set back under roof; open sheltered nook in LEFT section with natural timber left/rear wall. Dark charcoal door frames and backing band. Show front-left. No optional deck or staged furniture claim. Published floor area differs from nominal title; illustration uses external specification only. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-14",
+      "asset": "assets/img/1e6dbc285baa9032.webp",
+      "sha256": "1e6dbc285baa903270a6ad27d02bbe057e2fd1cd10e86fa11b22312143ac6ec0",
+      "atlas_product_id": "recaj7Ngc6yeMuLg8",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room LAYLA Insulated 6 \u00d7 3 m \u2014 15 m\u00b2",
+      "source_file": "exec-10d23004-c65f-4e34-824b-d9e87380f281.png",
+      "original_file": "exec-10d23004-c65f-4e34-824b-d9e87380f281.png",
+      "original_sha256": "b64d8679559afcd604489877bc657ab6ab8374d44ff1b078fd99acd380a3434d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-layla-insulated-34-cladding-6x3-m-20x10-15-m2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/b/5/a/f/b5afed85de3fb5322bb8a5c5c149869967b93e2f_Kaya_Mini_C_CV_CV02_01.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09m wide \u00d73.44m deep two-room flat low roof at 2.50m, natural golden vertical timber exterior. Broad timber portal surround with recessed front: left narrow separate 85\u00d7192cm dark glazed single door, central full-height broad charcoal vertical ribbed cladding panel, right 2.46m wide dark-framed three-panel full-height sliding glazed door, dark band above openings. Solid left end, show front-left. No porch furniture or optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-15",
+      "asset": "assets/img/7f13bae1632b0e97.webp",
+      "sha256": "7f13bae1632b0e97e800461eea0f868148edb5a3840c086a5882981a800121f2",
+      "atlas_product_id": "recxIO17c0iIsnnN2",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room AMARA Insulated 4 \u00d7 3 m \u2014 10 m\u00b2",
+      "source_file": "exec-f5ae15ec-13b9-4c79-aadc-cef014735985.png",
+      "original_file": "exec-f5ae15ec-13b9-4c79-aadc-cef014735985.png",
+      "original_sha256": "f1569d0cc2251e4a1d23303efb15252af54ce195e13f08692d7f2ea450366484",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-amara-insulated-34-cladding-4x3-m-13x10-10-m2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/8/b/7/6/8b767ea0165ccb2d747f415a5c2a7a4429bc03a4_Garden_pod_CV01_CV02_4x3__01.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 4.14m front width \u00d73.14m deep, flat squared roof, narrow charcoal trim, golden natural spruce vertical cladding. Very large dark aluminium full-height sliding glass doors across front in four tall panes, and broad three-pane sliding opening wrapping to left side at corner, with narrow corner structural frame, solid front-right strip. 2.50m high. Title lists 12m\u00b2 gross vs PlotNua 10m\u00b2 and 10.15m\u00b2 internal; no pricing or inclusion claim, no optional deck. Show front-left. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-16",
+      "asset": "assets/img/d1b10e2658e4364b.webp",
+      "sha256": "d1b10e2658e4364b12cf0260e52b8e7b0c99c48c2aedd42eb00bee1bc0c7dc17",
+      "atlas_product_id": "recTiY6gVXP1zbBOF",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room AMARA Insulated 5 \u00d7 3 m \u2014 13 m\u00b2",
+      "source_file": "exec-ada3fb01-7607-4fc6-bda0-0c3f9ab6b6dc.png",
+      "original_file": "exec-ada3fb01-7607-4fc6-bda0-0c3f9ab6b6dc.png",
+      "original_sha256": "4ff8037eee2a5b4b4309481b99d65f2ea50c1732e839ff0d1354c0c1355f0273",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-amara-insulated-34-cladding-5x3-m-16x10-13-m2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/b/0/0/5b002940aaa6187ec6be2217b1249fb5381ee64d_Garden_Pod_CV_CV2_5x3_01.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 5.14m long front \u00d73.14m depth, flat 2.50m roof, slim charcoal rim. Natural vertical spruce. Broad four-pane dark framed full-height front sliders and left-corner three-panel tall side glazed return; far-right facade distinct full-height deep charcoal vertical timber slats, narrow natural timber strip beyond. 12.9m\u00b2 internal title gross15. No deck. Show front-left. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-17",
+      "asset": "assets/img/2a526b874ee3fd57.webp",
+      "sha256": "2a526b874ee3fd57ad47911eef358a040e3d12f8e48a7ed9a8a6522ce997076f",
+      "atlas_product_id": "recE1sTxnHbf6CDKI",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room AMARA with a shed Insulated 6 \u00d7 3 m \u2014 15 m\u00b2",
+      "source_file": "exec-3f619e8b-cc98-4cf0-a7dd-5cd93729594f.png",
+      "original_file": "exec-3f619e8b-cc98-4cf0-a7dd-5cd93729594f.png",
+      "original_sha256": "e0d22bdda8171f09ac4a116e389806057195e090681889f11d5129ca06c694e7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-amara-with-a-shed-insulated-34-cladding-6x3m-20x10-15-m2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/e/f/7/4/ef745cfdf8665e0386ff199cbf229c57d4fbf2af_Garden_Pod_CV_CV2_6x3_01.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09m wide \u00d73.14m deep, low flat timber roof 2.50m. Main room on left with large group of four tall dark framed sliders on front and multi-pane full height sliding glazing wrapping onto left side. Right section is separate compact storage room, distinct dark vertical slatted accent strip between units and single dark framed door at far right. Natural vertical timber. No external deck. Show front-left; 18m\u00b2 gross vs 16.1m\u00b2 floor and 15m\u00b2 listed. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-18",
+      "asset": "assets/img/acf13c437b3a1900.webp",
+      "sha256": "acf13c437b3a19002411b84bf4072fb66d403cdf142b42b3004372352cc345e6",
+      "atlas_product_id": "recS6JnqOR9U2sJdN",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room INES with terrace Insulated 6 \u00d7 3 m \u2014 18 m\u00b2",
+      "source_file": "exec-f72f1264-cd81-4ce1-99cc-d2b488b4c255.png",
+      "original_file": "exec-f72f1264-cd81-4ce1-99cc-d2b488b4c255.png",
+      "original_sha256": "3c64aac08604522a1dd5f7d4d3b7b2275dc7ef214d573b2418a19f7753a33201",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-ines-with-terrace-insulated-34-cladding-6x3-m-20x10-18-m-2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/2/d/b/5/2db52a1b52b7eef9382cd4ea0c0b8d23fbf76f9b_Ines_with_terrace_34mm_C_CV_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09m width \u00d73.14m overall depth, 2.50m-high low flat continuous roof. Natural pale vertical wood wide rectangular portal frame with deep open covered RIGHT terrace bay around 1/3 width, open front and open right side, substantial timber corner post and timber floor. LEFT glass-enclosed room with broad charcoal floor-to-ceiling double glazed doors and corner glazing on front and adjacent wall facing terrace. No dark horizontal accent on left facade (this is non-PLUS). Distinct single-room variant. Show full exterior front-right. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-19",
+      "asset": "assets/img/e75d99c27b8f647a.webp",
+      "sha256": "e75d99c27b8f647ae463aa01b1b91af856e616f4998702e7133e43afc7d349b8",
+      "atlas_product_id": "recPnncp3xgUp4fXe",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room INES Insulated 6 \u00d7 3 m \u2014 18 m\u00b2",
+      "source_file": "exec-621972bd-a8ab-4bb6-84c1-589d66e297f7.png",
+      "original_file": "exec-621972bd-a8ab-4bb6-84c1-589d66e297f7.png",
+      "original_sha256": "68c144fe5831e7d3efca610d021010c5ed67c2f5b12684067150a5d906733fb1",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-ines-insulated-34-cladding-6x3-m-20x10-18-m-2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/9/3/f/7/93f786246bc1093201bdc8c5ea5cab377c0bfb34_AV3117_INES_PLUS_34_C_CV_CH02_PR_S_5.95x3.00_ISO_50_100_150_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09m wide \u00d73.14m deep, low flat roof 2.50m, natural vertical timber. Entire broad front under deep solid natural wood fascia: leftmost small solid band of charcoal horizontal cladding, then large uninterrupted group of charcoal full-height glass panels with double glazed doors across rest of frontage, wrapping around glass corner onto right short side. Solid natural timber on rear and tiny square window on far left wall as in alternative; do not depict an attached covered terrace. Two-room layout per current page despite filename PLUS. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-20",
+      "asset": "assets/img/9542e2d345d2f15f.webp",
+      "sha256": "9542e2d345d2f15f95327f234e9c2af7b44295cd1613b03b57250850962850e2",
+      "atlas_product_id": "recSCARXaKNvNB6jz",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room INES PLUS with terrace Insulated 6 \u00d7 3 m \u2014 18 m\u00b2",
+      "source_file": "exec-a442d21b-577f-4852-ab5c-218479e071e8.png",
+      "original_file": "exec-a442d21b-577f-4852-ab5c-218479e071e8.png",
+      "original_sha256": "300b2a838ff1246c964c8effaf5ed14be2512befd44e8633f3d1de5990a1a1e8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-ines-plus-with-terrace-insulated-34-cladding-6x3m-20x10-18-m2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/c/f/2/8/cf28cc81d964db3d27734975aaef47b5cec4d903_AV3105_INES_PLUS_WITH_TERASE_34_C_CV_CH02_PR_S_5.95x3.00_ISO_50_100_150_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09m overall \u00d73.14m depth and low flat 2.50m roof, broad continuous timber portal. Enclosed room LEFT 2/3: leftmost dark slate horizontal cladding band and tall glass panels plus dark glazed double doors on front, glass corner return towards right terrace. Open covered terrace RIGHT third framed with natural vertical timber outer corner columns, fully open front and right side. Included terrace floor. Two rooms not one; tiny square window left end shown on alternate, not needed in view. Show front-right. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-21",
+      "asset": "assets/img/ce0342d4a69eecca.webp",
+      "sha256": "ce0342d4a69eeccaeb26227ea0da4e5c0b12e64b5e705237b42fa678df33cae5",
+      "atlas_product_id": "rec2HcpQC2XLbXB6u",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Room TINA Insulated \u2014 12 m\u00b2 (4 \u00d7 4 m)",
+      "source_file": "exec-953cda61-46b3-4506-9fe7-62bf36ac82eb.png",
+      "original_file": "exec-953cda61-46b3-4506-9fe7-62bf36ac82eb.png",
+      "original_sha256": "0f0557a7ce0eff1201601209a95c8ee0bb84341ad62f171c316e4eb2e12a5e70",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-room-tina-insulated-34-cladding-4-x-4-m-13-13-12-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/b/7/9/ab7957aa032f08e663837f9584e6fbe71d0d1e93_34_C_Tina_4x4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 4.14\u00d74.14m square footprint, shallow 12\u00b0 gable ridge parallel to front and right end apex, ridge 2.70m. Natural vertical timber. The front main wall is recessed inside deep covered front alcove, broad wooden side returns and roof soffit with grey gutter. Central charcoal four full-height glazed panels including paired doors and fixed flanking glass, right gable end a pair of tall windows. No freestanding porch posts or extra deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-22",
+      "asset": "assets/img/79919769a408d984.webp",
+      "sha256": "79919769a408d98413cad66fb91c8e7c1d55ea9d7fb98538101ef22960a38150",
+      "atlas_product_id": "reconmJKlMWJ5pyMP",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Room TINA Insulated \u2014 15 m\u00b2 (5 \u00d7 4 m)",
+      "source_file": "exec-aef4fa44-ff01-4630-8e76-97b30334050e.png",
+      "original_file": "exec-aef4fa44-ff01-4630-8e76-97b30334050e.png",
+      "original_sha256": "3ab217bc3f8c4d7f4a630a09031a881af7408acc9301f64d73fb84f4ea7b6989",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-room-tina-insulated-34-cladding-5-x-4m-16-x-13-15-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/1/9/f/2/19f2a5368400475664eaa828bd9140e5c7bc00c3_34_C_Tina_5x4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 5\u00d74 nominal elongated building, technical axes 414\u00d7514cm, primary exterior long ~5.14m frontage \u00d74.14m depth. 2.70m shallow gable ridge parallel to front, apex right end, vertical natural spruce. Front deep recessed sheltered alcove with timber side returns, continuous roof soffit, grouped four tall dark glazed panels towards front right (two leaves central and fixed panes), plain more timber on left. Right end two full-height narrow glass panes. No free post or external deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-23",
+      "asset": "assets/img/35bf6d799cc030f0.webp",
+      "sha256": "35bf6d799cc030f05c5a74897e4dba72764c5e56310afe3a2a8ea524af8edba8",
+      "atlas_product_id": "recgzLoJn6ZqFrRQa",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Room TINA Insulated \u2014 16.5 m\u00b2 (5.5 \u00d7 4 m)",
+      "source_file": "exec-555ef819-789b-4402-98fc-1a473f9bf16b.png",
+      "original_file": "exec-555ef819-789b-4402-98fc-1a473f9bf16b.png",
+      "original_sha256": "2b8c0b0e5b48145d866b571bbc1bd976001f2f6c4f1b1065ef13da9eccf4e798",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-room-tina-insulated-34-cladding-5-5x4-m-18x13-16-5-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/e/8/f/7/e8f7fb862528fe9dc2c57864ed4315f7864240ae_34_C_Tina_5.5x4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 5.5\u00d74 nominal, technical axes 414\u00d7564cm. Long front approx5.64m, depth4.14m, shallow gable 12\u00b0 with ridge parallel to front, right apex, roof projects to cover full front alcove with substantial timber side returns, timber soffit. Natural vertical boards. Wide group of four dark full-height panels (central double glazed doors plus two fixed panes) biased right with solid large left front portion. Right side two full-height adjacent panes. No added deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-24",
+      "asset": "assets/img/b506566d18f97cde.webp",
+      "sha256": "b506566d18f97cdece4ee71637fb82ccb3167c024837b9779e30df48532bafcf",
+      "atlas_product_id": "recmmfGslZeE7icQG",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office TINA Insulated \u2014 22 m\u00b2 (5.5 \u00d7 5 m)",
+      "source_file": "exec-2e1f0080-1617-4292-84cf-df6b169875a5.png",
+      "original_file": "exec-2e1f0080-1617-4292-84cf-df6b169875a5.png",
+      "original_sha256": "2446a1ef57bcd1278872a0ab2c81191d4db16e4f0a3d80175357fcc33a5b508c",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-tina-insulated-34-cladding-5-5x5-m-18x16-22-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/6/2/4/3/624385fec36ce5f7403ad42ccf471b741470b483_34_C_Tina_5.5x5_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. Nominal 5.5\u00d75, technical axes 514\u00d7564cm; wide deep nearly square 5.64m front x5.14m side, 2.7m shallow 10\u00b0 gable, apex right end. Natural vertical spruce, deeply recessed full front covered alcove under roof projection with broad outer timber side returns. Group of four charcoal full-height glazed panels (pair of doors and fixed panes) towards right of front, wide plain timber left; two full-height narrow fixed panes on right end. No extra deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-25",
+      "asset": "assets/img/7deb62c846f8f25d.webp",
+      "sha256": "7deb62c846f8f25d9aea0240990a8acd8171784568c81a0ed2e818664b9e28da",
+      "atlas_product_id": "recyhf1UYBH0UyQCZ",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Room TINA Insulated \u2014 20 m\u00b2 (7 \u00d7 4 m)",
+      "source_file": "exec-980a61ef-fbb8-4e8b-9eb1-55c66f37503b.png",
+      "original_file": "exec-980a61ef-fbb8-4e8b-9eb1-55c66f37503b.png",
+      "original_sha256": "ce5db368b60723af99a17473e8cade1ab7a87a6b1a1420bd7b68c71b02c49613",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-room-tina-insulated-34-cladding-7x4-m-23x13-20-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/0/3/9/4/03947e0106b7981efb88abb60ef9349eec6e22fb_34_C_Tina_7x4_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. Nominal 7\u00d74, technical axes 414\u00d7714cm; long 7.14m front \u00d74.14m side. 2.84m-high shallow apex ridge along long frontage, right gable. Vertical natural wood, very broad full-front recessed covered porch formed by roof projection with side returns and long timber soffit, grey gutter. Wide charcoal four-pane glazed entrance on right half of front, large solid timber section left. Right gable end two tall fixed panes. Two interior rooms and small square window on unspecified unseen elevation, do not invent visible geometry. No external deck or posts. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-26",
+      "asset": "assets/img/fb1a9e58c1aaab20.webp",
+      "sha256": "fb1a9e58c1aaab20b1a25172440e71bf3369dde291f5304cf2244520b0e2cb5c",
+      "atlas_product_id": "recvyBqUCGJbgR7KF",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room INES PLUS with L-shape terrace Insulated 6 \u00d7 6 m \u2014 36 m\u00b2",
+      "source_file": "exec-23cb2a2e-bf95-4ec7-acef-81f515635ba6.png",
+      "original_file": "exec-23cb2a2e-bf95-4ec7-acef-81f515635ba6.png",
+      "original_sha256": "933c10f8f788713bda1d7281f5a9f3f75df15280994e803cd33c683ad382467e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-ines-plus-with-l-shape-terrace-insulated-34-cladding-6x6-m-20x20-36-m-2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/d/4/b/4/d4b484e459f0a45d9dade02f4e9ba48cf1881022_Ines_Plus_with_L_shape_terrace_34mm_C_CV01_CH01_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09\u00d76.09m overall two-room INES PLUS with L-shaped covered terrace. Front elevation staggered two rectangles: left 60% projecting deep wide timber-framed open porch portal with flat roof, substantial vertical wood side frames; glass entrance set FAR BACK in that covered recess; right 40% glazed sunny room front set back from porch outer edge, slightly lower flat roof, black double glazed doors and tall panels meeting glazed right corner. Natural vertical spruce and dark grey horizontal accent behind covered left part. L terrace extends in front of recessed right room and beside left portal, not enclosed. Show from front and slight angle, fully visible stepped footprint. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-27",
+      "asset": "assets/img/d3d424d7a9e28565.webp",
+      "sha256": "d3d424d7a9e285656d250b36130f394ccfe2ccec1586f0b8441032cd25d2953c",
+      "atlas_product_id": "recS2oSLmZfE52362",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room INES PLUS with front terrace Insulated 6 \u00d7 6 m \u2014 36 m\u00b2",
+      "source_file": "exec-93be0c83-dce8-41c9-a9e1-a4bc92ac9cf8.png",
+      "original_file": "exec-93be0c83-dce8-41c9-a9e1-a4bc92ac9cf8.png",
+      "original_sha256": "c3e327e4f2e097da3d8abb5c51e9501b5cdc039d703079f58ed40b0c008c5488",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-ines-plus-with-front-terrace-insulated-34-cladding-6x6-m-20x20-36-m-2-1.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/6/5/8/3/6583a306805daae726f706302e9215c23e187a97_AV3141_INES_PLUS_WITH_FRONT_TERASE_34_C_CV_CH02_PR_S_5.95x3.00_ISO_50_100_150_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 6.09\u00d76.09m overall two-room INES PLUS with front terrace: large square flat-roof modern timber canopy projects full width in front of enclosed rear room, thick natural vertical timber continuous perimeter fascia and substantial corner frame at front-left, open LEFT side of sheltered terrace and large open front. Behind porch a dark horizontal cladding accent and expansive dark charcoal full-height glass doors along enclosed room, glass wraps corner onto right side. Not stepped (unlike L-shape). Broad full-width covered front terrace, floor inside porch only. Show from front-left, clear depth and open side. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-13-28",
+      "asset": "assets/img/598dbab1704a044e.webp",
+      "sha256": "598dbab1704a044e4a291c0159b9762207b1f0fbdc9ba502223f4deebbaf2b45",
+      "atlas_product_id": "recKzzABQROrsghWQ",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Eco Garden Room 4 x 3m",
+      "source_file": "exec-a3c711ff-aa75-4fb4-8a65-6a7443a2a7e6.png",
+      "original_file": "exec-a3c711ff-aa75-4fb4-8a65-6a7443a2a7e6.png",
+      "original_sha256": "09ca52c3b8d95992c1cdbf51db223811fc7a78238ff55a5df619036afa2d58f0",
+      "visible_caption": "AI concept illustration of the standard design family in a nominal 4 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-4x3m/; https://ecohouse.ie/wp-content/uploads/2024/06/ECOGARDENROOM4.2mx4.4m1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 4 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. Low single-pitch roof with charcoal roof trim, deep pale rendered rectangular front surround, recessed central broad dark grey glazed double doors with narrow fixed side glazing and warm timber threshold; window-free left return. The supplier uses illustrative gallery views shared across paired widths with different nominal depths; gallery asset filenames are not nominal specs; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-29",
+      "asset": "assets/img/e43c06f17c321d68.webp",
+      "sha256": "e43c06f17c321d68ad571f910b9495c30bc163657574748111d21024e62a5d13",
+      "atlas_product_id": "recWXmRw2oeyvQKiC",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Eco Garden Room 4 x 4m",
+      "source_file": "exec-84e645f0-ca7e-4855-b32c-2286c471cfd9.png",
+      "original_file": "exec-84e645f0-ca7e-4855-b32c-2286c471cfd9.png",
+      "original_sha256": "681d548166e6983aea36dda3a62c0eb0dd58e7a5e2057b4c96010a77f93bf4ca",
+      "visible_caption": "AI concept illustration of the standard design family in a nominal 4 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-4x4m/; https://ecohouse.ie/wp-content/uploads/2024/06/ECOGARDENROOM4.2mx4.4m1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 4 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. Low single-pitch roof with charcoal roof trim, deep pale rendered rectangular front surround, recessed central broad dark grey glazed double doors with narrow fixed side glazing and warm timber threshold; window-free left return. The supplier uses illustrative gallery views shared across paired widths with different nominal depths; gallery asset filenames are not nominal specs; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-30",
+      "asset": "assets/img/aeee17c87bc349a6.webp",
+      "sha256": "aeee17c87bc349a67dbc5756f79acd93e367b7da00d15fed06afaa2c1a98d1bb",
+      "atlas_product_id": "recpfkE6APPXD4kES",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Eco Garden Room 5 x 3m",
+      "source_file": "exec-6659bd7d-1424-4f1f-8ef7-23e32bdb8c53.png",
+      "original_file": "exec-6659bd7d-1424-4f1f-8ef7-23e32bdb8c53.png",
+      "original_sha256": "06e90cee7395e303bfa3fb539f1a5318b750ab2326b368d8ba03607c26514fd3",
+      "visible_caption": "AI concept illustration of the standard design family in a nominal 5 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-5x3m/; https://ecohouse.ie/wp-content/uploads/2024/06/ECOGARDENROOM5.2mx3.4m3-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 5 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. Low single-pitch roof, pale render rectangular front surround with recessed timber soffit and threshold, two narrow tall grey-framed individual glazed windows to left of glazed French door pair at right, solid piers between, plain side. The supplier uses illustrative gallery views shared across paired widths with different nominal depths; gallery asset filenames are not nominal specs; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-31",
+      "asset": "assets/img/d9a86f56c5672658.webp",
+      "sha256": "d9a86f56c567265894636bbe39d9973b8e3181f8d05297a52ec3a1101df8470b",
+      "atlas_product_id": "recbw7iIgPJ5KHYfk",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Eco Garden Room 5 x 4m",
+      "source_file": "exec-54a7ee8d-3db0-4858-ac63-702f2c4cb441.png",
+      "original_file": "exec-54a7ee8d-3db0-4858-ac63-702f2c4cb441.png",
+      "original_sha256": "f2f333994cf4c2dab62ca41a54dcd2073658d61f13893136f7c616a9aecfc457",
+      "visible_caption": "AI concept illustration of the standard design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-5x4m/; https://ecohouse.ie/wp-content/uploads/2024/06/ECOGARDENROOM5.2mx3.4m3-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 5 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. Low single-pitch roof, pale render rectangular front surround with recessed timber soffit and threshold, two narrow tall grey-framed individual glazed windows to left of glazed French door pair at right, solid piers between, plain side. The supplier uses illustrative gallery views shared across paired widths with different nominal depths; gallery asset filenames are not nominal specs; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-32",
+      "asset": "assets/img/126013aa80514bd5.webp",
+      "sha256": "126013aa80514bd5fc34f601bcea2ab28295cf72cb2b2007837b7c5fcbaa634b",
+      "atlas_product_id": "recPrS0p3j4uel1hA",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Eco Garden Room 6 x 3m",
+      "source_file": "exec-b69a66ca-5e8c-4ea9-957f-5d3bc8166156.png",
+      "original_file": "exec-b69a66ca-5e8c-4ea9-957f-5d3bc8166156.png",
+      "original_sha256": "735c5ded2175b98e6c3ac2b3900d15f99efcb8f39a7031071e61db03d8487815",
+      "visible_caption": "AI concept illustration of the standard design family in a nominal 6 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-6x3m/; https://ecohouse.ie/wp-content/uploads/2024/06/ECO-GARDEN-ROOM-6.2m-x-3.4m-N_22-Photo-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 6 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. Low single pitch dark roof with pale rendered front surround, recessed timber soffit, three separate tall narrow grey-framed windows to left, glazed French door pair right, solid white piers and timber threshold, blank side. The supplier uses illustrative gallery views shared across paired widths with different nominal depths; gallery asset filenames are not nominal specs; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-33",
+      "asset": "assets/img/51e9919dae3d9c47.webp",
+      "sha256": "51e9919dae3d9c47fe57d5269eac96eb4582529be21294edf177ef90baf65483",
+      "atlas_product_id": "recw7nbBogSsdXlxG",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Eco Garden Room 6 x 4m",
+      "source_file": "exec-73b09df8-a209-4813-a1ca-2f715029a84e.png",
+      "original_file": "exec-73b09df8-a209-4813-a1ca-2f715029a84e.png",
+      "original_sha256": "5b456805e1050cea013b20f2632e907ce4e77367b9407709ce9bbdf609380a3a",
+      "visible_caption": "AI concept illustration of the standard design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-6x4m/; https://ecohouse.ie/wp-content/uploads/2024/06/ECO-GARDEN-ROOM-6.2m-x-3.4m-N_22-Photo-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 6 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. Low single pitch dark roof with pale rendered front surround, recessed timber soffit, three separate tall narrow grey-framed windows to left, glazed French door pair right, solid white piers and timber threshold, blank side. The supplier uses illustrative gallery views shared across paired widths with different nominal depths; gallery asset filenames are not nominal specs; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-34",
+      "asset": "assets/img/33256fbc83a2cc3a.webp",
+      "sha256": "33256fbc83a2cc3a428f6fa5f4bcaeecab18e6e1900a070246bff8bbc9a39960",
+      "atlas_product_id": "rec6Dq9maQC1n64fl",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type A 4 x 3M",
+      "source_file": "exec-4523cd3b-4311-4e10-8ff6-c8d92e395a50.png",
+      "original_file": "exec-4523cd3b-4311-4e10-8ff6-c8d92e395a50.png",
+      "original_sha256": "84e60107f497d28c7233426793ff946f8c7a211d97d46b9024488177ea289343",
+      "visible_caption": "AI concept illustration of the Type A design family in a nominal 4 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-a-4-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Contemporary-Type-1-Render-2-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 4 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A compact flat-looking mono-pitch rectangular garden room with pale render, slender grey roof fascia, small wide horizontal high-level window at left, recessed asymmetric right corner entry with wraparound dark grey full-height glazed doors and corner side glass, tiny timber doorstep; otherwise plain solid side. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-35",
+      "asset": "assets/img/85d50a00e2504d0d.webp",
+      "sha256": "85d50a00e2504d0da2079dec90534486619268f2274f1df06ceda326467b821d",
+      "atlas_product_id": "rectqsDl3ICG1zBLI",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type A 4 x 4M",
+      "source_file": "exec-15030a5d-3171-45eb-8b96-1374188f6a61.png",
+      "original_file": "exec-15030a5d-3171-45eb-8b96-1374188f6a61.png",
+      "original_sha256": "b25ce28338e932958d2c59714b95d9361e9672919e57dcbf1cf16c528eca59c5",
+      "visible_caption": "AI concept illustration of the Type A design family in a nominal 4 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-a-4-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Contemporary-Type-1-Render-2-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 4 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A compact flat-looking mono-pitch rectangular garden room with pale render, slender grey roof fascia, small wide horizontal high-level window at left, recessed asymmetric right corner entry with wraparound dark grey full-height glazed doors and corner side glass, tiny timber doorstep; otherwise plain solid side. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-36",
+      "asset": "assets/img/7ac60ebbf999424f.webp",
+      "sha256": "7ac60ebbf999424f8858a8ef402b1e0620ac0992e1b729c51e261874e028a109",
+      "atlas_product_id": "rec6RlGMXfiOKLoXI",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type A 5 x 3M",
+      "source_file": "exec-06a75cfc-31de-4070-895d-24e795a97222.png",
+      "original_file": "exec-06a75cfc-31de-4070-895d-24e795a97222.png",
+      "original_sha256": "721c3c815568c1075f095e0364df94f6dcdbd2c15dec8551beade5cce35d26a6",
+      "visible_caption": "AI concept illustration of the Type A design family in a nominal 5 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-a-5-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Contemporary-Type-1-Render-2-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 5 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A compact flat-looking mono-pitch rectangular garden room with pale render, slender grey roof fascia, small wide horizontal high-level window at left, recessed asymmetric right corner entry with wraparound dark grey full-height glazed doors and corner side glass, tiny timber doorstep; otherwise plain solid side. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-37",
+      "asset": "assets/img/fe47876c5d24167f.webp",
+      "sha256": "fe47876c5d24167fa7c911f147c0a729a9810926b3b4252b07dfa9b8f6f1f8db",
+      "atlas_product_id": "recKVpAYv1FFQawt3",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type A 5 x 4M",
+      "source_file": "exec-83f1a4f7-2b43-49fe-bf97-297a20a10923.png",
+      "original_file": "exec-83f1a4f7-2b43-49fe-bf97-297a20a10923.png",
+      "original_sha256": "f00cfa5e6fb4fb3a1d5590ac84a150b75c69dfb4788e7cac049c822dc04c6d64",
+      "visible_caption": "AI concept illustration of the Type A design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-a-5-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Contemporary-Type-1-Render-2-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 5 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A compact flat-looking mono-pitch rectangular garden room with pale render, slender grey roof fascia, small wide horizontal high-level window at left, recessed asymmetric right corner entry with wraparound dark grey full-height glazed doors and corner side glass, tiny timber doorstep; otherwise plain solid side. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-38",
+      "asset": "assets/img/66f3073442088f22.webp",
+      "sha256": "66f3073442088f221ef1d894338080008389b92edc0a44ba1af53d98ae5c06ad",
+      "atlas_product_id": "rec2TsWvU33Zvo5Oq",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type A 6 x 3M",
+      "source_file": "exec-3ee1fbf2-ef7d-455d-a787-74cf94734017.png",
+      "original_file": "exec-3ee1fbf2-ef7d-455d-a787-74cf94734017.png",
+      "original_sha256": "047237e96edd3e7cec8bde9d4cfbee4acb41303eecd2b21858b254f3fb24b994",
+      "visible_caption": "AI concept illustration of the Type A design family in a nominal 6 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-a-6-x-3/; https://ecohouse.ie/wp-content/uploads/2025/05/Contemporary-Type-1-Render-2-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 6 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A compact flat-looking mono-pitch rectangular garden room with pale render, slender grey roof fascia, small wide horizontal high-level window at left, recessed asymmetric right corner entry with wraparound dark grey full-height glazed doors and corner side glass, tiny timber doorstep; otherwise plain solid side. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-39",
+      "asset": "assets/img/f74ab74fda4ba326.webp",
+      "sha256": "f74ab74fda4ba326ef51026f141450bea056dd9808923e0d5aa33d29e65d619d",
+      "atlas_product_id": "recc8O4ZqcKZj6ggg",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type A 6 x 4M",
+      "source_file": "exec-3f7d31a6-7f08-470a-994e-0357e0b28dd0.png",
+      "original_file": "exec-3f7d31a6-7f08-470a-994e-0357e0b28dd0.png",
+      "original_sha256": "25730620241678c3279943fecdfb0e4aa86859cdb3a9eeca048c29c7b8a34c88",
+      "visible_caption": "AI concept illustration of the Type A design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-a-6-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Contemporary-Type-1-Render-2-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 6 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A compact flat-looking mono-pitch rectangular garden room with pale render, slender grey roof fascia, small wide horizontal high-level window at left, recessed asymmetric right corner entry with wraparound dark grey full-height glazed doors and corner side glass, tiny timber doorstep; otherwise plain solid side. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-40",
+      "asset": "assets/img/4b6bc09e97ac2969.webp",
+      "sha256": "4b6bc09e97ac2969559ba6f1d3b4b5d915f25a8b752ccf2b375f0dfe4aafd9cc",
+      "atlas_product_id": "recBrj7ekM04xztik",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type C 5 x 3M",
+      "source_file": "exec-4d1e8ac8-fe29-46f5-864e-9eaad4c1c6d3.png",
+      "original_file": "exec-4d1e8ac8-fe29-46f5-864e-9eaad4c1c6d3.png",
+      "original_sha256": "3cb2ddf43c2e37e4eba858ce241e86c5eca92150f61e6e6ca5dae82f9eb63dc3",
+      "visible_caption": "AI concept illustration of the Type C design family in a nominal 5 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-c-5-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-C-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 5 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A rectangular low mono-pitch garden room with pale render external frame and recessed grey door zone: broad four-panel dark-grey full-height glazed door assembly on left, one separate solid charcoal storage door on far right, short render pier separating, plain blank side, narrow timber threshold. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-41",
+      "asset": "assets/img/4d1a57d84f4a12a1.webp",
+      "sha256": "4d1a57d84f4a12a1ab08057b0b24d1e8bce2f7a73137e059b735d027ba85565b",
+      "atlas_product_id": "recvjnDJw3Jb7B6ec",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type C 5 x 4M",
+      "source_file": "exec-7c597fa1-1124-4e1d-96ec-7fbbe6813fb9.png",
+      "original_file": "exec-7c597fa1-1124-4e1d-96ec-7fbbe6813fb9.png",
+      "original_sha256": "afc349c1220c473e27654190c13a642337e650d599f36dc791dc43a35a9a4bd7",
+      "visible_caption": "AI concept illustration of the Type C design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-c-5-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-C-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 5 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A rectangular low mono-pitch garden room with pale render external frame and recessed grey door zone: broad four-panel dark-grey full-height glazed door assembly on left, one separate solid charcoal storage door on far right, short render pier separating, plain blank side, narrow timber threshold. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-42",
+      "asset": "assets/img/6c99e4aa6d23e286.webp",
+      "sha256": "6c99e4aa6d23e286650a6f4d1e376ae4919084968bddbde6d5b19facd652417f",
+      "atlas_product_id": "rec2W2zY3M4H0PmtR",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type C 6 x 3M",
+      "source_file": "exec-a6284cfe-cb18-4d48-a26b-cd09246c4b38.png",
+      "original_file": "exec-a6284cfe-cb18-4d48-a26b-cd09246c4b38.png",
+      "original_sha256": "5fe3d11cc60fd14abc317f92b79d8a899ca4cfc6e34c9531cdedc2ef3297463c",
+      "visible_caption": "AI concept illustration of the Type C design family in a nominal 6 \u00d7 3 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-c-6-x-3m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-C-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 6 \u00d7 3 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A rectangular low mono-pitch garden room with pale render external frame and recessed grey door zone: broad four-panel dark-grey full-height glazed door assembly on left, one separate solid charcoal storage door on far right, short render pier separating, plain blank side, narrow timber threshold. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-43",
+      "asset": "assets/img/43f849d1096dc31e.webp",
+      "sha256": "43f849d1096dc31eb5941090b198e23589cec17b3a5702ad0c1147ab08f0fde7",
+      "atlas_product_id": "recdCRssy0iQOAS1i",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Garden Room Type C 6 x 4M",
+      "source_file": "exec-1b7a1d01-5cb1-4976-958c-cf878db926dc.png",
+      "original_file": "exec-1b7a1d01-5cb1-4976-958c-cf878db926dc.png",
+      "original_sha256": "6144ef77919cdd8b1077f69345836c325e25acafbebbd12f31e3b29aa5eed1fa",
+      "visible_caption": "AI concept illustration of the Type C design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/garden-room-type-c-6-x-4m/; https://ecohouse.ie/wp-content/uploads/2025/05/Garden-Room-Type-C-Render-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 6 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A rectangular low mono-pitch garden room with pale render external frame and recessed grey door zone: broad four-panel dark-grey full-height glazed door assembly on left, one separate solid charcoal storage door on far right, short render pier separating, plain blank side, narrow timber threshold. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-44",
+      "asset": "assets/img/db78b969db08bc1e.webp",
+      "sha256": "db78b969db08bc1e60aa29a3f2812d1ce7e7712b318c52aea22591a317058dbc",
+      "atlas_product_id": "rec8zUEze2SpvNGeJ",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Studio Garden Room 5 x 4m",
+      "source_file": "exec-ed607274-6fcc-4dbd-a7c6-f8e15b785883.png",
+      "original_file": "exec-ed607274-6fcc-4dbd-a7c6-f8e15b785883.png",
+      "original_sha256": "9d3cc5611063588365bdca9d62a2cd00b90b9b2c42cb03e6949551cbecfb45bd",
+      "visible_caption": "AI concept illustration of the Studio design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/studio-garden-room-5x4m/; https://ecohouse.ie/wp-content/uploads/2024/06/STUDIO-ECO-GARDEN-ROOM-5m-X-4m-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 5 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A traditional low front-facing shallow gabled roof with grey metal trim and warm timber soffit, pale rendered side shell, three full-height narrow glazed window panels with solid pale piers and separate dark-grey glazed door at right, timber threshold. No extra entry or wings. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-45",
+      "asset": "assets/img/a1672e8a67e99470.webp",
+      "sha256": "a1672e8a67e9947091c86c60189d09b7d527ebe74656d933fa683866442f3220",
+      "atlas_product_id": "rechuxNjdIT5stZeF",
+      "collection": "rooms",
+      "organisation": "Ecohouse Building Systems",
+      "product": "Studio Garden Room 6 x 4m",
+      "source_file": "exec-310333e0-b61e-48b0-9953-253c303f3ce7.png",
+      "original_file": "exec-310333e0-b61e-48b0-9953-253c303f3ce7.png",
+      "original_sha256": "97beb22daa0cb9fa6fa0e5356ef8053e75bef88287e5e6bba8b472ef8044037a",
+      "visible_caption": "AI concept illustration of the Studio design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://ecohouse.ie/product/studio-garden-room-6x4m/; https://ecohouse.ie/wp-content/uploads/2024/06/STUDIO-ECO-GARDEN-ROOM-5m-X-4m-1-scaled.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Irish supplier exact nominal 6 \u00d7 4 m product specification, grey metal roofing, grey uPVC double-glazed openings, Render or Thermowood finishes. A traditional low front-facing shallow gabled roof with grey metal trim and warm timber soffit, pale rendered side shell, three full-height narrow glazed window panels with solid pale piers and separate dark-grey glazed door at right, timber threshold. No extra entry or wings. The supplier uses illustrative gallery views shared across sizes of this named family; exact size-specific elevation is not established."
+      ]
+    },
+    {
+      "id": "GR-13-46",
+      "asset": "assets/img/73bc26b6ec680729.webp",
+      "sha256": "73bc26b6ec680729c5a0f2d41be136c1367ecc4ce239154d23d3b700b77e37c5",
+      "atlas_product_id": "recF2QtFKSZu0mO40",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams Tarasola Cubic Edition",
+      "source_file": "exec-5e829125-97ae-4955-93e8-133cd0f8c722.png",
+      "original_file": "exec-5e829125-97ae-4955-93e8-133cd0f8c722.png",
+      "original_sha256": "fc83a71e305ca89ac1ec9e979ceb6f67411d35a58af77d287b7f77323468b80f",
+      "visible_caption": "AI concept illustration of one possible Tarasola Cubic configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-pergolas-cubic-edition; https://outdoorliving.ie/media/converted/resized/480cd3ecd1c303056af2565873c33d9b/1006x535/wysiwyg/prismic-migration/cms-page-220/cc379f4ae8306b994313-Z0SIv68jQArT1Rq4_TheCubicEditionSpec-31x.avif; https://outdoorliving.ie/media/converted/resized/e3b3aa257920afea9a3a209ada5520be/1006x535/wysiwyg/prismic-migration/cms-page-220/54431517d7d844d02aa3-Z0SFSK8jQArT1Rnk_TheCubicEditionTarasolaGardenRooms-041x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier\u2019s exact named bespoke edition page and Tarasola Cubic exterior/technical description checked 2 January 2027. Tarasola Cubic: flat retractable upper weatherproof roof plus separate retractable cream fabric under-canopy, thick squared charcoal aluminium perimeter beams and upright posts, concealed drainage. Optional closure and screening; choose a plausible freestanding four-post single module with a partial lower canopy showing soft folded fabric underside, open sides and optional horizontal slatted side screen, no solid building enclosure or rotating rigid louvres. Size, finish, attachments and optional features depend on bespoke quotation; no stock availability or inclusions asserted. The Atlas name is retained; supplier identifies the first two as Tarasola, not Garden Dreams."
+      ]
+    },
+    {
+      "id": "GR-13-47",
+      "asset": "assets/img/50ff77a4485ac863.webp",
+      "sha256": "50ff77a4485ac863499e4d9813c1ad20e8a2f9fdfc4624141c16b653a3c50517",
+      "atlas_product_id": "recNMo253um1OBsa6",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams Essential Edition",
+      "source_file": "exec-7c822b84-c534-4676-bd7d-3b30c843e2b4.png",
+      "original_file": "exec-7c822b84-c534-4676-bd7d-3b30c843e2b4.png",
+      "original_sha256": "f7ce4e11575d159f7e592a93711558b82b40bbbd87e9e8f2d5f01720429f8a4f",
+      "visible_caption": "AI concept illustration of one possible Tarasola Essential configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-pergolas-essential-edition; https://outdoorliving.ie/media/converted/resized/3c49c54fcc9e76073ecc25e7352518b6/1006x535/wysiwyg/prismic-migration/cms-page-222/5db06bfbbc818c0af9b2-Z0STNK8jQArT1R_x_TheEssentialEdition-031x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier\u2019s exact named bespoke edition page and Tarasola Essential exterior/technical description checked 2 January 2027. Tarasola Essential: anthracite extruded aluminium straight slim posts and rectangular perimeter, cream-white narrow rigid parallel rotating roof louvres visibly tilted slightly open, open side elevations, plausible wall-mounted two-front-post pergola adjoining a modern rendered single-storey house at right. Roof louvres are not fabric and no glazed walls or optional accessories. Size, finish, attachments and optional features depend on bespoke quotation; no stock availability or inclusions asserted. The Atlas name is retained; supplier identifies the first two as Tarasola, not Garden Dreams."
+      ]
+    },
+    {
+      "id": "GR-13-48",
+      "asset": "assets/img/2a9380f42ae57734.webp",
+      "sha256": "2a9380f42ae577344bc49d3320d3630feb25bd9be63ada01f39f1bae519660a4",
+      "atlas_product_id": "recL23KSE2PS53tp5",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams The Helios Garden Room",
+      "source_file": "exec-3edfe2ed-1781-43cf-b374-3c45a25c5d36.png",
+      "original_file": "exec-3edfe2ed-1781-43cf-b374-3c45a25c5d36.png",
+      "original_sha256": "cc6d4e540b59a8c87ade5ad6fe14bf926b0a098900ec2f15a77b61a648e7b715",
+      "visible_caption": "AI concept illustration of one possible Garden Dreams Helios configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-helios-garden-room; https://outdoorliving.ie/media/converted/resized/4c43e4e7e01191518643f58101e8aa9e/1006x535/wysiwyg/prismic-migration/cms-page-207/e6c196c632c5d8923890-Z0hPSJbqstJ972-k_TheHeliosGardenRoom1x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier\u2019s exact named bespoke edition page and Garden Dreams Helios exterior/technical description checked 2 January 2027. Garden Dreams Helios: freestanding glass-surround rectangular garden room with black/anthracite aluminium corner uprights, hidden slight roof slope behind deep flat gutter fascia on all four sides; translucent individual clear glass roof panels and frameless-looking horizontal tracks with full-height sliding glass wall panels on front and sides. A garden pavilion rather than an insulated opaque cabin; optional glazing configuration, no unconfirmed dimensions. Size, finish, attachments and optional features depend on bespoke quotation; no stock availability or inclusions asserted. The Atlas name is retained; supplier identifies the first two as Tarasola, not Garden Dreams."
+      ]
+    },
+    {
+      "id": "GR-13-49",
+      "asset": "assets/img/5e354c727bf642c3.webp",
+      "sha256": "5e354c727bf642c3484d5137194ddd24bc1b86b0355abe14b553ca92da64c71a",
+      "atlas_product_id": "recHIuqLhtCVVrsYd",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams The Legend Edition",
+      "source_file": "exec-29f0a9a3-e547-4033-8251-28f750896372.png",
+      "original_file": "exec-29f0a9a3-e547-4033-8251-28f750896372.png",
+      "original_sha256": "f2c62492c5a1b7ebe67e4660729ca38b6552f632bc887898b76811e6d6fa881a",
+      "visible_caption": "AI concept illustration of one possible Garden Dreams Legend configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-garden-rooms-the-legend-edition; https://outdoorliving.ie/media/converted/resized/73b4132630af67d17a9d4d732b1141fc/1006x535/wysiwyg/prismic-migration/cms-page-223/861fbfc807a5696afe92-aWZ6aAIvOtkhBdOW_TheLegendEdition-21x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier\u2019s exact named bespoke edition page and Garden Dreams Legend exterior/technical description checked 2 January 2027. Garden Dreams Legend: anthracite modular veranda system, visibly gentle lean-to pitched clear glass roof with individual slender parallel aluminium glazing bars running down from the rear house wall to front gutter, two straight square slender aluminium front posts, optional full-height sliding glass front and side panels creating a plausible fully enclosed wall-mounted garden room with a neat side glass gable above. Clear roof; no opaque metal fascia cuboid or motor louvres. Supplier offers optional enclosure and a choice of materials. Size, finish, attachments and optional features depend on bespoke quotation; no stock availability or inclusions asserted. The Atlas name is retained; supplier identifies the first two as Tarasola, not Garden Dreams."
+      ]
+    },
+    {
+      "id": "GR-13-50",
+      "asset": "assets/img/9d6de8285d0f59ed.webp",
+      "sha256": "9d6de8285d0f59ed516795108dd3260d6bd6f28e0a7127741ad1184c7c70f916",
+      "atlas_product_id": "recji49CB2IkwCR2K",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams The Superior Edition",
+      "source_file": "exec-6700b3a7-ba12-450d-ba42-2790ef2db772.png",
+      "original_file": "exec-6700b3a7-ba12-450d-ba42-2790ef2db772.png",
+      "original_sha256": "e8f9201357c815fdde53f692686902762f110f45cab621d4c164fb0a6a907899",
+      "visible_caption": "AI concept illustration of one possible Garden Dreams Superior configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-pergolas-the-superior-edition; https://outdoorliving.ie/media/converted/resized/e0700785d489d2ceb7753a19ece9df01/1006x535/wysiwyg/prismic-migration/cms-page-221/a7058c1b0b02e8aba3c4-aWZ7cAIvOtkhBdO4_TheSuperiorEdition-51x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier\u2019s exact named bespoke edition page and Garden Dreams Superior exterior/technical description checked 2 January 2027. Garden Dreams Superior: heavy-duty anthracite aluminium wall-mounted broad veranda, distinctly chunky thick front horizontal beam with large gutter and just two substantial square front posts at opposite outer ends, broad visibly shallow-sloped glazed roof with narrow structural rafters. The large uninterrupted central span is visually clear, simple outdoor sitting space beneath, open front and sides, no intermediate posts, no added unsupported extras. Supplier offers freestanding and glazed variants; depict one optional wall-mounted arrangement. Size, finish, attachments and optional features depend on bespoke quotation; no stock availability or inclusions asserted. The Atlas name is retained; supplier identifies the first two as Tarasola, not Garden Dreams."
+      ]
+    }
+  ]
+}

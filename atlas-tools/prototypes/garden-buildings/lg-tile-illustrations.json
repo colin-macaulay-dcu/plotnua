@@ -5463,6 +5463,662 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-02-LIVING-GARDEN-ROOMS-13",
+      "record": "governance/living-garden-rooms-13-use-2027-01-02.json",
+      "items": [
+        {
+          "id": "GR-13-01",
+          "atlas_product_id": "recGfh1sJT5PoGlPy",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5ade0acee1e7eae2.webp",
+            "alt": "AI concept illustration of Garden Office Pod TONIA Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-02",
+          "atlas_product_id": "recN9D3RTtuasOQZf",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2a6e3725fa17b1b3.webp",
+            "alt": "AI concept illustration of Office Pod PREMIUM L Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-03",
+          "atlas_product_id": "recmVHWJUDvgVkhir",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7bb316a5df570cc4.webp",
+            "alt": "AI concept illustration of Garden Office Pod PIA Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-04",
+          "atlas_product_id": "recAKghANvktTh5th",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/32fba541744581cf.webp",
+            "alt": "AI concept illustration of Garden Office Pod EMMY Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-05",
+          "atlas_product_id": "recKdqQuuzZJq5HsA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c061bfd9efead5ee.webp",
+            "alt": "AI concept illustration of Garden Room PREMIUM Insulated \u2014 10 m\u00b2 (4.1 \u00d7 2.4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-06",
+          "atlas_product_id": "rec4mZnfwNaZY3Cct",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/69f15d71f36febad.webp",
+            "alt": "AI concept illustration of Garden Room PREMIUM Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-07",
+          "atlas_product_id": "recDnzOilx5J3gZkq",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/80b70dbe352b26c8.webp",
+            "alt": "AI concept illustration of Garden Room PREMIUM Insulated \u2014 18 m\u00b2 (6 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-08",
+          "atlas_product_id": "recSmHx380ErbPKqR",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9f62ddef3c74054a.webp",
+            "alt": "AI concept illustration of Garden Room PREMIUM Insulated \u2014 20 m\u00b2 (5 \u00d7 4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-09",
+          "atlas_product_id": "recLJUSuiWceOIhB2",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c386896ac4364c82.webp",
+            "alt": "AI concept illustration of Garden Room PREMIUM Insulated \u2014 24 m\u00b2 (6 \u00d7 4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-10",
+          "atlas_product_id": "rec7lCEgSoUMphJOK",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7dfb6160dfb26825.webp",
+            "alt": "AI concept illustration of Garden Room PREMIUM Insulated \u2014 28 m\u00b2 (7 \u00d7 4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-11",
+          "atlas_product_id": "recEEE6kGA3EH47QV",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/473d01fee5a8e20d.webp",
+            "alt": "AI concept illustration of Garden Room + Terrace PREMIUM Insulated \u2014 15 m\u00b2 + 9 m\u00b2 (5 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-12",
+          "atlas_product_id": "recX7MXMp0JZ0U02A",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b08b5482d38223bf.webp",
+            "alt": "AI concept illustration of Garden Room LAYLA Insulated 4 \u00d7 3 m \u2014 10 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-13",
+          "atlas_product_id": "recqCSPBdJNaxXdj8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e2be4d71f843c22e.webp",
+            "alt": "AI concept illustration of Garden Room LAYLA Insulated 5 \u00d7 3 m \u2014 13 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-14",
+          "atlas_product_id": "recaj7Ngc6yeMuLg8",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/1e6dbc285baa9032.webp",
+            "alt": "AI concept illustration of Garden Room LAYLA Insulated 6 \u00d7 3 m \u2014 15 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-15",
+          "atlas_product_id": "recxIO17c0iIsnnN2",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7f13bae1632b0e97.webp",
+            "alt": "AI concept illustration of Garden Room AMARA Insulated 4 \u00d7 3 m \u2014 10 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-16",
+          "atlas_product_id": "recTiY6gVXP1zbBOF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d1b10e2658e4364b.webp",
+            "alt": "AI concept illustration of Garden Room AMARA Insulated 5 \u00d7 3 m \u2014 13 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-17",
+          "atlas_product_id": "recE1sTxnHbf6CDKI",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2a526b874ee3fd57.webp",
+            "alt": "AI concept illustration of Garden Room AMARA with a shed Insulated 6 \u00d7 3 m \u2014 15 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-18",
+          "atlas_product_id": "recS6JnqOR9U2sJdN",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/acf13c437b3a1900.webp",
+            "alt": "AI concept illustration of Garden Room INES with terrace Insulated 6 \u00d7 3 m \u2014 18 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-19",
+          "atlas_product_id": "recPnncp3xgUp4fXe",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e75d99c27b8f647a.webp",
+            "alt": "AI concept illustration of Garden Room INES Insulated 6 \u00d7 3 m \u2014 18 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-20",
+          "atlas_product_id": "recSCARXaKNvNB6jz",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9542e2d345d2f15f.webp",
+            "alt": "AI concept illustration of Garden Room INES PLUS with terrace Insulated 6 \u00d7 3 m \u2014 18 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-21",
+          "atlas_product_id": "rec2HcpQC2XLbXB6u",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ce0342d4a69eecca.webp",
+            "alt": "AI concept illustration of Garden Office Room TINA Insulated \u2014 12 m\u00b2 (4 \u00d7 4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-22",
+          "atlas_product_id": "reconmJKlMWJ5pyMP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/79919769a408d984.webp",
+            "alt": "AI concept illustration of Garden Office Room TINA Insulated \u2014 15 m\u00b2 (5 \u00d7 4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-23",
+          "atlas_product_id": "recgzLoJn6ZqFrRQa",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/35bf6d799cc030f0.webp",
+            "alt": "AI concept illustration of Garden Office Room TINA Insulated \u2014 16.5 m\u00b2 (5.5 \u00d7 4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-24",
+          "atlas_product_id": "recmmfGslZeE7icQG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b506566d18f97cde.webp",
+            "alt": "AI concept illustration of Garden Office TINA Insulated \u2014 22 m\u00b2 (5.5 \u00d7 5 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-25",
+          "atlas_product_id": "recyhf1UYBH0UyQCZ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7deb62c846f8f25d.webp",
+            "alt": "AI concept illustration of Garden Office Room TINA Insulated \u2014 20 m\u00b2 (7 \u00d7 4 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-26",
+          "atlas_product_id": "recvyBqUCGJbgR7KF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fb1a9e58c1aaab20.webp",
+            "alt": "AI concept illustration of Garden Room INES PLUS with L-shape terrace Insulated 6 \u00d7 6 m \u2014 36 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-27",
+          "atlas_product_id": "recS2oSLmZfE52362",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d3d424d7a9e28565.webp",
+            "alt": "AI concept illustration of Garden Room INES PLUS with front terrace Insulated 6 \u00d7 6 m \u2014 36 m\u00b2, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-13-28",
+          "atlas_product_id": "recKzzABQROrsghWQ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/598dbab1704a044e.webp",
+            "alt": "AI concept of Ecohouse Eco Garden Room 4 x 3m, 4 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the standard design family in a nominal 4 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-29",
+          "atlas_product_id": "recWXmRw2oeyvQKiC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e43c06f17c321d68.webp",
+            "alt": "AI concept of Ecohouse Eco Garden Room 4 x 4m, 4 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the standard design family in a nominal 4 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-30",
+          "atlas_product_id": "recpfkE6APPXD4kES",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/aeee17c87bc349a6.webp",
+            "alt": "AI concept of Ecohouse Eco Garden Room 5 x 3m, 5 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the standard design family in a nominal 5 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-31",
+          "atlas_product_id": "recbw7iIgPJ5KHYfk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d9a86f56c5672658.webp",
+            "alt": "AI concept of Ecohouse Eco Garden Room 5 x 4m, 5 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the standard design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-32",
+          "atlas_product_id": "recPrS0p3j4uel1hA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/126013aa80514bd5.webp",
+            "alt": "AI concept of Ecohouse Eco Garden Room 6 x 3m, 6 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the standard design family in a nominal 6 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-33",
+          "atlas_product_id": "recw7nbBogSsdXlxG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/51e9919dae3d9c47.webp",
+            "alt": "AI concept of Ecohouse Eco Garden Room 6 x 4m, 6 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the standard design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-34",
+          "atlas_product_id": "rec6Dq9maQC1n64fl",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/33256fbc83a2cc3a.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type A 4 x 3M, 4 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type A design family in a nominal 4 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-35",
+          "atlas_product_id": "rectqsDl3ICG1zBLI",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/85d50a00e2504d0d.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type A 4 x 4M, 4 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type A design family in a nominal 4 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-36",
+          "atlas_product_id": "rec6RlGMXfiOKLoXI",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7ac60ebbf999424f.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type A 5 x 3M, 5 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type A design family in a nominal 5 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-37",
+          "atlas_product_id": "recKVpAYv1FFQawt3",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fe47876c5d24167f.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type A 5 x 4M, 5 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type A design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-38",
+          "atlas_product_id": "rec2TsWvU33Zvo5Oq",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/66f3073442088f22.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type A 6 x 3M, 6 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type A design family in a nominal 6 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-39",
+          "atlas_product_id": "recc8O4ZqcKZj6ggg",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f74ab74fda4ba326.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type A 6 x 4M, 6 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type A design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-40",
+          "atlas_product_id": "recBrj7ekM04xztik",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4b6bc09e97ac2969.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type C 5 x 3M, 5 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type C design family in a nominal 5 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-41",
+          "atlas_product_id": "recvjnDJw3Jb7B6ec",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4d1a57d84f4a12a1.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type C 5 x 4M, 5 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type C design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-42",
+          "atlas_product_id": "rec2W2zY3M4H0PmtR",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6c99e4aa6d23e286.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type C 6 x 3M, 6 by 3 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type C design family in a nominal 6 \u00d7 3 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-43",
+          "atlas_product_id": "recdCRssy0iQOAS1i",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/43f849d1096dc31e.webp",
+            "alt": "AI concept of Ecohouse Garden Room Type C 6 x 4M, 6 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Type C design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-44",
+          "atlas_product_id": "rec8zUEze2SpvNGeJ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/db78b969db08bc1e.webp",
+            "alt": "AI concept of Ecohouse Studio Garden Room 5 x 4m, 5 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Studio design family in a nominal 5 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-45",
+          "atlas_product_id": "rechuxNjdIT5stZeF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/a1672e8a67e99470.webp",
+            "alt": "AI concept of Ecohouse Studio Garden Room 6 x 4m, 6 by 4 metres, rendered garden-room exterior.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Studio design family in a nominal 6 \u00d7 4 m configuration; design details vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-46",
+          "atlas_product_id": "recF2QtFKSZu0mO40",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/73bc26b6ec680729.webp",
+            "alt": "AI concept illustration of Tarasola Cubic, one possible bespoke garden structure configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Tarasola Cubic configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-47",
+          "atlas_product_id": "recNMo253um1OBsa6",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/50ff77a4485ac863.webp",
+            "alt": "AI concept illustration of Tarasola Essential, one possible bespoke garden structure configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Tarasola Essential configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-48",
+          "atlas_product_id": "recL23KSE2PS53tp5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2a9380f42ae57734.webp",
+            "alt": "AI concept illustration of Garden Dreams Helios, one possible bespoke garden structure configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Garden Dreams Helios configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-49",
+          "atlas_product_id": "recHIuqLhtCVVrsYd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5e354c727bf642c3.webp",
+            "alt": "AI concept illustration of Garden Dreams Legend, one possible bespoke garden structure configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Garden Dreams Legend configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-13-50",
+          "atlas_product_id": "recji49CB2IkwCR2K",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9d6de8285d0f59ed.webp",
+            "alt": "AI concept illustration of Garden Dreams Superior, one possible bespoke garden structure configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Garden Dreams Superior configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        }
+      ]
     }
   ]
 }
