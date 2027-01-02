@@ -28,10 +28,20 @@
    "dhash": "19a18080c0808081",
    "source_sha256": "9ff44418d1f14a532f3edc16547bbac5b9fbf41bff90211709bbd10496bad07e",
    "stem": "my-mother-s-last-winter-1"
+  },
+  {
+   "dhash": "4d0f40cccd5a6666",
+   "source_sha256": "147b75f77e58f2f5eb2396176049c70d7201c98bfa662c4d0f241b9a65d81440",
+   "stem": "a-little-curious-1"
+  },
+  {
+   "dhash": "131d4c6c69795133",
+   "source_sha256": "7804a73df07dc88577c74d086b053f5688b5f189b2bc9e7530530a08e0537762",
+   "stem": "where-the-light-lingers-1"
   }
  ],
  "publication": {
-  "approved_at": "2026-12-30T22:17:22.801Z",
+  "approved_at": "2027-01-02T09:15:19.428Z",
   "approved_by": "founder",
   "first_approved_at": "2026-12-30T09:36:37.173Z",
   "licence_accepted_at": "2026-12-28T15:35:56.846Z",
@@ -39,7 +49,7 @@
   "permission_ref": "PA-PERM-axh6w79obct",
   "state": "approved",
   "test_note": null,
-  "version": "v3"
+  "version": "v4"
  },
  "schema": "plotnua.plotart.gallery-package.v1",
  "works": [
@@ -155,6 +165,120 @@
    "title": "My Mother’s Last Winter",
    "w_cm": 55,
    "year": 2025
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": "There is something so endearing about this little fox's expression. She is alert and inquisitive, yet there is a real gentleness and vulnerability about her. It is this innocence that I wanted to capture in her portrait.",
+   "framing_option": "framed",
+   "h_cm": 88,
+   "id": "woxxbg3x3m9",
+   "images": [
+    {
+     "alt": "Portrait of a fox created in wool and silk fibres.",
+     "aspect": 0.53413,
+     "derivatives": [
+      {
+       "file": "a-little-curious-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        320,
+        600
+       ]
+      },
+      {
+       "file": "a-little-curious-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        641,
+        1200
+       ]
+      },
+      {
+       "file": "a-little-curious-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        1068,
+        2000
+       ]
+      }
+     ],
+     "photo_credit": "Reference photograph sourced from a free stock photography website.",
+     "pixels": [
+      1338,
+      2505
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Merino wool and silk fibres.",
+   "medium": "Wool and Natural fibres",
+   "price_eur": 3200,
+   "price_on_request": false,
+   "slug": "a-little-curious",
+   "title": "A Little Curious",
+   "w_cm": 55,
+   "year": 2026
+  },
+  {
+   "ai_founder_decision": null,
+   "ai_involvement": "none",
+   "ai_note": null,
+   "availability": "available",
+   "d_cm": 5,
+   "description": "Inspired by a September evening in Connemara, this piece captures the quiet presence of a cluster of Scots pines silhouetted against the evening sky. There was something quite extraordinary about the stillness of the landscape and the warmth of the light as the sun began to descend. The natural qualities of wool, particularly Irish wool, seemed beautifully suited to conveying the atmosphere and sense of place.",
+   "framing_option": "framed",
+   "h_cm": 64,
+   "id": "wj18smsg540",
+   "images": [
+    {
+     "alt": "The haunting stillness of a Connemara evening, rendered in Irish and merino wool.",
+     "aspect": 1.04862,
+     "derivatives": [
+      {
+       "file": "where-the-light-lingers-1-600.webp",
+       "long_edge": 600,
+       "pixels": [
+        600,
+        572
+       ]
+      },
+      {
+       "file": "where-the-light-lingers-1-1200.webp",
+       "long_edge": 1200,
+       "pixels": [
+        1200,
+        1144
+       ]
+      },
+      {
+       "file": "where-the-light-lingers-1-2000.webp",
+       "long_edge": 2000,
+       "pixels": [
+        2000,
+        1907
+       ]
+      }
+     ],
+     "photo_credit": null,
+     "pixels": [
+      2200,
+      2098
+     ],
+     "role": "main"
+    }
+   ],
+   "materials": "Irish and merino wool",
+   "medium": "Wool and Natural fibres",
+   "price_eur": 1700,
+   "price_on_request": false,
+   "slug": "where-the-light-lingers",
+   "title": "Where the Light Lingers",
+   "w_cm": 60,
+   "year": 2026
   }
  ]
 }
