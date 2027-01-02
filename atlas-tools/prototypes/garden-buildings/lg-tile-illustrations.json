@@ -4807,6 +4807,662 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-02-LIVING-GARDEN-ROOMS-12",
+      "record": "governance/living-garden-rooms-12-use-2027-01-02.json",
+      "items": [
+        {
+          "id": "GR-12-01",
+          "atlas_product_id": "recg24eTdOz4r7spM",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6a963386e2ecfb27.webp",
+            "alt": "AI concept illustration of PREMIUM Garden Office 4 \u00d7 5 m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the documented PREMIUM design at the listed size. Cladding options and design details vary."
+          }
+        },
+        {
+          "id": "GR-12-02",
+          "atlas_product_id": "recCYqVXnF0MSxB8f",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5bcf0aea168fdc27.webp",
+            "alt": "AI concept illustration of Cabin Master Garden Gym 5m x 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke 5 \u00d7 3 m gym configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-03",
+          "atlas_product_id": "recapo48Ejtu6CnKk",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/41517efdd6990431.webp",
+            "alt": "AI concept illustration of Cabin Master Garden Gym 6m x 3m, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible bespoke 6 \u00d7 3 m gym configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-04",
+          "atlas_product_id": "rec4po0qH7QdpSYct",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9e8537870fbf1611.webp",
+            "alt": "AI concept illustration of Summer House Sommerland B with Veranda, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-05",
+          "atlas_product_id": "recPmdokw4KU1uSCb",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/18895be215d3e4e6.webp",
+            "alt": "AI concept illustration of Two Room Garden House Amelia, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-06",
+          "atlas_product_id": "recAQfnR3x0QkMq6W",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/763edd9767508757.webp",
+            "alt": "AI concept illustration of Two Room Garden Log Cabin Granada, one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-07",
+          "atlas_product_id": "recF7UuFQftO8qoEC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c45f80e5fc238a8d.webp",
+            "alt": "AI concept illustration of Small outdoor garden room Lucas D (G0133), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-08",
+          "atlas_product_id": "recfFE3fvs3AyWJJV",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b773d94c4230b29e.webp",
+            "alt": "AI concept illustration of Small garden room Lucas E (G0134), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-09",
+          "atlas_product_id": "rec1N3Nk3syFuega5",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fe791742aa80831c.webp",
+            "alt": "AI concept illustration of Small garden office Hansa Mini 1 (G0310), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-10",
+          "atlas_product_id": "recRhYcvhMHoR8FTf",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fc54076d6ddea9c6.webp",
+            "alt": "AI concept illustration of Small outdoor garden house Nora B (G0116), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-11",
+          "atlas_product_id": "recnz0dYBdb95jpUA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5bf0e82e2589f5e6.webp",
+            "alt": "AI concept illustration of Small garden house Nora X (G0125), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-12",
+          "atlas_product_id": "recldnlBYTnpxfY3a",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/21069f51524fed16.webp",
+            "alt": "AI concept illustration of Garden house Eva E (G0128), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-13",
+          "atlas_product_id": "recuScjdzUmWaGDKy",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fda73150f5c650ff.webp",
+            "alt": "AI concept illustration of Garden office pod Hansa Mini 2 (G0311), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-14",
+          "atlas_product_id": "reckpxBs1ZkYdPEZY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/78d6eb53284a3e84.webp",
+            "alt": "AI concept illustration of Small garden house Nora C (G0117), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-15",
+          "atlas_product_id": "recZQE4vdTOY4k081",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9524fbbf82b004a6.webp",
+            "alt": "AI concept illustration of Garden house Eva D (G0123), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-16",
+          "atlas_product_id": "recLXzBKOHCTZDq0z",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e5d6a4f90abae43d.webp",
+            "alt": "AI concept illustration of Garden home office Jacob D (G0138), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-17",
+          "atlas_product_id": "recuf0hjaMX4UjajA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cd8900b618de3afb.webp",
+            "alt": "AI concept illustration of Small garden house Eva X (G0124), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-18",
+          "atlas_product_id": "rec6knDHpGnLPk10q",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d7bcc4a3b4a25a62.webp",
+            "alt": "AI concept illustration of Garden house with canopy Eva D (G0150), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-19",
+          "atlas_product_id": "rec5vWzjIqSh17vrw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/851b327264fe2ffa.webp",
+            "alt": "AI concept illustration of Outdoor garden house Eva C (G0120), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-20",
+          "atlas_product_id": "recl3VI1veyjsT24l",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/42e76f4a2926c5de.webp",
+            "alt": "AI concept illustration of Corner garden house Fargo B (G0346), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-21",
+          "atlas_product_id": "recfHdGREBnhONH0z",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/448a09588f588b05.webp",
+            "alt": "AI concept illustration of Garden office room Jacob B (G0136), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-22",
+          "atlas_product_id": "recvDRTUlerLWVQsG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/afb44839a4858ce6.webp",
+            "alt": "AI concept illustration of Summer house with shed Super Fred (G0173), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-23",
+          "atlas_product_id": "recStQFDuLyEMVYaG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/63cf69c85d0bfe02.webp",
+            "alt": "AI concept illustration of Summer house with side shed Super Otto (G0172), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-24",
+          "atlas_product_id": "recD2MUDOfcVYhVAD",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4094fcb03ee98bde.webp",
+            "alt": "AI concept illustration of Garden room with shower and toilet Mia 2 (G0305), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-25",
+          "atlas_product_id": "recaKjk3mMaplGfZn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d5a32118197ecee8.webp",
+            "alt": "AI concept illustration of Garden house with veranda attached Henry (G0103), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-26",
+          "atlas_product_id": "recwDvaFmzWXHhtxK",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2523012a65dc5d45.webp",
+            "alt": "AI concept illustration of Large garden office Ian D (G0210), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-27",
+          "atlas_product_id": "receZA66qs0E5LT2p",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/03139e11d650c979.webp",
+            "alt": "AI concept illustration of Corner garden house with porch Hansa A (G0197), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-28",
+          "atlas_product_id": "recuwK4UChkiBcXSD",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d36f0c3e8a64e20a.webp",
+            "alt": "AI concept illustration of Garden house Leon (G0416), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-29",
+          "atlas_product_id": "recBOEv8CRZDDg7ti",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/4a4af1034146b605.webp",
+            "alt": "AI concept illustration of Summer house with canopy Ian C (G0171), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-30",
+          "atlas_product_id": "rec3idYKdchyLPRmw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c67885f50c4b6ce5.webp",
+            "alt": "AI concept illustration of Garden house with shed and porch Super Eva E (G0245), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-31",
+          "atlas_product_id": "recn2jneZ7gvsz5bP",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6fb904b320aea2f3.webp",
+            "alt": "AI concept illustration of Large garden office with canopy Ian E (G0227), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-32",
+          "atlas_product_id": "recVXGQJUJjzrnvoS",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b67f99699720e4e4.webp",
+            "alt": "AI concept illustration of Garden summer house Malaga 2 (G0241), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-33",
+          "atlas_product_id": "recgW5dzgjNE0SfUm",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8852b6bfffcedfa0.webp",
+            "alt": "AI concept illustration of Golf simulator garden house Sim 3 (G0353), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-34",
+          "atlas_product_id": "recP87CaHz3Xnnirc",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0db2446a63869c4c.webp",
+            "alt": "AI concept illustration of Golf simulator garden house Sim 4 (G0354), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-35",
+          "atlas_product_id": "recdmqC4R70FUdBB9",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/af1a5e0ecc9f100a.webp",
+            "alt": "AI concept illustration of Garden house with side shed and veranda Rio (G0165), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-36",
+          "atlas_product_id": "rec9emjJtN4YXaAOF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/63f5e854d378b3c8.webp",
+            "alt": "AI concept illustration of Large garden house with sleeping loft Bruno 2 (G0375), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-37",
+          "atlas_product_id": "recZnSAtp1fnsH1F4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/18fc96d20872410d.webp",
+            "alt": "AI concept illustration of Spacious garden room Rebeka Plus (G0395), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-38",
+          "atlas_product_id": "recSqpr8Hbph72Lsl",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/49923dcb693c6abc.webp",
+            "alt": "AI concept illustration of Large garden room Snooker XL 2 (G0301), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-39",
+          "atlas_product_id": "rec4nfCU2DriX8FTw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b806820653aa9314.webp",
+            "alt": "AI concept illustration of Garden log cabin with sleeping loft Sweden B (G0266), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-40",
+          "atlas_product_id": "recmjltdnxHrLHFGY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b376bf063117e453.webp",
+            "alt": "AI concept illustration of Garden Office Pod TONIA Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-41",
+          "atlas_product_id": "recBe8RNLA9PMLnKn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/773482c3a8b166c6.webp",
+            "alt": "AI concept illustration of Office Pod PREMIUM L Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-42",
+          "atlas_product_id": "recmLjSRTqGnWo2HH",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e54910d6d5bfd64a.webp",
+            "alt": "AI concept illustration of Garden Office Pod PREMIUM Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-43",
+          "atlas_product_id": "recMRt5v3NinVqVZA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/da6c829bb32fa089.webp",
+            "alt": "AI concept illustration of Garden Office Pod PIA Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-44",
+          "atlas_product_id": "recLZzmBaX7HTUL64",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/72dcaf660b4d2152.webp",
+            "alt": "AI concept illustration of Garden Office Pod TONIA Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-45",
+          "atlas_product_id": "rec7XxofruouZ8Ky0",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/cc7fc489ee8e0089.webp",
+            "alt": "AI concept illustration of Garden Office Pod PREMIUM Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-46",
+          "atlas_product_id": "reci2mq7Tol26wCfU",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/549ac1ae46e08650.webp",
+            "alt": "AI concept illustration of Office Pod PREMIUM L Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-47",
+          "atlas_product_id": "recSWydkgzSMz5B7j",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/144219fd1168d61d.webp",
+            "alt": "AI concept illustration of Garden Office Pod EMMY Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-48",
+          "atlas_product_id": "recDhG3uyGgWDOaRc",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/999294ebadcb2cf5.webp",
+            "alt": "AI concept illustration of Garden Office Pod EVELIN Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-49",
+          "atlas_product_id": "recqDgZWzbf4ZBCjV",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2f716425d06c41f2.webp",
+            "alt": "AI concept illustration of Garden Office Pod EMMY Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        },
+        {
+          "id": "GR-12-50",
+          "atlas_product_id": "recKNc0MiKQsCBxPp",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ffe42dedc6b69252.webp",
+            "alt": "AI concept illustration of Garden Office Pod PREMIUM Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m), one possible configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible configuration. Design details vary."
+          }
+        }
+      ]
     }
   ]
 }

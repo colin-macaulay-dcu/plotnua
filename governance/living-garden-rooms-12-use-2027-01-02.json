@@ -1,0 +1,1018 @@
+{
+  "decision": "PN-FDR-2027-01-02-LIVING-GARDEN-ROOMS-12",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-02",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Fifty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 1\u20132 January 2027. Delivered review PDF SHA-256 26578066e5bfb568f8675b08dab5d91ce66415fc245b00e313f903e9cdeaafa1; frozen candidate manifest SHA-256 a0794a4dc84ca4c2f4e994a02024d586b14b8f43346ad22cd2960c35677db81d. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 09:12:01 Dublin on 2027-01-02, Colin MacAulay selected \u201cYes, approve all 50 images\u201d in reply to the question: \u201cApprove publication of the exact 50 illustrations in Garden Rooms Batch 12 (including the labelled Cabin Master bespoke examples and Quick-Garden configuration), through the normal protected release?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-12-01",
+      "asset": "assets/img/6a963386e2ecfb27.webp",
+      "sha256": "6a963386e2ecfb27d37876a0c49f8b5786a0b2fb576513e04488cfadd0b12415",
+      "atlas_product_id": "recg24eTdOz4r7spM",
+      "collection": "rooms",
+      "organisation": "Quick-Garden",
+      "product": "PREMIUM Garden Office 4 \u00d7 5 m",
+      "source_file": "exec-80feffac-206b-471e-bdc6-cbdbb93c10c2.png",
+      "original_file": "exec-80feffac-206b-471e-bdc6-cbdbb93c10c2.png",
+      "original_sha256": "f3dc7c8d0495f582732961b109ad6206cbcff7cd863f243f7066b734f3ac9ced",
+      "visible_caption": "AI concept illustration of the documented PREMIUM design at the listed size. Cladding options and design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.quick-garden.co.uk/garden-room-premium-34-mm-cladding-5x4-m-17x13-18-m2.html; https://www.quick-garden.co.uk/media/cache/sylius_shop_product_hero/8/b/1/1/8b11a12088d8e61b09e2d97df437450f34176749_AV3309_1.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/b/0/8/6/b08651916cf4edace40debbd260733a675bdc4d6_AV2391_PREMIUM_34_C_CV_CV2_PR_S_5.00X4.00_MO_W_18_1_1_Floor_Plan.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/b/1/d/c/b1dcce9f248ff84aaffad89e4a74a08581084ebf_AV2391_PREMIUM_34_C_CV_CV2_PR_S_5.00X4.00_MO_W_18_1_2_Front.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/2/8/9/5/2895b466bb9b37558c32553f564dcc2bd84a189f_AV2391_PREMIUM_34_C_CV_CV2_PR_S_5.00X4.00_MO_W_18_1_3_Side_Right.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/c/6/8/2/c6825defe79b65541933cf7198865546ab31d767_AV2391_PREMIUM_34_C_CV_CV2_PR_S_5.00X4.00_MO_W_18_1_4_Back.jpg; https://www.quick-garden.co.uk/media/cache/app_product_spec_thumbnail/7/4/9/0/749080c4c485fba24f5ccb1cc38193a72027d9d9_AV2391_PREMIUM_34_C_CV_CV2_PR_S_5.00X4.00_MO_W_18_1_5_Side_Left_.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Official AV3309 listing title 5\u00d74, specification WxD 414\u00d7514cm, 2\u00b0 roof and all four linked dimensioned elevations/plan confirm 514cm front, 414cm side. Front four glazed panels grouped left; right side three; left side two, rear solid. Timber/charcoal cladding is a possible option illustrated by supplier, not a quoted inclusion. Verified January 1, 2027; existing published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-12-02",
+      "asset": "assets/img/5bcf0aea168fdc27.webp",
+      "sha256": "5bcf0aea168fdc27938313f51a372339e895ef542afdc65418628832ee3a14ae",
+      "atlas_product_id": "recCYqVXnF0MSxB8f",
+      "collection": "rooms",
+      "organisation": "Cabin Master",
+      "product": "Cabin Master Garden Gym 5m x 3m",
+      "source_file": "exec-311b4ad3-2ae1-4d18-859f-e28fc74e3407.png",
+      "original_file": "exec-311b4ad3-2ae1-4d18-859f-e28fc74e3407.png",
+      "original_sha256": "8919f2c46b7aa9a946ec3919f500bd85b882f3863269ab285492dedab1361c29",
+      "visible_caption": "AI concept illustration of one possible bespoke 5 \u00d7 3 m gym configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.cabinmaster.co.uk/garden-gym-case-study; https://www.cabinmaster.co.uk/hs-fs/hubfs/Heation%20Gym%20(1).webp?width=800&height=622&name=Heation%20Gym%20(1).webp; https://www.cabinmaster.co.uk/hs-fs/hubfs/Heation%20Gym%20(5).webp?width=800&height=622&name=Heation%20Gym%20(5).webp; https://www.cabinmaster.co.uk/hs-fs/hubfs/Heation%20Gym%20(4).webp?width=800&height=622&name=Heation%20Gym%20(4).webp; https://www.cabinmaster.co.uk/hs-fs/hubfs/LR%20HEATION%20GYM.webp?width=2000&height=2000&name=LR%20HEATION%20GYM.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Official case-study explicitly names 5\u00d73, composite Marley Board; examined two exterior angles and two interior glazing views, confirming dark vertical siding, central floor-to-ceiling entry group and three narrow side windows. Bespoke configuration inspired by documented geometry, not a photograph, exact installation or fixed model. No gym equipment or Irish delivery claim. Verified January 1, 2027; existing published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-12-03",
+      "asset": "assets/img/41517efdd6990431.webp",
+      "sha256": "41517efdd699043170c79a76cab8c2935e487b048b1f7bd5cdd240f9e7d90cf1",
+      "atlas_product_id": "recapo48Ejtu6CnKk",
+      "collection": "rooms",
+      "organisation": "Cabin Master",
+      "product": "Cabin Master Garden Gym 6m x 3m",
+      "source_file": "exec-f958fe06-7eaf-4d1c-8c6a-936cae7f4296.png",
+      "original_file": "exec-f958fe06-7eaf-4d1c-8c6a-936cae7f4296.png",
+      "original_sha256": "7e8a90bde8324f0d9d8f6e28cbfc1ae575ee9624dbb483d10a22d15bd58da9b9",
+      "visible_caption": "AI concept illustration of one possible bespoke 6 \u00d7 3 m gym configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.cabinmaster.co.uk/product/garden-gym; https://www.cabinmaster.co.uk/hs-fs/hubfs/cm-alan-swain-gym-marley-18-feature-compressed-500w.webp?width=500&height=250&name=cm-alan-swain-gym-marley-18-feature-compressed-500w.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Official 6\u00d73m 18m\u00b2 Various Layouts size card itself includes composite blue-grey exterior visual (Alan Swain filename), distinct from unrelated AI-labelled general gallery image. Outer shape and broad right-of-centre glazed opening checked; card is a configuration example, not a confirmed fixed elevation or actual installation. No gym equipment or Irish delivery claim. Verified January 1, 2027; existing published product URL remains intentionally blank."
+      ]
+    },
+    {
+      "id": "GR-12-04",
+      "asset": "assets/img/9e8537870fbf1611.webp",
+      "sha256": "9e8537870fbf1611d8abe1e9f23e0c83a909b6dcf36f0201723aaea020563695",
+      "atlas_product_id": "rec4po0qH7QdpSYct",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer House Sommerland B with Veranda",
+      "source_file": "exec-da11fa89-4e81-4fc5-9060-d8d39b34062e.png",
+      "original_file": "exec-da11fa89-4e81-4fc5-9060-d8d39b34062e.png",
+      "original_sha256": "825df0de0175b37c709028b38884663cbd3dfcad2df41d8950eb70255ee43cf2",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-veranda-sommerland-b-g0141/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-veranda-sommerland-b-g0141.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0141 official named exterior and 388\u00d7669cm dimensions show deeper Sommerland B cabin with forward gable veranda, double multipane door left and short window right, cutout railings, side casement. Corrected draft orientation. Ornamental cutouts illustrative. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-05",
+      "asset": "assets/img/18895be215d3e4e6.webp",
+      "sha256": "18895be215d3e4e64b2e527d7c109f4d020892ac0b2edae3ba911ef21a3f7e2b",
+      "atlas_product_id": "recPmdokw4KU1uSCb",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Two Room Garden House Amelia",
+      "source_file": "exec-0c719c23-743e-4e83-9ce4-490919bb795b.png",
+      "original_file": "exec-0c719c23-743e-4e83-9ce4-490919bb795b.png",
+      "original_sha256": "aa27c50b84dbaa84690a9cfdb6a0f3501b0f63c507886ea6761b251787dc8ed1",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/two-room-garden-house-amelia-g0361/; https://summerhouse24.ie/wp-content/uploads/2024/06/two-room-garden-house-amelia-g0361.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/two-room-garden-house-amelia-g0361-3.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/two-room-garden-house-amelia-g0361-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0361-amelia-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0361 exact named exteriors and floor plan show staggered two-room flat-roof building 822\u00d7558cm max, left recessed glazed paired door and horizontal window, right deeper projecting room with broad three-section glazed entry, side glazing. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-06",
+      "asset": "assets/img/763edd9767508757.webp",
+      "sha256": "763edd9767508757a09b838f23bea11521751be10d61fe6def8a81bf26bae029",
+      "atlas_product_id": "recAQfnR3x0QkMq6W",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Two Room Garden Log Cabin Granada",
+      "source_file": "exec-5fec0215-1982-425d-a889-aab8352bf795.png",
+      "original_file": "exec-5fec0215-1982-425d-a889-aab8352bf795.png",
+      "original_sha256": "03fba86352aef45c236b9b31bd3bed5deb5f06d400d6bf8bb0d46b43c930f334",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-log-cabin-granada-g0386/; https://summerhouse24.ie/wp-content/uploads/2024/10/garden-log-cabin-granada-G0386-01.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/garden-log-cabin-granada-G0386-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/10/garden-log-cabin-granada-G0386-03.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0386-granada-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0386 exact exteriors and plan show 720\u00d7370cm shallow gable cabin with two symmetrical windowed rooms flanking small recessed centre vestibule, broad multipane rectangular windows and dark roof. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-07",
+      "asset": "assets/img/c45f80e5fc238a8d.webp",
+      "sha256": "c45f80e5fc238a8dabe5eb15c5c08460c6c43f76dcb02a1b94b32804276cd296",
+      "atlas_product_id": "recF7UuFQftO8qoEC",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small outdoor garden room Lucas D (G0133)",
+      "source_file": "exec-5ef84a34-ba1d-49c6-825f-397bbe447ea4.png",
+      "original_file": "exec-5ef84a34-ba1d-49c6-825f-397bbe447ea4.png",
+      "original_sha256": "ee56f479f502df0d5a51c0de40950b3a02ea86db17abb2f2b81993dbea6bc334",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/outdoor-garden-room-lucas-d-g0133/; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-lucas-d-g0133.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-lucas-d-g0133-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-lucas-d-g0133-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-room-lucas-d-g0133-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0133 exact exterior alternatives and top-down view show 300\u00d7300cm squared flat-fascia cabin, tall narrow left window, two timber doors with solid lower panels, solid side walls. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-08",
+      "asset": "assets/img/b773d94c4230b29e.webp",
+      "sha256": "b773d94c4230b29e0a927ad4e111be90196477a60aa956dbb10bd6c314712280",
+      "atlas_product_id": "recfFE3fvs3AyWJJV",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small garden room Lucas E (G0134)",
+      "source_file": "exec-0d6edac5-3b4f-4282-88da-a67a748233b2.png",
+      "original_file": "exec-0d6edac5-3b4f-4282-88da-a67a748233b2.png",
+      "original_sha256": "0a3fc2819cec0f529f0589f8fa3a9254fe2782efff63036d0dc3ede72f2e6fbc",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-lucas-e-g0134/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-lucas-e-g0134.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0134-lucas-e-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0134-lucas-e-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0134 exact exterior and plan/isometric show 318\u00d7305cm square flat-roof room, two tall full-height glazed doors with narrow sidelights, solid returns, distinct from Lucas D part-glazed doors. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-09",
+      "asset": "assets/img/fe791742aa80831c.webp",
+      "sha256": "fe791742aa80831cafb28d4207139bdcd16312ee7d49c444ab919b1aeea48c33",
+      "atlas_product_id": "rec1N3Nk3syFuega5",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small garden office Hansa Mini 1 (G0310)",
+      "source_file": "exec-9909e316-63ad-4a07-8c49-267324594ed6.png",
+      "original_file": "exec-9909e316-63ad-4a07-8c49-267324594ed6.png",
+      "original_sha256": "f801b98d4d4a9d09dee75fc4f30d3c5e0f08721ec5350c7c3d5a7a7d4a39c6f3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-hansa-mini-1-g0310/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-hansa-mini-1-g0310.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-hansa-mini-1-g0310-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-hansa-mini-1-g0310-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0310-mini-garden-office-1-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0310 exact exterior and plan show compact 298\u00d7298cm shallow apex roof with gable on end, narrow left front window and two part-glazed timber doors, side narrow window; distinct from Mini 2. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-10",
+      "asset": "assets/img/fc54076d6ddea9c6.webp",
+      "sha256": "fc54076d6ddea9c6a70488d42997e5437b4a479713f09d79b2d2398f9ebdbbfe",
+      "atlas_product_id": "recRhYcvhMHoR8FTf",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small outdoor garden house Nora B (G0116)",
+      "source_file": "exec-7fb8013f-2e38-4d97-83fc-24f939bb0912.png",
+      "original_file": "exec-7fb8013f-2e38-4d97-83fc-24f939bb0912.png",
+      "original_sha256": "ca0c8bd9cfb1dd4621b516c811fd0eb90cce10ca5ac459d7e57e71d381ca616e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/outdoor-garden-house-nora-b-g0116/; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-house-nora-b-g0116.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-house-nora-b-g0116-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-house-nora-b-g0116-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0116-nora-b-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0116 exact exterior alternative angles and plan show 298\u00d7298cm traditional front-gabled cabin with paired multipane part-glazed doors and two narrow multipane side windows. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-11",
+      "asset": "assets/img/5bf0e82e2589f5e6.webp",
+      "sha256": "5bf0e82e2589f5e61fbd97d2e846963fd36f9ceb41172ed8fa8a44614c4393ea",
+      "atlas_product_id": "recnz0dYBdb95jpUA",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small garden house Nora X (G0125)",
+      "source_file": "exec-1ab6f5f0-a3eb-4930-8dba-f0280d10a2c6.png",
+      "original_file": "exec-1ab6f5f0-a3eb-4930-8dba-f0280d10a2c6.png",
+      "original_sha256": "e62637cc9c0b9343967610954940a41b65f2a6339a040f80c507fe7913b442ba",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/small-garden-house-nora-x-g0125/; https://summerhouse24.ie/wp-content/uploads/2024/06/small-garden-house-nora-x-g0125.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0125-nora-x-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0125-nora-x-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0125 exact exterior and floor plan/isometric show 300\u00d7300cm small cabin gable ridge parallel to front, front paired doors with single tall panes above solid lower panels, two separate tall right-side casements. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-12",
+      "asset": "assets/img/21069f51524fed16.webp",
+      "sha256": "21069f51524fed167d13fe9c9183b78c0538b853fbaeaf0d6d0bd16e044203df",
+      "atlas_product_id": "recldnlBYTnpxfY3a",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden house Eva E (G0128)",
+      "source_file": "exec-bc28e67d-6046-4219-b746-c1c970107b65.png",
+      "original_file": "exec-bc28e67d-6046-4219-b746-c1c970107b65.png",
+      "original_sha256": "6503084414e0144c59fe086c6c464e2be6db968727377799a83c7dcabf8dc5ed",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-eva-e-g0128/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-eva-e-g0128.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0128-eva-e-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0128-eva-e-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0128 exact exterior and floor plan/isometric show 418\u00d7305cm long-front shallow gable cabin with four full-height glazed areas in broad central front opening; sides solid. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-13",
+      "asset": "assets/img/fda73150f5c650ff.webp",
+      "sha256": "fda73150f5c650ff776cf0b3a31aef117f08893aa18d39cea9f75ae89c860048",
+      "atlas_product_id": "recuScjdzUmWaGDKy",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden office pod Hansa Mini 2 (G0311)",
+      "source_file": "exec-cccc78e1-85eb-4686-ba25-f3d5adf67cc1.png",
+      "original_file": "exec-cccc78e1-85eb-4686-ba25-f3d5adf67cc1.png",
+      "original_sha256": "67ecac474b7ce8f8bd1e1ef519b3dc400700eb3fc798ae2e520dfec7870def78",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-pod-hansa-mini-2-g0311/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-pod-hansa-mini-2-g0311.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-pod-hansa-mini-2-g0311-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-pod-hansa-mini-2-g0311-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0311-mini-garden-office-ii-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0311 exact exterior alternate views and floor plan/top view show same 298\u00d7298cm footprint as Mini 1 but flat squared fascia, part-glazed double door and separate left window plus side window. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-14",
+      "asset": "assets/img/78d6eb53284a3e84.webp",
+      "sha256": "78d6eb53284a3e846eb29e147a08652936263df19641a13e22d99d3c5458112e",
+      "atlas_product_id": "reckpxBs1ZkYdPEZY",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small garden house Nora C (G0117)",
+      "source_file": "exec-70fbabd7-1557-425f-adb1-425c1371893a.png",
+      "original_file": "exec-70fbabd7-1557-425f-adb1-425c1371893a.png",
+      "original_sha256": "3710b01415e4b5f30891ffc3687fe193a29bc3a5d5d8de618c5d7bf10b9de04f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-nora-c-g0117/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-nora-c-g0117.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0117 exact named primary view shows 298\u00d7298cm traditional front-gabled Nora C with single part-glazed timber door right, multi-pane window left and two tall right-end windows, distinguish from Nora B double-door. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-15",
+      "asset": "assets/img/9524fbbf82b004a6.webp",
+      "sha256": "9524fbbf82b004a6f6ad2933d8e52e0ab3efcea32c34260832aea4e8568a4faa",
+      "atlas_product_id": "recZQE4vdTOY4k081",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden house Eva D (G0123)",
+      "source_file": "exec-b15af5fa-f3a4-4f02-b459-21c3cc7ff434.png",
+      "original_file": "exec-b15af5fa-f3a4-4f02-b459-21c3cc7ff434.png",
+      "original_sha256": "f309d78900b86249b1658b1b53c266fb2232316e81621c49e4bdc508484dbf9f",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-eva-d-g0123/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-eva-d-g0123.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0123-eva-d-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0123-eva-d-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0123 exact exterior and floor plan/isometric show 418\u00d7298cm low gable ridge parallel to front, double central part-glazed timber doors and one individual tall window each side, solid end. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-16",
+      "asset": "assets/img/e5d6a4f90abae43d.webp",
+      "sha256": "e5d6a4f90abae43dece149db9f9bb4ba3c338f71d11d0209fb6694e43b90d80c",
+      "atlas_product_id": "recLXzBKOHCTZDq0z",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden home office Jacob D (G0138)",
+      "source_file": "exec-940c2829-6a55-428a-8551-454ac601db40.png",
+      "original_file": "exec-940c2829-6a55-428a-8551-454ac601db40.png",
+      "original_sha256": "e9430a6dd6982b92d9f284801b6a9ea7bb404fc5e090aad6016232715eba01ab",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-home-office-jacob-d-g0138/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-home-office-jacob-d-g0138.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0138-jacob-d-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0138-jacob-d-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0138 exact exterior and plan/isometric show 418\u00d7298cm flat squared fascia, part-glazed paired entry and one tall window each side, solid end walls. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-17",
+      "asset": "assets/img/cd8900b618de3afb.webp",
+      "sha256": "cd8900b618de3afbf973950680ba695cfb6c92b535f7ea10d2a1e28b828dd6b0",
+      "atlas_product_id": "recuf0hjaMX4UjajA",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Small garden house Eva X (G0124)",
+      "source_file": "exec-6fb3355b-6b6e-45e3-a321-0f09cde5b57d.png",
+      "original_file": "exec-6fb3355b-6b6e-45e3-a321-0f09cde5b57d.png",
+      "original_sha256": "4ef5e28b9983024a07e99ea40403e8592c12c2989a96fcb16c44cd01765b8ae4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-eva-x-g0124/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-eva-x-g0124.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0124-eva-x-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0124-eva-x-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0124 exact exterior and plan/isometric show 298\u00d7418cm shallow apex, door wall under horizontal eaves and long three-single-pane-window gable end. Corrected draft ridge orientation. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-18",
+      "asset": "assets/img/d7bcc4a3b4a25a62.webp",
+      "sha256": "d7bcc4a3b4a25a62e2ffb1a2bf88aeeb63be586947c29b2809df9a976ceb06a3",
+      "atlas_product_id": "rec6knDHpGnLPk10q",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden house with canopy Eva D (G0150)",
+      "source_file": "exec-ba1dd86d-0bfd-4422-92fe-792efd073e1e.png",
+      "original_file": "exec-ba1dd86d-0bfd-4422-92fe-792efd073e1e.png",
+      "original_sha256": "e6786189ff8b09910e6e63f33ff4d79a84f0a904f0efbbf12d6766a9951bece3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-canopy-eva-d-g0150/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-canopy-eva-d-g0150.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0150-eva-d-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0150-eva-d-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0150 exact exterior and plan/isometric show 418\u00d7298cm enclosed room with continuous shallow gable roof extending over right open canopy supported by two posts; paired part-glazed central doors and separate tall windows. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-19",
+      "asset": "assets/img/851b327264fe2ffa.webp",
+      "sha256": "851b327264fe2ffaa9e25993ab3dc70d1c5b03129fd57e275afe6563281943a9",
+      "atlas_product_id": "rec5vWzjIqSh17vrw",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Outdoor garden house Eva C (G0120)",
+      "source_file": "exec-ebf127ec-8d57-4f8d-8ee5-4099faea205d.png",
+      "original_file": "exec-ebf127ec-8d57-4f8d-8ee5-4099faea205d.png",
+      "original_sha256": "9c5e1d71f5cf86c231f230aea6e5cddbbd8ae9b0d536dd3326c786042ad24910",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/outdoor-garden-house-eva-c-g0120/; https://summerhouse24.ie/wp-content/uploads/2024/06/outdoor-garden-house-eva-c-g0120.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0120-eva-c-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0120-eva-c-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0120 exact exterior and floor plan/isometric show 298\u00d7418cm gable-front single door and short multi-pane front window, three tall multi-pane windows along long side. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-20",
+      "asset": "assets/img/42e76f4a2926c5de.webp",
+      "sha256": "42e76f4a2926c5de9d6b2522acd80a0ac7c5e25af39deb6d2a626b374587598a",
+      "atlas_product_id": "recl3VI1veyjsT24l",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Corner garden house Fargo B (G0346)",
+      "source_file": "exec-ff89c560-20fc-4a73-9a67-ea7acf16ff46.png",
+      "original_file": "exec-ff89c560-20fc-4a73-9a67-ea7acf16ff46.png",
+      "original_sha256": "55bbdbab3f7e56dbac010993cfa9179246b11f406d1f1beba3be265cf0b0537c",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/corner-garden-house-fargo-b-g0346/; https://summerhouse24.ie/wp-content/uploads/2024/06/corner-garden-house-fargo-b-g0346.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/corner-garden-house-fargo-b-g0346-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/corner-garden-house-fargo-b-g0346-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/corner-garden-house-fargo-b-g0346-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0346 exact exterior alternative angles and top-down view show 359\u00d7359cm clipped corner room with hip roof, double glazed corner entry and pairs of tall windows on adjacent faces. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-21",
+      "asset": "assets/img/448a09588f588b05.webp",
+      "sha256": "448a09588f588b059827309842cbef28cae18c4f90861a255766ef763f3868ea",
+      "atlas_product_id": "recfHdGREBnhONH0z",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden office room Jacob B (G0136)",
+      "source_file": "exec-02206615-2128-4433-a8da-10a55fffea4f.png",
+      "original_file": "exec-02206615-2128-4433-a8da-10a55fffea4f.png",
+      "original_sha256": "061d64b40b0eddf479d6900c4c25fb37c1ff698f75a9c1787d7e8848630313a7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-room-jacob-b-g0136/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-room-jacob-b-g0136.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-room-jacob-b-g0136-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-room-jacob-b-g0136-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0136-jacob-b-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0136 exact exterior, interior and floor plan show 298\u00d7418cm flat-roof Jacob B with paired multi-pane part-glazed double door and three multi-pane windows on long side. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-22",
+      "asset": "assets/img/afb44839a4858ce6.webp",
+      "sha256": "afb44839a4858ce64311edec685980aa03f5d7ef5ae63cbef74abf1a8d2fe386",
+      "atlas_product_id": "recvDRTUlerLWVQsG",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer house with shed Super Fred (G0173)",
+      "source_file": "exec-b05adde0-4915-47a7-9e72-d69658ef18cd.png",
+      "original_file": "exec-b05adde0-4915-47a7-9e72-d69658ef18cd.png",
+      "original_sha256": "7f69ea4a041962e2afbe08b59c58ae7aeeb45b5c02864ff4ff3cce2614d484ce",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-shed-super-fred-g0173/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-super-fred-g0173.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-super-fred-g0173-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-super-fred-g0173-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-shed-super-fred-g0173-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0173 exact alternate exterior and top-down plan show 498\u00d7298cm shallow apex roof with ridge along frontage, two part-glazed main doors, separate two-leaf opaque right shed door and side casement. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-23",
+      "asset": "assets/img/63cf69c85d0bfe02.webp",
+      "sha256": "63cf69c85d0bfe0223fb9e589e558aa557647821d27a92a811d58b4fbdc16fa6",
+      "atlas_product_id": "recStQFDuLyEMVYaG",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer house with side shed Super Otto (G0172)",
+      "source_file": "exec-6215be13-cc5a-4638-a8c4-5e830af28db4.png",
+      "original_file": "exec-6215be13-cc5a-4638-a8c4-5e830af28db4.png",
+      "original_sha256": "4ce205d0e8b6abed49fd6aa1ecef761fe19a25fc37febbfb849cc6bfc08ed5a1",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-side-shed-super-otto-g0172/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-super-otto-g0172.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-super-otto-g0172-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-super-otto-g0172-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-side-shed-super-otto-g0172-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0172 exact exterior alternate views and floor plan/isometric show 498\u00d7298cm equivalent size but long-front gable, main double part-glazed door, separate single right opaque shed door, left side window. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-24",
+      "asset": "assets/img/4094fcb03ee98bde.webp",
+      "sha256": "4094fcb03ee98bde43f50aec4a594edcf33522cf0dfc03e8d6f8e831a3a0891b",
+      "atlas_product_id": "recD2MUDOfcVYhVAD",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden room with shower and toilet Mia 2 (G0305)",
+      "source_file": "exec-e20feb07-e115-4a30-9f9e-0a4c27c183ef.png",
+      "original_file": "exec-e20feb07-e115-4a30-9f9e-0a4c27c183ef.png",
+      "original_sha256": "bfa273d071c193d70b30046606cfd52c10fefbcdb1ef62a957de2bb4839d56e1",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-room-with-shower-toiler-mia-2-g0305/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-shower-toiler-mia-2-g0305.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-shower-toiler-mia-2-g0305-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-shower-toiler-mia-2-g0305-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-room-with-shower-toiler-mia-2-g0305-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0305 exact alternate exterior and top-down view show 516\u00d7306cm low pent cabin with left tall-glazed double entry, narrow window far right and short side window. No fixture or plumbing claim. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-25",
+      "asset": "assets/img/d5a32118197ecee8.webp",
+      "sha256": "d5a32118197ecee807c25e89fdace5dae73ce9ac586034f6329caf301fe159ea",
+      "atlas_product_id": "recaKjk3mMaplGfZn",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden house with veranda attached Henry (G0103)",
+      "source_file": "exec-f1297de6-2ba5-4ebc-b10a-393848fa228a.png",
+      "original_file": "exec-f1297de6-2ba5-4ebc-b10a-393848fa228a.png",
+      "original_sha256": "c9cabc1304e298b8748a72b984cf73fb38c83efaa2158ec6a06885c794d2acbe",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-veranda-henry-g0103/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-veranda-henry-g0103.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-veranda-henry-g0103-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-veranda-henry-g0103-04.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-veranda-henry-g0103-01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0103 exact primary exterior and alternate finishes show 428\u00d7558cm cabin with projecting gable over front veranda, two posts, low horizontal slatted rails, part-glazed entry and narrow side windows. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-26",
+      "asset": "assets/img/2523012a65dc5d45.webp",
+      "sha256": "2523012a65dc5d45e6cabe623581e97d217a33b547e172788222f4f3df75f9e8",
+      "atlas_product_id": "recwDvaFmzWXHhtxK",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large garden office Ian D (G0210)",
+      "source_file": "exec-92e0e365-b69f-4d19-8b2f-7f56e2d2fd84.png",
+      "original_file": "exec-92e0e365-b69f-4d19-8b2f-7f56e2d2fd84.png",
+      "original_sha256": "e48fe2ad3c482bef98e359809e31d77cd00bb617d838300a3013908a422771c2",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-ian-d-g0210/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-ian-d-g0210-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-ian-d-g0210-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-ian-d-g0210-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0210 exact alternate exterior and interior show 478\u00d7388cm squared flat fascia, two tall narrow separate front windows and paired full-height glazed doors, side narrow window. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-27",
+      "asset": "assets/img/03139e11d650c979.webp",
+      "sha256": "03139e11d650c9795ad739d797f356ffed44300e11ba8bb27d0fe627afc35ebc",
+      "atlas_product_id": "receZA66qs0E5LT2p",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Corner garden house with porch Hansa A (G0197)",
+      "source_file": "exec-de07310c-b72b-4982-924d-7b9462c1e5c9.png",
+      "original_file": "exec-de07310c-b72b-4982-924d-7b9462c1e5c9.png",
+      "original_sha256": "e05cdec986e4b69f9cb4c7750de14a97a37bd845d3056c26a7e5018e8e757a25",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/corner-garden-house-with-porch-hansa-a-g0197/; https://summerhouse24.ie/wp-content/uploads/2024/06/corner-garden-house-with-porch-hansa-a-g0197.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/corner-garden-house-with-porch-hansa-a-g0197-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/corner-garden-house-with-porch-hansa-a-g0197-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0197-hansa-corner-a-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0197 exact alternate exteriors and plan show 739\u00d7548cm L-shaped flat squared fascia with left open covered corner veranda and solid rear wall, right projecting room single glazed front door and broad side glazing facing veranda. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-28",
+      "asset": "assets/img/d36f0c3e8a64e20a.webp",
+      "sha256": "d36f0c3e8a64e20aec21649df0df0ddf042cacbc55a5393aa84a941c02e16855",
+      "atlas_product_id": "recuwK4UChkiBcXSD",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden house Leon (G0416)",
+      "source_file": "exec-0ee63fb0-edb5-4eb6-9baf-ced4935fd28b.png",
+      "original_file": "exec-0ee63fb0-edb5-4eb6-9baf-ced4935fd28b.png",
+      "original_sha256": "e8085d92ed42baf40a5bb7587b20c6f952841d25ff9877bc27aa66b306b52ded",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-leon-g0416/; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-room-leon-g0416-01.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-room-leon-g0416-02.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-room-leon-g0416-03.jpg; https://summerhouse24.ie/wp-content/uploads/2026/03/garden-room-leon-g0416-04.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0416 exact exterior alternative dark/light finishes show 657\u00d7288cm shallow pent pavilion with left enclosed glazed corner, open right roofed veranda with horizontal slatted screen. No background house reproduced. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-29",
+      "asset": "assets/img/4a4af1034146b605.webp",
+      "sha256": "4a4af1034146b605bf1eec4b15991286b50b0219ecbee04b0734a9b6eade2185",
+      "atlas_product_id": "recBOEv8CRZDDg7ti",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Summer house with canopy Ian C (G0171)",
+      "source_file": "exec-77934d81-689b-422c-bd34-741e4a76ebfe.png",
+      "original_file": "exec-77934d81-689b-422c-bd34-741e4a76ebfe.png",
+      "original_sha256": "98d9de101ead820dca1c714431bb89c2e014687c472bb82b661be6d02c1902a8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/summer-house-with-canopy-ian-c-g0171/; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-canopy-ian-c-g0171.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-canopy-ian-c-g0171-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/summer-house-with-canopy-ian-c-g0171-2.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0171 exact primary exterior and separate details show 478\u00d7388cm main cabin with full-front flat roof canopy, three slim supports, broad paired multipane window on left and paired part-glazed doors right, side casement. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-30",
+      "asset": "assets/img/c67885f50c4b6ce5.webp",
+      "sha256": "c67885f50c4b6ce5ddb4e526c6cbbdbcdfaffff3eaaf117ffa098fb5123501ae",
+      "atlas_product_id": "rec3idYKdchyLPRmw",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden house with shed and porch Super Eva E (G0245)",
+      "source_file": "exec-d3c0695e-86d4-489f-b20f-39b40073eaee.png",
+      "original_file": "exec-d3c0695e-86d4-489f-b20f-39b40073eaee.png",
+      "original_sha256": "47c3d42b2fdb28bfae2f84d6654bd352ac0ac2d5668ef1bc018efc153269a0ac",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-shed-porch-super-eva-e-g0245/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-shed-porch-super-eva-e-g0245.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-shed-porch-super-eva-e-g0245-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-shed-porch-super-eva-e-g0245-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0245-super-eva-e-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0245 exact exterior alternate perspectives, top-down and floor plan show 878\u00d7318cm shallow long ridge, left open end porch, central room with inward-facing glass doors and three separate tall front windows, right storage zone with own door. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-31",
+      "asset": "assets/img/6fb904b320aea2f3.webp",
+      "sha256": "6fb904b320aea2f326c3f73724ec5e8afb05390697536f2824aa8a00a295b3af",
+      "atlas_product_id": "recn2jneZ7gvsz5bP",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large garden office with canopy Ian E (G0227)",
+      "source_file": "exec-c981defb-2249-43ef-8391-a11932e33078.png",
+      "original_file": "exec-c981defb-2249-43ef-8391-a11932e33078.png",
+      "original_sha256": "c6135d205c2bb56d520163cd7225c7b13e20e1acb0eae800fd89c01d47dc16c4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-office-with-canopy-ian-e-g0227/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-with-canopy-ian-e-g0227.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-with-canopy-ian-e-g0227-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-with-canopy-ian-e-g0227-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-office-with-canopy-ian-e-g0227-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0227 exact alternate exteriors and floor plan show 478\u00d7388cm core flat squared fascia with full-depth front canopy and posts, two tall narrow front windows and paired full-height glazed doors, side narrow window. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-32",
+      "asset": "assets/img/b67f99699720e4e4.webp",
+      "sha256": "b67f99699720e4e44670c0a646fb170b322daa421efcf0cdd33ac1a87ae51556",
+      "atlas_product_id": "recVXGQJUJjzrnvoS",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden summer house Malaga 2 (G0241)",
+      "source_file": "exec-7ade9dba-6242-4277-8493-554125eee3d1.png",
+      "original_file": "exec-7ade9dba-6242-4277-8493-554125eee3d1.png",
+      "original_sha256": "3ad6e7c6aa73c3b0dd141e4b098771ecb7ab636df7b6a6ff32163a46409a2468",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-summer-house-malaga-2-g0241/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-malaga-2-g0241.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-malaga-2-g0241-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-summer-house-malaga-2-g0241-1-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0241-malaga-2-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0241 exact alternate exteriors and floor plan show 698\u00d7398cm shallow pent roof, three separate long-front glazed panels, recessed right covered entrance and small right-side service volume and window. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-33",
+      "asset": "assets/img/8852b6bfffcedfa0.webp",
+      "sha256": "8852b6bfffcedfa0ac56ccbfce63a446be2f003876a7dd5a09b816ebbf02f86b",
+      "atlas_product_id": "recgW5dzgjNE0SfUm",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Golf simulator garden house Sim 3 (G0353)",
+      "source_file": "exec-e956418e-c345-453f-8f91-5df06a5f30be.png",
+      "original_file": "exec-e956418e-c345-453f-8f91-5df06a5f30be.png",
+      "original_sha256": "86015434f8439d0199ddfdaa4cbe10d46da6ca8f7a9aed24f653c74c58545cc3",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/golf-simulator-garden-house-sim-3-g0353/; https://summerhouse24.ie/wp-content/uploads/2024/06/golf-simulator-garden-house-sim-3-g0353.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/golf-simulator-garden-house-sim-3-g0353-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/golf-simulator-garden-house-sim-3-g0353-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0353-golf-simulator-cabin-iii-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0353 exact alternate exteriors and floor plan show 618\u00d7468cm unusually tall 385cm apex simulator shell, four lower glazed panels across gable, side double entrance at corner, tall solid upper wall. No equipment claim. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-34",
+      "asset": "assets/img/0db2446a63869c4c.webp",
+      "sha256": "0db2446a63869c4c97b86d26175411410eaea29d685a84559a221e7b57e8dfe2",
+      "atlas_product_id": "recP87CaHz3Xnnirc",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Golf simulator garden house Sim 4 (G0354)",
+      "source_file": "exec-65d75992-f692-4ef9-8d68-bb83838d8c97.png",
+      "original_file": "exec-65d75992-f692-4ef9-8d68-bb83838d8c97.png",
+      "original_sha256": "5688112a85dfc3c87bda5d05d1f3e20b29e82cc5bb0ee0ee1652903be3f786fd",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/golf-simulator-garden-house-sim-4-g0354/; https://summerhouse24.ie/wp-content/uploads/2024/06/golf-simulator-garden-house-sim-4-g0354.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/golf-simulator-garden-house-sim-4-g0354-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/golf-simulator-garden-house-sim-4-g0354-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0354-golf-simulator-iv-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0354 exact alternate exteriors and floor plan show same 618\u00d7468cm footprint but 358cm flat squared fascia, four lower tall windows and side entrance; distinct from Sim 3. No equipment claim. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-35",
+      "asset": "assets/img/af1a5e0ecc9f100a.webp",
+      "sha256": "af1a5e0ecc9f100ab0f7eadcd97a21145375ec137dfe50b82a02d023652cf755",
+      "atlas_product_id": "recdmqC4R70FUdBB9",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden house with side shed and veranda Rio (G0165)",
+      "source_file": "exec-f00e4d53-7599-4b3b-a638-5a6093dea614.png",
+      "original_file": "exec-f00e4d53-7599-4b3b-a638-5a6093dea614.png",
+      "original_sha256": "9f76f14797e4d1f58c2755b054770fef90466a9421f23a1acb15b8979078d502",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-side-shed-and-veranda-rio-g0165/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-side-shed-and-veranda-rio-g0165.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0165-rio-ground-plan-1.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0165-rio-3d-model-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0165 exact exterior and plan/isometric show 883\u00d7393cm long flat roof, open left veranda with timber post and solid rear, separate central room with two tall front glazed openings and entry facing veranda, right store paired doors. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-36",
+      "asset": "assets/img/63f5e854d378b3c8.webp",
+      "sha256": "63f5e854d378b3c80c4f1762080c8cc88459fd310d1ad8602928bf7392346477",
+      "atlas_product_id": "rec9emjJtN4YXaAOF",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large garden house with sleeping loft Bruno 2 (G0375)",
+      "source_file": "exec-62aebac6-f051-40e7-9429-a29399d3a08e.png",
+      "original_file": "exec-62aebac6-f051-40e7-9429-a29399d3a08e.png",
+      "original_sha256": "384c22aaaafe260c4ff312214feaa399f5ce66568d50ac7964792aa0aabd308e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-house-with-loft-bruno-2-g0375/; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-2-g0375.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-2-g0375-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-2-g0375-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/garden-house-with-loft-bruno-2-g0375-7.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0375 exact alternate exteriors and plan show 497\u00d7395cm high 385cm apex loft shell, solid high front gable above lower paired glazed doors and tall narrow side lights, side medium window and rear narrow window. Regenerated to reflect height. No habitation/loft use guarantee. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-37",
+      "asset": "assets/img/18fc96d20872410d.webp",
+      "sha256": "18fc96d20872410df39ef2b69e61cc00dac913426d68f1709535be611a876e29",
+      "atlas_product_id": "recZnSAtp1fnsH1F4",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Spacious garden room Rebeka Plus (G0395)",
+      "source_file": "exec-cd2488b2-964a-4942-a715-0aa71e30caff.png",
+      "original_file": "exec-cd2488b2-964a-4942-a715-0aa71e30caff.png",
+      "original_sha256": "f942d3ee090dbbafc1a3718ad4d63d095347561a6c2719bef465e8f89676698e",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/spacious-garden-room-rebeka-plus-g0395/; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-garden-room-rebeka-plus-g0395.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-garden-room-rebeka-plus-g0395-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-garden-room-rebeka-plus-g0395-2.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/spacious-garden-room-rebeka-plus-g0395-3.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0395 exact alternate exteriors and loft-free plan show 863\u00d7385cm low flat rectangular room with two broad black aluminium sliding groups divided by timber center pier and solid end returns, side narrow glazing. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-38",
+      "asset": "assets/img/49923dcb693c6abc.webp",
+      "sha256": "49923dcb693c6abc08769c44bc6ef6f77d65dc86284fca2eb3c079e40352b08e",
+      "atlas_product_id": "recSqpr8Hbph72Lsl",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Large garden room Snooker XL 2 (G0301)",
+      "source_file": "exec-f2c3dcd3-a0f9-4ba1-9401-8183a630e14f.png",
+      "original_file": "exec-f2c3dcd3-a0f9-4ba1-9401-8183a630e14f.png",
+      "original_sha256": "ff56d57224dceec5c9c82086608e09730eb13efaac6bc5d6328a5d2503e65bcd",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/large-garden-room-snooker-xl-2-g0301/; https://summerhouse24.ie/wp-content/uploads/2024/06/large-garden-room-snooker-xl-2-g0301.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-garden-room-snooker-xl-2-g0301-1.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/large-garden-room-snooker-xl-2-g0301-2.jpg; https://summerhouse24.ie/wp-content/uploads/2025/10/g0301-snooker-xl-ii-ground-plan-1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0301 exact alternate exteriors and floor plan show 798\u00d7562cm shallow apex roof with ridge along frontage, two-leaf glazed entry and exactly four distinct tall front windows. No billiard equipment claim. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-39",
+      "asset": "assets/img/b806820653aa9314.webp",
+      "sha256": "b806820653aa931464600506b1313350c0d38ea1bf2678959a375818a430d01e",
+      "atlas_product_id": "rec4nfCU2DriX8FTw",
+      "collection": "rooms",
+      "organisation": "Hansa24 Group",
+      "product": "Garden log cabin with sleeping loft Sweden B (G0266)",
+      "source_file": "exec-8bfa91c3-d9f4-44d5-b3e2-b57b689f33a9.png",
+      "original_file": "exec-8bfa91c3-d9f4-44d5-b3e2-b57b689f33a9.png",
+      "original_sha256": "92b7d2b8b9b9e26bc6903ea15cabeafcad98c922c0fd9611329174a57862c5ec",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://summerhouse24.ie/garden-log-cabin-with-loft-sweden-b-g0266/; https://summerhouse24.ie/wp-content/uploads/2024/06/log-cabin-with-sleeping-loft-sweden-b-g0266-01.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/log-cabin-with-sleeping-loft-sweden-b-g0266-02.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/log-cabin-with-sleeping-loft-sweden-b-g0266-03.jpg; https://summerhouse24.ie/wp-content/uploads/2024/06/log-cabin-with-sleeping-loft-sweden-b-g0266-07.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "G0266 exact alternate exterior and isometric show 628\u00d7393cm high 385cm apex cabin with two upper gable windows, three small upper front clerestories, tall lower paired glazed entrance and separate tall windows. No habitation or loft use guarantee. Exact model source checked January 1, 2027; independent concept, actual configurations and finishes may vary. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-40",
+      "asset": "assets/img/b376bf063117e453.webp",
+      "sha256": "b376bf063117e45338c620ae84324ccb8c9d10511fe612c905ba52b28918b3c3",
+      "atlas_product_id": "recmjltdnxHrLHFGY",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod TONIA Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m)",
+      "source_file": "exec-ab9a4394-84bb-4dc9-b065-c1c73bbe5348.png",
+      "original_file": "exec-ab9a4394-84bb-4dc9-b065-c1c73bbe5348.png",
+      "original_sha256": "8adeae30e4e1b8cffbfeb6636d2610d9f47ab5352b3e2e3c9674ba1cf41051b8",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-tonia-insulated-34mm-cladding-2x2m-66x66-4m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/e/b/4/5eb4c6f284243c9ced45e7197e6d3ddef6dde34c_Tonia__34_C__2x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 2.14\u00d72.14m footprint; asymmetric shallow front gable ridge 2.77m, eaves 2.32m; vertical natural spruce facing, centered 130\u00d7192cm full-glazed dark double doors in the gable front, one 85\u00d7192cm tall narrow glazed window in right side, slim dark fascia and roof; no optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-41",
+      "asset": "assets/img/773482c3a8b166c6.webp",
+      "sha256": "773482c3a8b166c609a5ffbc0e44282188a35a831ccb8c8d56353e6c8f9b7eda",
+      "atlas_product_id": "recBe8RNLA9PMLnKn",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Office Pod PREMIUM L Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m)",
+      "source_file": "exec-e8a96c05-de8d-434a-a7a7-e6a365a83508.png",
+      "original_file": "exec-e8a96c05-de8d-434a-a7a7-e6a365a83508.png",
+      "original_sha256": "6437b7ad1a4233cdf2d58c73bd751d33b2f6aa3166361f031a3a75609536b2ea",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-premium-l-insulated-plus-34mm-cladding-2x2-m-6-6x66-4m2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/3/5/9/a3598e2f76b15a98e0979a6bd593c503ea9d75ca_II_GOP__34_C__2x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 2.14\u00d72.14m square cube, flat parapet roof 2.5m high and vertical natural spruce boards, slim dark edge; one single full-height glazed door at left of front, distinctly horizontal low corner ribbon window spanning right of front and adjacent right side, solid timber below the window, no extra visible openings, black framing. Source render shows ribbon glazing despite inconsistent written window dimensions; representative visible design, not measured elevation. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-42",
+      "asset": "assets/img/e54910d6d5bfd64a.webp",
+      "sha256": "e54910d6d5bfd64a51c3490b4fab99a63653bb3425aef89727cd834add572967",
+      "atlas_product_id": "recmLjSRTqGnWo2HH",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod PREMIUM Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m)",
+      "source_file": "exec-d3e3a3fc-9326-4402-adac-24cc82f206d8.png",
+      "original_file": "exec-d3e3a3fc-9326-4402-adac-24cc82f206d8.png",
+      "original_sha256": "b494a38146ce9e91e01905dec8b1997a21100e91d61cbe856fed971862198e7c",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-premium-insulated-plus-34mm-cladding-2x2m-66x66-4m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/6/1/3/a/613aebafe97ad4cd54e92d8cb8903c8e39a80bb1_2x2_GOP__34_C__2x2m_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 2.14\u00d72.14m square compact cube with flat shallow-pitch parapet roof 2.50m, natural vertical spruce, slim charcoal ridge; one 1.30m double fully glazed dark French door facing front and directly adjacent at corner one narrow full-height vertical side window; dark thick corner frame; optional charcoal window colour; no deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-43",
+      "asset": "assets/img/da6c829bb32fa089.webp",
+      "sha256": "da6c829bb32fa089aa2daef00ac6fe76ffffde4d94fa6317dd19ed690d857e3e",
+      "atlas_product_id": "recMRt5v3NinVqVZA",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod PIA Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m)",
+      "source_file": "exec-554457e6-e1bd-40fa-a4c6-8f099f5743e6.png",
+      "original_file": "exec-554457e6-e1bd-40fa-a4c6-8f099f5743e6.png",
+      "original_sha256": "d46fbd543b7bbab5104afcfd3e6227c9829f78331ab7bcace84cd08e1d8159c9",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-pia-insulated-34mm-cladding-2x2-m-6-6x6-6-4-m2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/2/4/0/3/2403007bd2ee6043d56366013357b38694e766ae_Copy_of_Pia__34_C__2x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 2.14m front width \u00d72.84m overall depth (despite 2\u00d72 nominal title); gable ridge runs front to rear, with front roof projection forming distinctive deep recessed open entry porch framed by thick vertical timber sides and timber soffit. Double dark framed fully glazed entrance at back of porch, one tall 85\u00d7192cm glazed window on right long side, no other openings. Natural vertical spruce with dark charcoal roof covering; ridge height 2.70m. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-44",
+      "asset": "assets/img/72dcaf660b4d2152.webp",
+      "sha256": "72dcaf660b4d2152d73c4748286ad048fea42323cd229b2cbe38b20b1216b5c3",
+      "atlas_product_id": "recLZzmBaX7HTUL64",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod TONIA Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m)",
+      "source_file": "exec-97c87b9a-7eea-458c-9bfa-b26c699635d3.png",
+      "original_file": "exec-97c87b9a-7eea-458c-9bfa-b26c699635d3.png",
+      "original_sha256": "665765f24a9ecb607f8819bfab51c783f9598da6be2821ed9c351853761fdbf4",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-tonia-insulated-34mm-cladding-3x2m-10x66-6m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/c/f/3/b/cf3bd08e6bdd4165da82938e1af96d1766f14aa0_Tonia__34_C__3x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14m wide by 2.14m deep, distinctly asymmetric shallow gable across broad front ridge peaks slightly off-centre and dark roof edge, vertical spruce cladding, one broad 1.61m dark framed double full-height glazed door centrally in front and one 0.85m tall narrow glass window on right side. Ridge 2.77m, eaves 2.23m. No extra openings or optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-45",
+      "asset": "assets/img/cc7fc489ee8e0089.webp",
+      "sha256": "cc7fc489ee8e00893735ff54ec9a463e7e23679db97f709823d76d5b7b741b02",
+      "atlas_product_id": "rec7XxofruouZ8Ky0",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod PREMIUM Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m)",
+      "source_file": "exec-e99221f8-f816-46bb-aecb-1464f25b707d.png",
+      "original_file": "exec-e99221f8-f816-46bb-aecb-1464f25b707d.png",
+      "original_sha256": "34e747e1d5bc07ecaa5416c7de6cd8d5bcd5db88a952bba6fdeebd4b9c784cdf",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-premium-insulated-plus-34mm-cladding-3x2m-10x66-6m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/c/5/a/0/c5a04bc0de4ae8c391893da3ecb5f7a35d95122a_I_I_3x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14m wide \u00d72.14m deep shallow rectangular cube 2.5m high; flat parapet roof and broad vertical timber fascia. One 1.61m double dark-glazed door front, full-height narrow single fixed glazing adjoining at front-right and one tall side pane wrapping corner onto right side; remaining timber solid. Vertical natural wood, charcoal trim. No optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-46",
+      "asset": "assets/img/549ac1ae46e08650.webp",
+      "sha256": "549ac1ae46e086508ea1d8038f5bedaf8d59021673def8c7e122ec6a3e2316c7",
+      "atlas_product_id": "reci2mq7Tol26wCfU",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Office Pod PREMIUM L Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m)",
+      "source_file": "exec-6f164815-da38-4956-a867-c1d037e14c62.png",
+      "original_file": "exec-6f164815-da38-4956-a867-c1d037e14c62.png",
+      "original_sha256": "88a1a4f40051e6d9c8a55dad579598340b16de57bd9b4992aad1599f4d2cc075",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-premium-l-insulated-plus-34mm-cladding-3x2m-10x66-6m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/4/f/6/b/4f6bace25f3d82143b990420441b3f77b9d26851_II_GOP__34_C__3x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14m wide \u00d72.14m deep 2.50m-high flat-roof cube, slim dark parapet edging and natural vertical wood; left front two full-height glazed French door leaves, distinct low horizontal ribbon window right of it wrapping around front-right corner onto right wall (each horizontal pane 105\u00d770cm), solid timber below, dark charcoal frames, no deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-47",
+      "asset": "assets/img/144219fd1168d61d.webp",
+      "sha256": "144219fd1168d61d1039b2ac565061e08a8e06785eca77e66c9caf93f683c18a",
+      "atlas_product_id": "recSWydkgzSMz5B7j",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod EMMY Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m)",
+      "source_file": "exec-efd2c528-221b-4c5f-8fa4-8a117f51d9dc.png",
+      "original_file": "exec-efd2c528-221b-4c5f-8fa4-8a117f51d9dc.png",
+      "original_sha256": "11acb9a1a17867491f6225881867e3fcfac5f74fc2d429a4288d083850a8326d",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-emmy-insulated-34-mm-cladding-3x2-m-10-x6-6-6-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/2/7/6/7/27679b368d7dc823df3dc571c18eba8c62ed95f9_Copy_of_Emmy__34_C__3x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14m wide \u00d72.14m deep modern gable roof, ridge runs along long frontage parallel to glass doors with apex clearly on short RIGHT end, 2.70m ridge, charcoal broad flat gable border, natural vertical spruce. Broad 1.61m dark-framed double glazed door front plus tall fixed glazing at front sides, right end one tall 0.85m glazed pane centered, no porch. No optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-48",
+      "asset": "assets/img/999294ebadcb2cf5.webp",
+      "sha256": "999294ebadcb2cf5bc1288a5e6bb8c8d9e84de59cc2d145e7801d6a4034e3a63",
+      "atlas_product_id": "recDhG3uyGgWDOaRc",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod EVELIN Insulated \u2014 6 m\u00b2 (3 \u00d7 2 m)",
+      "source_file": "exec-ff793a20-7a0f-435c-b36d-e401e9f135d7.png",
+      "original_file": "exec-ff793a20-7a0f-435c-b36d-e401e9f135d7.png",
+      "original_sha256": "54c750d55dbdc9518a348306e0966a5ad432090d1f6515770bb665943b5b10a7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-evelin-insulated-34-mm-cladding-3x2-m-10x6-6-6-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/e/8/5/ae8582b016955ce3618b5610cfbc448674bf35a3_Copy_of_Evelin__34_C__3x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14m wide \u00d72.14m deep vertical natural spruce, flat-looking 9\u00b0 single-pitch roof high at broad front and lower to back, deep projecting front timber soffit/overhang and strong dark fascia; 1.61m glazed pair central with tall glass panels either side front, right side one 85cm tall fixed pane, 2.65m high. No enclosed porch or deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-49",
+      "asset": "assets/img/2f716425d06c41f2.webp",
+      "sha256": "2f716425d06c41f2decf47e0fe234d5198c7dcd2c8bbd0b58f426a1fe00489ca",
+      "atlas_product_id": "recqDgZWzbf4ZBCjV",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod EMMY Insulated \u2014 4 m\u00b2 (2 \u00d7 2 m)",
+      "source_file": "exec-92127292-480a-42d3-af9b-6587bc98fa8f.png",
+      "original_file": "exec-92127292-480a-42d3-af9b-6587bc98fa8f.png",
+      "original_sha256": "d1f1158a5623d5a896309c9624a69d178cda56951cb95c9c7c420c69a45d39a7",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-emmy-insulated-34-mm-cladding-2x2-m-6-6x6-6-4-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/1/c/3/51c3eb2347f71fa91a762754afcfb323c1c73f3a_Copy_of_Emmy__34_C__2x2_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 2.14\u00d72.14m compact cube with 17\u00b0 modern gable, ridge along front, apex on right end, bold charcoal fascia and right gable surround, vertical natural spruce. Front central dark 1.30m full-height double glazed doors, tall narrow fixed pane beside if visible, right end one tall dark-framed 85cm single window. Ridge 2.70m. No optional deck. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    },
+    {
+      "id": "GR-12-50",
+      "asset": "assets/img/ffe42dedc6b69252.webp",
+      "sha256": "ffe42dedc6b69252a4050a7bb21a83dcd6ebaba93b683a500ddab6336a6bd182",
+      "atlas_product_id": "recKNc0MiKQsCBxPp",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Pod PREMIUM Insulated \u2014 9 m\u00b2 (3 \u00d7 3 m)",
+      "source_file": "exec-d8e36835-0857-4dab-87b2-12469688838d.png",
+      "original_file": "exec-d8e36835-0857-4dab-87b2-12469688838d.png",
+      "original_sha256": "f93067c73153a11c0f1a5c02fc399ab4c59c5626e33952715ac8730496424202",
+      "visible_caption": "AI concept illustration of one possible configuration. Design details vary.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-pod-premium-insulated-plus-34mm-cladding-3x3m-10x10-9m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/7/8/0/5/78058b7b47bbb06ce17ab159f5a38424b12f3ed8_3X3_GOP__34_C__3x3_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Pineca model\u2019s first-party exterior visualization and specification page inspected 2 January 2027. 3.14m wide \u00d73.14m deep square flat parapet roof 2.5m high, thin charcoal cap, wide deep solid vertical timber fascia; dark double full-height glazed entrance front with adjacent fixed tall glazing, two tall fixed panes form right side glazed corner, balance solid natural vertical timber. No deck; distinct larger square proportions. Supplier states imagery is illustrative; optional charcoal frames/roof finish as depicted, not an inclusion claim. Existing published product URL preserved."
+      ]
+    }
+  ]
+}
