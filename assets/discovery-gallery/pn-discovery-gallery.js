@@ -157,8 +157,8 @@
       const credit = im.credit ? (links && im.creditLink ? '<a href="' + esc(im.creditLink) + '" target="_blank" rel="noopener noreferrer">' + esc(im.credit) + '</a>' : esc(im.credit)) : '';
       let cap = '';
       if (im.kind === 'ai') cap = '<p class="dg-cap">' + esc(im.caption || 'AI-generated concept; details may vary.') + '</p>';
-      else if (NOTE[im.kind] || credit) cap = '<p class="dg-cap">' + (NOTE[im.kind] ? '<span class="dg-cap-t">' + NOTE[im.kind] + '</span>' + (credit ? ' ' : '') : '') + credit + '</p>';
-      return '<figure class="dg-media"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin">' +
+      else if (NOTE[im.kind] || credit || im.caption) cap = '<p class="dg-cap">' + (NOTE[im.kind] ? '<span class="dg-cap-t">' + NOTE[im.kind] + '</span>' + (credit ? ' ' : '') : '') + credit + (im.caption ? ' ' + esc(im.caption) : '') + '</p>';
+      return '<figure class="dg-media"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"' + (im.fullFrame ? ' style="object-fit:contain;transform:none"' : '') + '>' +
         imageChip(im, chip) + '</figure>' + cap;
     }
     root.addEventListener('error', e => {
@@ -242,7 +242,7 @@
         '<' + HV + ' class="dg-h1">' + esc(g.name) + '</' + HV + '><div class="dg-facts">' + C.rangeFacts(g, list, s) + '</div>' +
         '<div class="dg-range"><ul class="dg-grid">' + list.map(it => {
           const v = C.tile(it, g, s), off = active(s) && !matches(it, s);
-          const href = destination('building', H('/g/') + esc(g.key) + '/' + esc(it.id) + q), rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
+          const href = it.showcase ? esc(it.showcase) : destination('building', H('/g/') + esc(g.key) + '/' + esc(it.id) + q), rest = '<div class="dg-row"><span class="dg-price">' + priceHtml(v.price) + '</span></div>' + (C.rangeNote ? C.rangeNote(it, s, off) : '');
           return linkedCredit(it) || (C.imageTooltips && TYPE[it.img?.kind])
             ? '<li><div class="dg-tile is-credited' + (off ? ' is-dim' : '') + '">' + media(it, true) + '<' + HT + ' class="dg-name"><a class="dg-stretch" href="' + href + '">' + esc(v.itemName) + '</a></' + HT + '>' + rest + '</div></li>'
             : '<li><a class="dg-tile' + (off ? ' is-dim' : '') + (hasImg(it) ? '' : ' is-text') + '" href="' + href + '">' + media(it) + '<' + HT + ' class="dg-name">' + esc(v.itemName) + '</' + HT + '>' + rest + '</a></li>';

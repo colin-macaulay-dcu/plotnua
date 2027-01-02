@@ -11,8 +11,8 @@
     ]
   },
   "sourceCategory": "Additional Home",
-  "sourceCategoryCount": 140,
-  "confirmedHabitationCount": 85,
+  "sourceCategoryCount": 142,
+  "confirmedHabitationCount": 87,
   "categoryWithoutConfirmed": [
     "PROD-000568",
     "PROD-000722",
@@ -110,7 +110,7 @@
     "PROD-000967",
     "PROD-001081"
   ],
-  "eligibleCount": 29,
+  "eligibleCount": 31,
   "heldCount": 111,
   "excludedCount": 0,
   "class3aCandidateCount": 4,
@@ -9939,6 +9939,144 @@
           "caption": "BIOBUILDS model imagery"
         }
       ]
+    },
+    {
+      "id": "receuyqnzInc7lDcZ",
+      "productCode": "PROD-001341",
+      "productName": "Deluxe21",
+      "organisation": "The Mobile Pods",
+      "productCategory": "Additional Home",
+      "habitation": {
+        "state": "CONFIRMED RESIDENTIAL HABITATION",
+        "signals": [
+          "BATHROOM",
+          "KITCHEN",
+          "SLEEPING_ACCOMMODATION"
+        ]
+      },
+      "irish": {
+        "state": "CONFIRMED",
+        "basis": "AVAILABLE IN REPUBLIC OF IRELAND — Site delivery is subject to access and costs extra. On-site assembly can be quoted if direct delivery is unavailable.",
+        "scope": "Product-Specific",
+        "noPublishedRoute": false
+      },
+      "area": {
+        "number": 21.0,
+        "unit": "m²",
+        "measurementBasis": "UNRESOLVED",
+        "text": "NOMINAL — Supplier lists 21 m²; measurement basis not independently established."
+      },
+      "price": {
+        "state": "PRICE_NOT_PUBLISHED",
+        "amount": null,
+        "currency": null,
+        "priceType": null
+      },
+      "productUrl": "https://themobilepods.ie/deluxe21/",
+      "sources": [
+        {
+          "title": "The Mobile Pods — Deluxe21 — Product Page",
+          "url": "https://themobilepods.ie/deluxe21/",
+          "accessed": "2026-11-04"
+        },
+        {
+          "title": "The Mobile Pods — 2026 brochure — Deluxe21 and Deluxe25+",
+          "url": "https://themobilepods.ie/wp-content/uploads/2026/02/TheMobilePods-Brochure-2026-1.pdf",
+          "accessed": "2027-01-02"
+        }
+      ],
+      "description": "Turnkey timber-frame pod with a supplier-stated area of 21 m². The brochure shows a sofa-bed layout or a separate-bedroom option, with kitchenette and shower room. Delivery, foundations and connection to services are separate.",
+      "publicSpecification": null,
+      "qualification": {
+        "rule": "additional-home-qualification-v1.1",
+        "state": "ELIGIBLE",
+        "heldReasons": [],
+        "excludedReasons": [],
+        "layers": {
+          "membership": true,
+          "habitation": true,
+          "irishAvailability": true,
+          "productEvidence": true
+        }
+      },
+      "class3a": {
+        "state": "NOT_A_CANDIDATE",
+        "reason": "outside-pathway-band",
+        "caveats": []
+      },
+      "publicVisibility": "PUBLISHABLE",
+      "holdReason": null,
+      "imagery": null,
+      "imagerySet": null
+    },
+    {
+      "id": "rec5shaxzJfZIRlLY",
+      "productCode": "PROD-001342",
+      "productName": "Deluxe25+",
+      "organisation": "The Mobile Pods",
+      "productCategory": "Additional Home",
+      "habitation": {
+        "state": "CONFIRMED RESIDENTIAL HABITATION",
+        "signals": [
+          "BATHROOM",
+          "KITCHEN",
+          "SLEEPING_ACCOMMODATION"
+        ]
+      },
+      "irish": {
+        "state": "CONFIRMED",
+        "basis": "AVAILABLE IN REPUBLIC OF IRELAND — Site delivery is subject to access and costs extra. On-site assembly can be quoted if direct delivery is unavailable.",
+        "scope": "Product-Specific",
+        "noPublishedRoute": false
+      },
+      "area": {
+        "number": 24.5,
+        "unit": "m²",
+        "measurementBasis": "UNRESOLVED",
+        "text": "NOMINAL — Supplier lists 24.5 m²; measurement basis not independently established. Loft area is not included in this recorded figure."
+      },
+      "price": {
+        "state": "PRICE_NOT_PUBLISHED",
+        "amount": null,
+        "currency": null,
+        "priceType": null
+      },
+      "productUrl": "https://themobilepods.ie/deluxe25plus/",
+      "sources": [
+        {
+          "title": "The Mobile Pods — Deluxe25+ — Product Page",
+          "url": "https://themobilepods.ie/deluxe25plus/",
+          "accessed": "2026-11-04"
+        },
+        {
+          "title": "The Mobile Pods — 2026 brochure — Deluxe21 and Deluxe25+",
+          "url": "https://themobilepods.ie/wp-content/uploads/2026/02/TheMobilePods-Brochure-2026-1.pdf",
+          "accessed": "2027-01-02"
+        }
+      ],
+      "description": "Turnkey timber-frame pod with a supplier-stated main area of 24.5 m² and a loft bedroom. The brochure documents a kitchenette, living space and a shower room with toilet. Delivery, foundations and connection to services are separate.",
+      "publicSpecification": null,
+      "qualification": {
+        "rule": "additional-home-qualification-v1.1",
+        "state": "ELIGIBLE",
+        "heldReasons": [],
+        "excludedReasons": [],
+        "layers": {
+          "membership": true,
+          "habitation": true,
+          "irishAvailability": true,
+          "productEvidence": true
+        }
+      },
+      "class3a": {
+        "state": "NOT_A_CANDIDATE",
+        "reason": "outside-pathway-band",
+        "caveats": []
+      },
+      "publicVisibility": "PUBLISHABLE",
+      "holdReason": null,
+      "imagery": null,
+      "imagerySet": null
     }
   ]
 }

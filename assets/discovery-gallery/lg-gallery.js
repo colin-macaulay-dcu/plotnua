@@ -219,7 +219,7 @@
         (p.area || p.areaNote ? sec('Floor area', p.area ? '<p>' + esc(p.area) + '</p>' : rd(p.areaNote)) : '') +
         (p.irish ? sec('Delivery to Ireland', rd(p.irish)) : '') +
         (p.desc ? sec('About this home', '<p>' + esc(p.desc) + '</p>') : '') +
-        acts(p, g, HM.get(g.key).website) +
+        acts(p, g, HM.get(g.key).website, p.showcase ? '<a class="dg-btn" href="' + esc(p.showcase) + '">View the PlotNua showcase</a>' : '') +
         (MEDIA[p.id] ? '<span class="lg-media-mark" data-tpl="' + esc(MEDIA[p.id]) + '" data-name="' + esc(p.name) + '" hidden></span>' : '');
     },
     foot: () => 'Garden homes are the buildings Atlas records as self-contained homes, with habitation and delivery to Ireland confirmed. ' + (PARTNERS.size ? partnerNote : '') + 'The default order mixes makers, with pictures first; it is not a ranking. A\u2013Z and the price sorts give exactly that order. Prices are as each maker publishes them. A figure published without VAT, or without saying, must fit the range even at 23%; homes without a shown euro price appear only when no price range is chosen.',

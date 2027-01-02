@@ -575,6 +575,10 @@ def apply_model_details(data):
                 specs.pop('Internal floor area', None)
             specs.update(model['specs'])
             p['url'] = model['source']
+            if model.get('showcase'):
+                p['showcase'] = model['showcase']
+            if model.get('priceNote') and (p.get('price') or {}).get('lo') is None:
+                p['price']['fig'] = model['priceNote']
             if model.get('image') and not p['img']:
                 p['img'] = model['image']
         if specs:
