@@ -6119,6 +6119,662 @@
           }
         }
       ]
+    },
+    {
+      "decision": "PN-FDR-2027-01-02-LIVING-GARDEN-ROOMS-14",
+      "record": "governance/living-garden-rooms-14-use-2027-01-02.json",
+      "items": [
+        {
+          "id": "GR-14-01",
+          "atlas_product_id": "recBVDyal8VGGVEZM",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c37308e08065579a.webp",
+            "alt": "AI concept illustration of Palmako Nova 21.5 m\u00b2, natural timber sun room.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Palmako Nova 21.5 m\u00b2 sun room. Design details vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-02",
+          "atlas_product_id": "rechcExGS29Sm2NkR",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6b6704d7bc36418c.webp",
+            "alt": "AI concept illustration of Tarasola Technic New, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Tarasola Technic New configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-03",
+          "atlas_product_id": "recZdLUX4dDO9WsAw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/da729b4b9dbc82aa.webp",
+            "alt": "AI concept illustration of Tarasola Technic Pro, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Tarasola Technic Pro configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-04",
+          "atlas_product_id": "recrwpGXeCPX9VMlX",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/5e3d2d4c6bd8c3a5.webp",
+            "alt": "AI concept illustration of Tarasola Flat, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Tarasola Flat configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-05",
+          "atlas_product_id": "recieuzZxfA0TP4kF",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/22702aca1aa5953c.webp",
+            "alt": "AI concept illustration of Tarasola Wave, one possible bespoke configuration.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of one possible Tarasola Wave configuration. Size, finish and optional features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-06",
+          "atlas_product_id": "rec7MWC4V4J6v73TT",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/168667151883bfb8.webp",
+            "alt": "AI concept illustration of Lugarde Garden Room Bruges, configurable garden space.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Bruges bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-07",
+          "atlas_product_id": "reczRlPZ6QEtXGU2I",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/d59596674a9ae067.webp",
+            "alt": "AI concept illustration of Lugarde Garden Room Copenhagen, configurable garden space.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Copenhagen bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-08",
+          "atlas_product_id": "recFyJvpQrlawL682",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/719b83f2363a01ad.webp",
+            "alt": "AI concept illustration of Lugarde Garden Room Gda\u0144sk, configurable garden space.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Gda\u0144sk bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-09",
+          "atlas_product_id": "rec9I4XauqjWlZ7Uf",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/ee1c33d3680d6628.webp",
+            "alt": "AI concept illustration of Lugarde Garden Room Ghent, configurable garden space.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Ghent bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-10",
+          "atlas_product_id": "rec3N3KVuxnX6VYS1",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/6329738e5dce213f.webp",
+            "alt": "AI concept illustration of Lugarde Garden Room Helsinki, configurable garden space.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Helsinki bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-11",
+          "atlas_product_id": "recTZtBkNzRmQ4zpl",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e70e96100157af6e.webp",
+            "alt": "AI concept illustration of Lugarde Garden Room Lisbon, configurable garden space.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Lisbon bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-12",
+          "atlas_product_id": "recrcB8pgFufpvizK",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/31071689f62add06.webp",
+            "alt": "AI concept illustration of Lugarde Garden Room Marseille, configurable garden space.",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Marseille bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-13",
+          "atlas_product_id": "recDQUSsaXJZirHjf",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/c29174948fb90901.webp",
+            "alt": "AI concept illustration of Lugarde Athens garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Athens bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-14",
+          "atlas_product_id": "recTtCCDTDeldC46y",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0cbc55883832ff47.webp",
+            "alt": "AI concept illustration of Lugarde Krakow garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Krakow bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-15",
+          "atlas_product_id": "reckbjGkcLFsjui17",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9456dc1145b6f0cd.webp",
+            "alt": "AI concept illustration of Lugarde Li\u00e8ge garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Li\u00e8ge bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-16",
+          "atlas_product_id": "reczizQyovkJktppg",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8b2376c673cc42ca.webp",
+            "alt": "AI concept illustration of Lugarde Lyon garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Lyon bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-17",
+          "atlas_product_id": "recWZxT5YoWkHo8Z2",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/20c554e37a55408d.webp",
+            "alt": "AI concept illustration of Lugarde Milan garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Milan bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-18",
+          "atlas_product_id": "recXNj9G5xWP7bTKV",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/f4386dbec9fae803.webp",
+            "alt": "AI concept illustration of Lugarde Munich garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Munich bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-19",
+          "atlas_product_id": "recWSp6lPbZejPLyy",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/817e5b2f44d14cb1.webp",
+            "alt": "AI concept illustration of Lugarde Nottingham garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Nottingham bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-20",
+          "atlas_product_id": "recVEOJnbDshl4Wh4",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/613638be77d8738a.webp",
+            "alt": "AI concept illustration of Lugarde Oslo garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Oslo bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-21",
+          "atlas_product_id": "recH2Hb0tWlLEEbWY",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b0caa4aaeb22ef71.webp",
+            "alt": "AI concept illustration of Lugarde Prague garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Prague bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-22",
+          "atlas_product_id": "recGYNATTQs9GbNkl",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/0d26bc9440a70241.webp",
+            "alt": "AI concept illustration of Lugarde Stockholm garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Stockholm bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-23",
+          "atlas_product_id": "rec5ffitnJKaKLZsZ",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7f6a0013c5dfdd12.webp",
+            "alt": "AI concept illustration of Lugarde Verona garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Verona bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-24",
+          "atlas_product_id": "rec9WBVilPouugzCG",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fd6af970635d3f77.webp",
+            "alt": "AI concept illustration of Lugarde Vienna garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Vienna bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-25",
+          "atlas_product_id": "recM8E9hO1O5rMh2v",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/93220eb8fd75ecc3.webp",
+            "alt": "AI concept illustration of Lugarde York garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's York bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-26",
+          "atlas_product_id": "recQjDysuvebThsgy",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e46d04ffe7e3811e.webp",
+            "alt": "AI concept illustration of Lugarde Zurich garden room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Lugarde's Zurich bespoke starting design; details, options and finishes vary. Approved supplier images pending."
+          }
+        },
+        {
+          "id": "GR-14-27",
+          "atlas_product_id": "recq74tv2QuEkF2Ev",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/8e16f37f0713af78.webp",
+            "alt": "AI concept illustration of Garden Room Arran \u00d8300cm",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Lugarde Select Arran \u00d8300cm summerhouse; finish and options vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-28",
+          "atlas_product_id": "recXbQkN2pdTRsXRA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/710ba4f624f6bede.webp",
+            "alt": "AI concept illustration of Garden Room Helensburgh \u00d8300cm",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of the Lugarde Select Helensburgh \u00d8300cm summerhouse; finish and options vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-29",
+          "atlas_product_id": "rec06ZGcmh6Rii2cA",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/7171b5c90111d37b.webp",
+            "alt": "AI concept illustration of CG Garden Rooms Extra Living Space",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration inspired by CG Joinery's extra living space example; bespoke layout and fit-out vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-30",
+          "atlas_product_id": "recZZEwIkAOAZhAbb",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b03e5c99957bf08d.webp",
+            "alt": "AI concept illustration of CG Garden Rooms Home Office",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration inspired by CG Joinery's home office example; bespoke layout and finish vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-31",
+          "atlas_product_id": "recZ7EVCGzbY3BJWi",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/17f9facea311a2ed.webp",
+            "alt": "AI concept illustration of CG Garden Rooms Home Gym",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration inspired by CG Joinery's home gym example; bespoke design and equipment vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-32",
+          "atlas_product_id": "reckBCrumgiHsZR6R",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bf2e1a82a6ab062c.webp",
+            "alt": "AI concept illustration of CG Garden Rooms Sensory Room",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration inspired by CG Joinery's sensory room example; bespoke layout and features vary. Not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-33",
+          "atlas_product_id": "recdsv9K7rmPYi8UU",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/755b715e52d02477.webp",
+            "alt": "AI concept illustration of Pineca Garden Room MAJA",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room MAJA. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-34",
+          "atlas_product_id": "rec5peu653lMb8Mwr",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/e7bbf0a9b76a6b2a.webp",
+            "alt": "AI concept illustration of Pineca Garden Room MAJA 44 mm \u2014 30 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room MAJA 44 mm \u2014 30 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-35",
+          "atlas_product_id": "recAw3tJ6Tbv2NApd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/00075bf68ce738e8.webp",
+            "alt": "AI concept illustration of Pineca Garden Studio MAJA 66 mm \u2014 30 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Studio MAJA 66 mm \u2014 30 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-36",
+          "atlas_product_id": "recG8ZURqipnYxkPv",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/dc2d4db5fb88f904.webp",
+            "alt": "AI concept illustration of Pineca Garden Room POOLHOUSE 44 mm \u2014 4 \u00d7 3 m, 12 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room POOLHOUSE 44 mm \u2014 4 \u00d7 3 m, 12 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-37",
+          "atlas_product_id": "recM97JxF5ApSVDEN",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b8b885ff11bcdba0.webp",
+            "alt": "AI concept illustration of Pineca Garden Office Shed ESSEX 34 mm \u2014 5 \u00d7 4 m, 20 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Office Shed ESSEX 34 mm \u2014 5 \u00d7 4 m, 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-38",
+          "atlas_product_id": "recuZ2uhqaZ7vTHXn",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/13d56575ead27ae4.webp",
+            "alt": "AI concept illustration of Pineca Garden Room ESSEX 44 mm \u2014 20 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room ESSEX 44 mm \u2014 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-39",
+          "atlas_product_id": "recmBwEjSR1XciA4e",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/3aec40b2642dce20.webp",
+            "alt": "AI concept illustration of Pineca Garden Studio MARTA 44 mm \u2014 5 \u00d7 4 m, 20 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Studio MARTA 44 mm \u2014 5 \u00d7 4 m, 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-40",
+          "atlas_product_id": "recY2qfKsFU8AiRF7",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/9f93b6b6bcbff42d.webp",
+            "alt": "AI concept illustration of Pineca Garden Studio MARTA 66 mm \u2014 5 \u00d7 4 m, 20 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Studio MARTA 66 mm \u2014 5 \u00d7 4 m, 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-41",
+          "atlas_product_id": "recHIPdYOuXrB58Ja",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/fc9afe165e2e15c6.webp",
+            "alt": "AI concept illustration of Pineca Garden Room CLOCKHOUSE 44 mm \u2014 5.5 \u00d7 4 m, 22 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room CLOCKHOUSE 44 mm \u2014 5.5 \u00d7 4 m, 22 m\u00b2. Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-42",
+          "atlas_product_id": "recc9X2WIaSTIDdpM",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/b45e381a4c4aee49.webp",
+            "alt": "AI concept illustration of Pineca Garden Studio ANNA 34 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Studio ANNA 34 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-43",
+          "atlas_product_id": "recvzbW2TrkQJ2Jri",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/28c24b8bbf6485a8.webp",
+            "alt": "AI concept illustration of Pineca Garden Studio ANNA 44 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Studio ANNA 44 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-44",
+          "atlas_product_id": "rec6xZihu22JTKLHa",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/166d11997c3dc376.webp",
+            "alt": "AI concept illustration of Pineca Garden Studio MARINA 44 mm \u2014 48 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Studio MARINA 44 mm \u2014 48 m\u00b2. Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-45",
+          "atlas_product_id": "recJ7l2wnNtqA81Di",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/db19d7042818876a.webp",
+            "alt": "AI concept illustration of Pineca Garden Room Studio MARINA Modern 34 mm Insulated \u2014 48 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room Studio MARINA Modern 34 mm Insulated \u2014 48 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-46",
+          "atlas_product_id": "recqztqIHLNw0oxiC",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/38a3ef1e9813a685.webp",
+            "alt": "AI concept illustration of Pineca Garden Room Studio MARINA Modern 44 mm Insulated \u2014 48 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room Studio MARINA Modern 44 mm Insulated \u2014 48 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-47",
+          "atlas_product_id": "recacexFxPvge0zmd",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/57f3fdaefe1079b3.webp",
+            "alt": "AI concept illustration of Pineca Garden Room TONIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m)",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room TONIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m). Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-48",
+          "atlas_product_id": "recmfx280vF18ZMio",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/49eb5b0a6de6f1c6.webp",
+            "alt": "AI concept illustration of Pineca Garden Room PIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m)",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room PIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m). Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-49",
+          "atlas_product_id": "recMa9xyEmfP70YFw",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/bd605eb618f75091.webp",
+            "alt": "AI concept illustration of Pineca Garden Room EVELIN PLUS Insulated",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Garden Room EVELIN PLUS Insulated. Finishes and options may vary; not a supplier photograph."
+          }
+        },
+        {
+          "id": "GR-14-50",
+          "atlas_product_id": "recEbONDLwU5yM5VO",
+          "collection": "rooms",
+          "img": {
+            "src": "assets/img/2cb200ea7d56b327.webp",
+            "alt": "AI concept illustration of Pineca Granny Annexe PREMIUM 6.5 \u00d7 4.5 m \u2014 30 m\u00b2",
+            "kind": "ai",
+            "credit": null,
+            "creditLink": null,
+            "caption": "AI concept illustration of Granny Annexe PREMIUM 6.5 \u00d7 4.5 m \u2014 30 m\u00b2. Finishes and options may vary; not a supplier photograph."
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,1018 @@
+{
+  "decision": "PN-FDR-2027-01-02-LIVING-GARDEN-ROOMS-14",
+  "approved_by": "Colin MacAulay (founder)",
+  "date": "2027-01-02",
+  "page": "discovery-living-in-the-garden.html",
+  "context": "Fifty private, visually reviewed, original text-only OpenAI ImageGen concepts generated 2 January 2027. Delivered review PDF SHA-256 bdb01d0e4ba34e15c2c96804a8b63d53b66712748559e970152e38a66a577073; frozen candidate manifest SHA-256 a79dded6d88c9796e2a8099d11e68ab48a40086aa42c158662d27e0d23c04503. Original PNGs retained privately, reference_inputs []. Original files carry observed C2PA markers where recorded; no cryptographic validation claimed.",
+  "statement": "At 11:28:43 Dublin on 2027-01-02, Colin MacAulay selected \u201cYes, approve all 50 images\u201d in reply to the question: \u201cApprove publication of the exact 50 illustrations in Garden Rooms Batch 14 (including the labelled Pineca wall-thickness variants, Lugarde bespoke starting designs and exact dealer models, CG Joinery and Outdoor Living examples), through the normal protected release?\u201d.",
+  "held": "Every other card, including previous catalogue holds.",
+  "not_approved": "Any other asset, card, surface, collection, price, listing, reference photo or derivative; no actual supplier installation claims or supplier photo rights.",
+  "placements": [
+    "gallery-tile",
+    "maker-range",
+    "building-detail"
+  ],
+  "rule": "Only its own named Room listing on Living in the Garden, with the recorded visible caption and AI illustration label. Replace when an exact supplier image is cleared.",
+  "items": [
+    {
+      "id": "GR-14-01",
+      "asset": "assets/img/c37308e08065579a.webp",
+      "sha256": "c37308e08065579ab0c0507a00f88214af6a0cbecd3ba944b9a5e2bbf7e85c16",
+      "atlas_product_id": "recBVDyal8VGGVEZM",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "The Nova 21.5m Pavillion Sun Room",
+      "source_file": "exec-cce362d5-bf08-414e-a109-67d878848ef0.png",
+      "original_file": "exec-cce362d5-bf08-414e-a109-67d878848ef0.png",
+      "original_sha256": "4dfdc34fed730a362d29ca8dcc477b344444211f2eb613a6729ee7681d235f89",
+      "visible_caption": "AI concept illustration of the Palmako Nova 21.5 m\u00b2 sun room. Design details vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/the-nova-21-5m-pavillion-sun-room; https://outdoorliving.ie/media/catalog/product/cache/b155207795f684035b68f2cd42bfa52b/p/a/pav-6040-1i-1-comp-51.webp; https://outdoorliving.ie/media/catalog/product/cache/b155207795f684035b68f2cd42bfa52b/p/a/pav-6040-1i-1-comp-53.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact supplier product/edition page and labelled exterior illustrations inspected 2 January 2027. Exact named Palmako Nova Natural Wood SKU PAV-6040-1I-1-COMP, 602cm long \u00d7396cm wide, wall 225cm and total height 290cm, minimal 3cm roof overhang. Pale natural timber pavilion, shallow mono pitch with higher front at the broad glazed facade; white slim framed full height glazing across the front, upper horizontal clerestory panes above, continuous glazing wrapping visible return (about three tall panels) then solid rear-side wall of vertical natural timber, plain rear. Natural timber base/threshold. Product title is 21.5m\u00b2; actual footprint dimensions and title differ, no area inference. Listed out of stock, image does not imply availability. No price, stock or delivery claim."
+      ]
+    },
+    {
+      "id": "GR-14-02",
+      "asset": "assets/img/6b6704d7bc36418c.webp",
+      "sha256": "6b6704d7bc36418cc1aaf76e76f87589ebd2bc54f9ce35330424815648339db7",
+      "atlas_product_id": "rechcExGS29Sm2NkR",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams Tarasola Technic New Edition",
+      "source_file": "exec-e3f717b4-3d0d-4bcd-97be-31f178fda2f3.png",
+      "original_file": "exec-e3f717b4-3d0d-4bcd-97be-31f178fda2f3.png",
+      "original_sha256": "d49b9e7fc5f501e5abbc6a49cc3c5ddb63c7bd00f3b6abbd593a5d012f663f6c",
+      "visible_caption": "AI concept illustration of one possible Tarasola Technic New configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-garden-pergolas-tarasola-technic-new-edition; https://outdoorliving.ie/media/converted/resized/50e969724feeddb0b6441cc110224b98/1006x535/wysiwyg/prismic-migration/cms-page-233/98f8fc8a91be6cb8f379-Z0CTZa8jQArT1NPe_TheTechnicNewEdition-11x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact supplier product/edition page and labelled exterior illustrations inspected 2 January 2027. Tarasola Technic New: squared sturdy anthracite extruded aluminium perimeter frame, modular broad freestanding or attached canopy, closely spaced cream-white rigid aluminium rotating louvers tilted open across roof, open sides. One large wall-mounted two-module terrace canopy with a central connecting beam, four visible upright posts, no blinds or enclosed walls. Supplier page inconsistently mentions integrated zip blinds but its FAQ states one differing feature on Pro; therefore do not show integrated zip blinds on New or claim they are excluded or included. Bespoke size, finish and optional features depend on quotation; original Atlas label retained."
+      ]
+    },
+    {
+      "id": "GR-14-03",
+      "asset": "assets/img/da729b4b9dbc82aa.webp",
+      "sha256": "da729b4b9dbc82aad748fb34b4cbf058db67c47ee2d00b041061bcca338e2cac",
+      "atlas_product_id": "recZdLUX4dDO9WsAw",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams Tarasola Technic Pro Edition",
+      "source_file": "exec-d0b68a16-042a-449d-bfd2-ee4e99679d76.png",
+      "original_file": "exec-d0b68a16-042a-449d-bfd2-ee4e99679d76.png",
+      "original_sha256": "e11f2b0255f3f258a68784cf8d0e47f75330c8a77abea7c55b482ffe8a1dc39f",
+      "visible_caption": "AI concept illustration of one possible Tarasola Technic Pro configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-garden-pergolas-tarasola-technic-pro-edition; https://outdoorliving.ie/media/converted/resized/48314dfb621af49877e5dcef3ff502da/1006x535/wysiwyg/prismic-migration/cms-page-217/2994d9cda380e39c4f69-Z0CMOq8jQArT1NIZ_TheTechnicProEdition-51x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact supplier product/edition page and labelled exterior illustrations inspected 2 January 2027. Tarasola Technic Pro: hefty squared cream-white extruded aluminium frame with two adjoining modular roof bays, cream-white narrow rigid motorized rotating aluminum louvers in both bays, full-height optional sliding clear glass side walls and optional integrated dark translucent roller zip blind lowered on one side, other panels transparent. Robust beams and understated frames, no fixed opaque cabin. Specific Pro gallery shows glass-enclosed pale frame and louvres; optional extra configuration, not standard inclusion. Bespoke size, finish and optional features depend on quotation; original Atlas label retained."
+      ]
+    },
+    {
+      "id": "GR-14-04",
+      "asset": "assets/img/5e3d2d4c6bd8c3a5.webp",
+      "sha256": "5e3d2d4c6bd8c3a568770de431821a344a2d30885e030edd4bd4fd96d9af7d18",
+      "atlas_product_id": "recrwpGXeCPX9VMlX",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams Tarasola The Flat Edition",
+      "source_file": "exec-1ae6797f-3e05-42f8-be84-ec78939f01cf.png",
+      "original_file": "exec-1ae6797f-3e05-42f8-be84-ec78939f01cf.png",
+      "original_sha256": "b58dcf359b0ab8a4519b1f137fc5e9fa3095c7ae484c60da656e0daad3e18c90",
+      "visible_caption": "AI concept illustration of one possible Tarasola Flat configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-garden-pergolas-the-flat-edition; https://outdoorliving.ie/media/converted/resized/0fddffc41c34a30a3cd4fc10ec4f33c2/1006x535/wysiwyg/prismic-migration/cms-page-213/f78ea18505c7913885f9-Z0C4mK8jQArT1OBQ_TheFlatEdition-41x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact supplier product/edition page and labelled exterior illustrations inspected 2 January 2027. Tarasola Flat Edition: simple geometric flat aluminium perimeter, shallow single fabric retractable Opatex canopy in cream-white that gathers into evenly spaced pleats between horizontal bars when partly retracted, no rigid louvres and no second weatherproof upper roof. Medium grey straight frame and four posts for freestanding version, open sides, visible roof fabric ribs and slight side drainage, no glass or extra screen. Bespoke size, finish and optional features depend on quotation; original Atlas label retained."
+      ]
+    },
+    {
+      "id": "GR-14-05",
+      "asset": "assets/img/22702aca1aa5953c.webp",
+      "sha256": "22702aca1aa5953cd0108df9f9cd9aab877b200f167fad2e5aafa1f51540e197",
+      "atlas_product_id": "recieuzZxfA0TP4kF",
+      "collection": "rooms",
+      "organisation": "Outdoor Living (ModPod)",
+      "product": "GardenDreams The Wave Edition",
+      "source_file": "exec-728df00d-5da5-4ac6-8c66-2bdb8e0c22f9.png",
+      "original_file": "exec-728df00d-5da5-4ac6-8c66-2bdb8e0c22f9.png",
+      "original_sha256": "d92aecfe42cd1ab8b306dc932a1a256ad94ba9d775a9524525d7e9956affdf1e",
+      "visible_caption": "AI concept illustration of one possible Tarasola Wave configuration. Size, finish and optional features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://outdoorliving.ie/bespoke-pergolas-wave-edition; https://outdoorliving.ie/media/converted/resized/efd552780da9ee9efddfae66cb334e4c/1006x535/wysiwyg/prismic-migration/cms-page-219/5c65fe5cf667ba335a42-Zz9kKK8jQArT1IcU_wave71x.avif",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact supplier product/edition page and labelled exterior illustrations inspected 2 January 2027. Tarasola Wave: light anthracite aluminium posts and thin open rectangular perimeter with a cream decorative cloth canopy arranged in broad loose waves between slender horizontal supporting members, visibly simple manual cord canopy, no opaque fascia, no rigid louvres, no second roof, no enclosure or optional accessories. Two-post wall-mounted veranda adjoining house, mainly sun shade. Bespoke size, finish and optional features depend on quotation; original Atlas label retained."
+      ]
+    },
+    {
+      "id": "GR-14-06",
+      "asset": "assets/img/168667151883bfb8.webp",
+      "sha256": "168667151883bfb8c6e5645ee9c6a18bf73a633255b6c71e300fcbc9551cad56",
+      "atlas_product_id": "rec7MWC4V4J6v73TT",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Bruges",
+      "source_file": "exec-259aef8d-2859-47ca-9f19-4f4ea5fac358.png",
+      "original_file": "exec-259aef8d-2859-47ca-9f19-4f4ea5fac358.png",
+      "original_sha256": "e1eb4b15c6b96af357f19ec9a10d40e7916a0d46e42c91ebf006bfbfa4d77ba6",
+      "visible_caption": "AI concept illustration of the Bruges bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-bruges; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr248bi3840_pr37_tuinhuis_brugge_imd_qh14uwsvwcanllpk.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Lugarde Bespoke product page, rendered exterior and current details viewed 2 January 2027. PR37 Prima: product details 540\u00d7419cm, canopy depth 119cm, wall 217 / ridge245cm. Metadata title 450\u00d7300 contradicts body; use current product details and visual, no price or dimension claim. White-painted horizontal timber rectangular flat-roof cabin with 1.19m full-width covered front deck, straight thick white fascia, three slender white posts at left middle right with diagonal wooden knee braces, two separately grouped pairs of tall glazed white timber French doors across recessed front wall, glazing upper portion and solid boarded lower quarter, blank left side. Supplier identifies this as a configurable starting design. No claim about delivery to Ireland; existing Atlas URL and data unchanged."
+      ]
+    },
+    {
+      "id": "GR-14-07",
+      "asset": "assets/img/d59596674a9ae067.webp",
+      "sha256": "d59596674a9ae067888d2b60f63b545223f9198fe65312110527e8b22b7a19ba",
+      "atlas_product_id": "reczRlPZ6QEtXGU2I",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Copenhagen",
+      "source_file": "exec-cbd003db-2be1-4ba4-b5d6-3ee4b28bd509.png",
+      "original_file": "exec-cbd003db-2be1-4ba4-b5d6-3ee4b28bd509.png",
+      "original_sha256": "20d408e346f57a16a135d7e8b16c708bf2d33ccc08e2187173d752855de146aa",
+      "visible_caption": "AI concept illustration of the Copenhagen bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-copenhagen; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr282bi3717_copenhagen_tuinhuis_kopenhagen_imd_temmdin4yaitxxzx.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Lugarde Bespoke product page, rendered exterior and current details viewed 2 January 2027. Premium Copenhagen: 532\u00d7350cm, wall242 / ridge250cm; low rectangular flat roof with thin horizontal natural pale wood fascia. Entire front glazed in two broad openings split by central thick pale timber column, tall grey slim-framed glass sliding panels about 3 per bay, pale timber corner posts, natural vertical timber back and side cladding. Show whole front subtly at three quarters; no veranda, no overhang. Supplier identifies this as a configurable starting design. No claim about delivery to Ireland; existing Atlas URL and data unchanged."
+      ]
+    },
+    {
+      "id": "GR-14-08",
+      "asset": "assets/img/719b83f2363a01ad.webp",
+      "sha256": "719b83f2363a01ad6b0ec609edbe3c2da94fb05b4a80353207e5e2eeebf1b53b",
+      "atlas_product_id": "recFyJvpQrlawL682",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Gda\u0144sk",
+      "source_file": "exec-fa51815e-a2a8-47ec-bf57-21658bbfc2c8.png",
+      "original_file": "exec-fa51815e-a2a8-47ec-bf57-21658bbfc2c8.png",
+      "original_sha256": "d0757587652a98ff1d242a875ef314dc1493dda0ff77d13359b2ad2515410a2e",
+      "visible_caption": "AI concept illustration of the Gda\u0144sk bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-gdansk; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr254bi3847_pr46_tuinhuis_gdansk_imd_hl2sfbtkk8s1ukjn.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Lugarde Bespoke product page, rendered exterior and current details viewed 2 January 2027. PR46 Prima 599.8\u00d7359.8 cm current product details, canopy width419.8cm and depth359.8cm, wall232 / ridge258cm. SEO title 500\u00d7300 conflicts. Dark charcoal horizontal-stained timber flat-roof sheltered seating design, narrow enclosed ~1.8m shed to left with solid horizontal-board single entry door, wide open ~4.2m three-sided roofed seating canopy on right. Rear wall and right return horizontal dark timber, two small narrow high rectangular rear windows plus one right return high window, front supported by three posts with diagonal knee braces, slim wide fascia and slight step in roof at shed junction. Supplier identifies this as a configurable starting design. No claim about delivery to Ireland; existing Atlas URL and data unchanged."
+      ]
+    },
+    {
+      "id": "GR-14-09",
+      "asset": "assets/img/ee1c33d3680d6628.webp",
+      "sha256": "ee1c33d3680d6628dc35d0e7ead6d6923850575de1ae85d09ba61074761a9b90",
+      "atlas_product_id": "rec9I4XauqjWlZ7Uf",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Ghent",
+      "source_file": "exec-8eeb7d48-a3aa-4a50-a320-f7e8bf174c6b.png",
+      "original_file": "exec-8eeb7d48-a3aa-4a50-a320-f7e8bf174c6b.png",
+      "original_sha256": "e09991d48492ec934677242244c47e4b225ba798ec63adbbbe7338bc421022b1",
+      "visible_caption": "AI concept illustration of the Ghent bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-ghent; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr250bi3824_pr4_tuinhuis_gent_imd_og3anvicvpvn11le.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Lugarde Bespoke product page, rendered exterior and current details viewed 2 January 2027. PR4 Prima current overall width359.8cm depth178cm, canopy width118 depth178, wall217/ridge245. SEO title 250\u00d7250 contradicts body. Compact flat-roof light grey horizontal timber shed, dark slate broad low fascia over entire width, enclosed left 2.4m and open narrow 1.18m covered side nook to right under same continuous roof, one square light grey front post with narrow knee brace at far right, single pale timber door with tall rectangular upper clear glass and solid boarded lower half centrally set in enclosed front; blank left wall; open side canopy. Supplier identifies this as a configurable starting design. No claim about delivery to Ireland; existing Atlas URL and data unchanged."
+      ]
+    },
+    {
+      "id": "GR-14-10",
+      "asset": "assets/img/6329738e5dce213f.webp",
+      "sha256": "6329738e5dce213f31470247bb32ba551e59ee8baa73fde580f6f6d23367a552",
+      "atlas_product_id": "rec3N3KVuxnX6VYS1",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Helsinki",
+      "source_file": "exec-6ffa78fc-9089-4851-aeff-4256f5499d47.png",
+      "original_file": "exec-6ffa78fc-9089-4851-aeff-4256f5499d47.png",
+      "original_sha256": "3340e7880c4267dcb9dee3fd59d4ee9b1235aa7c0e06c4c3db79d932e0327a24",
+      "visible_caption": "AI concept illustration of the Helsinki bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-helsinki; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr238bi3812_pr42_tuinhuis_helsinki_imd_pesjrvljyjm3advo.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Lugarde Bespoke product page, rendered exterior and current details viewed 2 January 2027. PR42 Prima 960\u00d7540cm, wall217/ridge245. Very wide charcoal/grey horizontally clad modern garden lounge with flat dark fascia; two adjoining enclosed room bays left and center each with a wide folding glazed door group partly folded outward, pale natural timber inside. Right open-front covered lounge pavilion with a slightly forward-projecting larger roof canopy, pale timber roof soffit and substantial natural wood front post with diagonal brace and dark lower trim, dark timber back and side walls. Front roof steps forward on right, entire low horizontal building, no hot tub, grill or furnishings claimed. Supplier identifies this as a configurable starting design. No claim about delivery to Ireland; existing Atlas URL and data unchanged."
+      ]
+    },
+    {
+      "id": "GR-14-11",
+      "asset": "assets/img/e70e96100157af6e.webp",
+      "sha256": "e70e96100157af6e8a03fcd8f4a3db2a7f99f08835473ffa8eb2be2b044b1b71",
+      "atlas_product_id": "recTZtBkNzRmQ4zpl",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Lisbon",
+      "source_file": "exec-9a23be5d-8d71-46b4-95cb-76e0b61be316.png",
+      "original_file": "exec-9a23be5d-8d71-46b4-95cb-76e0b61be316.png",
+      "original_sha256": "48b22a2818fee0d6d1b5327d73ecca727adca99da88ffd76771e379049b0a5e4",
+      "visible_caption": "AI concept illustration of the Lisbon bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-lisbon; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr262bi3892_ps17_tuinhuis_lissabon_imd_zpjvorvwcgbzo9fw.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Lugarde Bespoke product page, rendered exterior and current details viewed 2 January 2027. PS17 Pro product details 822\u00d7350cm, wall221/ridge249. Flat-roof wide slate-grey horizontal timber structure; left enclosed third has two separate tall narrow white framed windows in front, sliding glass wall covering the right two-thirds of frontage, full-height glass also on the visible right side with grey structural corner posts and diagonal knee braces at upper corners; dark broad low roof fascia, natural wood soffit and pale honey wood inside rear. One low flat roof, no decking or extras. Supplier identifies this as a configurable starting design. No claim about delivery to Ireland; existing Atlas URL and data unchanged."
+      ]
+    },
+    {
+      "id": "GR-14-12",
+      "asset": "assets/img/31071689f62add06.webp",
+      "sha256": "31071689f62add06fdc0407762b18b5c8f480655bff1ff691f80a4cd9eaf1a43",
+      "atlas_product_id": "recrcB8pgFufpvizK",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Marseille",
+      "source_file": "exec-cf26eb13-a9f0-4cb5-80bc-57abb6a441b5.png",
+      "original_file": "exec-cf26eb13-a9f0-4cb5-80bc-57abb6a441b5.png",
+      "original_sha256": "e1f1e79ded4c718a9b0e6672ff575fb8ae74ce7ae349839a2f672540cabcbd75",
+      "visible_caption": "AI concept illustration of the Marseille bespoke starting design. Dimensions, finish and configuration may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-marseille; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr252bi3843_pr40_tuinhuis_marseille_imd_irqcx5xn595bfoad.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named Lugarde Bespoke product page, rendered exterior and current details viewed 2 January 2027. PR40 Prima current details 721.6\u00d7601.6cm, wall232/ridge260; SEO title 800\u00d7400 disagrees. Natural timber L-shaped corner indoor/outdoor room with low flat roof following L-shaped footprint, wide open roofed side veranda left and right flanking central enclosed cabin corner; each canopy has natural horizontal boarded solid rear and side screen and square wood post with diagonal knee brace supporting deep flat fascia. Central cabin has narrow single glazed timber door on corner-facing plane, one small pair of upright windows on each front return, matching pale natural timber. Show full L layout with paved sheltered patios and no furnishings. Supplier identifies this as a configurable starting design. No claim about delivery to Ireland; existing Atlas URL and data unchanged."
+      ]
+    },
+    {
+      "id": "GR-14-13",
+      "asset": "assets/img/c29174948fb90901.webp",
+      "sha256": "c29174948fb909011f0cdd010d90123e653fa7db0d82b653134e7f0d80baea77",
+      "atlas_product_id": "recDQUSsaXJZirHjf",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Athens",
+      "source_file": "exec-2dea3e33-5c05-4e1d-b80d-0dc6e0bbbeee.png",
+      "original_file": "exec-2dea3e33-5c05-4e1d-b80d-0dc6e0bbbeee.png",
+      "original_sha256": "70740bc60aa581063229248c71b7aaa4d493527ff0abf1b4732158e7b3b627dd",
+      "visible_caption": "AI concept illustration of Lugarde's Athens bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-athens; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr240bi3868_ps90_tuinhuis_athene_imd_hxh4ydlmulzdczpy.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PS90, 1094\u00d7300 cm, 324.1cm ridge. very long dark charcoal horizontal timber garden building with low grey gabled roof running whole 10.94m length, exposed golden timber rafters and posts with knee braces; open roofed patio left about 60% of building with dark solid rear wall, one high horizontal clerestory window and optional glass end wall; enclosed right portion with one small golden framed six-pane window and single solid golden timber door; no front glazing on enclosed side. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-14",
+      "asset": "assets/img/0cbc55883832ff47.webp",
+      "sha256": "0cbc55883832ff47d743c1844eee1dfa0b62e728aaa8c319b93b8a82a5cb1f32",
+      "atlas_product_id": "recTtCCDTDeldC46y",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Krakow",
+      "source_file": "exec-391e7718-78be-48cf-95a5-d080eb92c52a.png",
+      "original_file": "exec-391e7718-78be-48cf-95a5-d080eb92c52a.png",
+      "original_sha256": "dcd80325901b168944706f714f77d7dab047ed756fc3e1a22ccbc9359ae9cc96",
+      "visible_caption": "AI concept illustration of Lugarde's Krakow bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-krakow; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr256bi3851_pr52_tuinhuis_krakau_imd_cxznljmvnhn2zyyu.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PR52, current 659.8\u00d7299.8cm (older title 600\u00d7300), 245cm height. dark blue charcoal horizontal tongue and groove rectangular low flat roof, wide dark fascia; enclosed left three quarters with four golden natural wood framed tall glazing panes with short solid timber panels at foot, remainder on right narrow open canopy with one dark post and natural timber lining/storage door at back; left front three-quarter perspective. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-15",
+      "asset": "assets/img/9456dc1145b6f0cd.webp",
+      "sha256": "9456dc1145b6f0cd482a14901c3cdc95de393435b13d89f0f1e708c611a13a06",
+      "atlas_product_id": "reckbjGkcLFsjui17",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Li\u00e8ge",
+      "source_file": "exec-dbb4b490-149e-41df-9008-ef1d2f5d4fce.png",
+      "original_file": "exec-dbb4b490-149e-41df-9008-ef1d2f5d4fce.png",
+      "original_sha256": "2943f38c19b6c0b375c954ecc130b556df41bb97f9174ae8ca8007d7298a7e3b",
+      "visible_caption": "AI concept illustration of Lugarde's Li\u00e8ge bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-liege; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr230bi3816_p562_tuinhuis_luik_imd_fihicc1jimq5je6a.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: P562, 300\u00d7300cm, 244cm height. compact charcoal horizontal timber square corner summerhouse with shallow clipped diagonal front corner; white framed pair of narrow vertically glazed doors on chamfer facing camera, solid white bottom panel, one narrow white framed tall slim window to either side facing on separate two clad sides; flat broad charcoal fascia with silver edge; no extra doors or wrap glazing. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-16",
+      "asset": "assets/img/8b2376c673cc42ca.webp",
+      "sha256": "8b2376c673cc42ca34f171d74e8a6c8acd9657edac8719e90afc0ece80af4eed",
+      "atlas_product_id": "reczizQyovkJktppg",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Lyon",
+      "source_file": "exec-3fdaab91-f5ee-4a33-ab73-57b3195de2d3.png",
+      "original_file": "exec-3fdaab91-f5ee-4a33-ab73-57b3195de2d3.png",
+      "original_sha256": "14dc7cb9da05e0acc54cb8962adb05d7068b948c57e1d499a475a6957516f90c",
+      "visible_caption": "AI concept illustration of Lugarde's Lyon bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-lyon; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr236bi3828_pr21_tuinhuis_lyon_imd_up28ofuxgsfuje2r.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PR21, current 539.8\u00d7299.8cm (older title 400\u00d7400), 258cm height. pale cool grey horizontal timber rectangle with wide flat roof and shallow light silver grey overhanging fascia, front has enormous three-panel clear frameless glass sliding wall covering around 70% of facade and solid grey edges, side high horizontal small slit window, honey wood interior, no extra framed entry. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-17",
+      "asset": "assets/img/20c554e37a55408d.webp",
+      "sha256": "20c554e37a55408d70ab547779b70a082e8c75ada12d13468465a5702833a1e1",
+      "atlas_product_id": "recWZxT5YoWkHo8Z2",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Milan",
+      "source_file": "exec-8e6c31d8-b830-4187-bfb1-7db798d9aaf5.png",
+      "original_file": "exec-8e6c31d8-b830-4187-bfb1-7db798d9aaf5.png",
+      "original_sha256": "8fc115285da0d732949253ea5d83d0c11902cb9706272c994177f12b06330080",
+      "visible_caption": "AI concept illustration of Lugarde's Milan bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-milan; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr278bi3725_milan_tuinhuis_milaan_imd_polizm9ca0ugbhhi.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: Premium Milan, 434\u00d7350cm, 250cm height. natural light warm timber flat roof and vertical timber cladding. Square-edged flat fascia, open left three quarters as outdoor sitting area, left side has horizontal timber privacy slats, rear solid vertical timber wall, exposed overhead joists, right quarter fully solid floor-to-roof vertical timber facade. No glazing as illustrated; optional glass walls not shown. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-18",
+      "asset": "assets/img/f4386dbec9fae803.webp",
+      "sha256": "f4386dbec9fae8030f4d8553a3a6865ef195503ddfb03a9dcce64ce652c3c524",
+      "atlas_product_id": "recXNj9G5xWP7bTKV",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Munich",
+      "source_file": "exec-4959e2b3-b8c7-4262-8018-1e281e9e8eab.png",
+      "original_file": "exec-4959e2b3-b8c7-4262-8018-1e281e9e8eab.png",
+      "original_sha256": "a5f809a99ad827979b917c574815774ebb13ec0285f1ae6691400485b56cb5a5",
+      "visible_caption": "AI concept illustration of Lugarde's Munich bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-munich; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr260bi3894_ps16_tuinhuis_munchen_imd_wgxpqv3sa8uhejx9.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PS16, 622\u00d7336cm, 359cm ridge. dark grey shingle catslide roof with ridge along frontage, white timber cross-braced posts and white fascia, left enclosed timber horizontally clad room with little white-framed four-pane window at left end and single white glazed entry recessed behind post; right half open deck and lounge under roof, natural timber rear lining, dark charcoal triangular gable at right; no railings. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-19",
+      "asset": "assets/img/817e5b2f44d14cb1.webp",
+      "sha256": "817e5b2f44d14cb1c767f2fb09fed330606585b8b1c3cb7b4d13b657f7957911",
+      "atlas_product_id": "recWSp6lPbZejPLyy",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Nottingham",
+      "source_file": "exec-6fdf9d48-1776-44c1-adc7-b92190becec9.png",
+      "original_file": "exec-6fdf9d48-1776-44c1-adc7-b92190becec9.png",
+      "original_sha256": "3529adbe001de6764e98e768074174f5853cee46f3a56bf35fe55bf8f60197f1",
+      "visible_caption": "AI concept illustration of Lugarde's Nottingham bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-nottingham; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr264bi3818_ps3_tuinhuis_nottingham_imd_amerapgdc0r8e9so.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PS3, 572\u00d7336cm, 249cm height. low contemporary flat roof with broad clean WHITE fascia and white square posts, prominent full-height frameless glass panels across most front and wrap right-side corner, solid charcoal horizontal siding at extreme left and far right, enclosed white single internal rear door visible through glass, timber lining. Front right three-quarter view. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-20",
+      "asset": "assets/img/613638be77d8738a.webp",
+      "sha256": "613638be77d8738a9bbbfe61d5252be2a6ff19aecf2128b95b3d3ad846c90333",
+      "atlas_product_id": "recVEOJnbDshl4Wh4",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Oslo",
+      "source_file": "exec-9d87acc3-d36c-44eb-a297-9ccb8adc34a7.png",
+      "original_file": "exec-9d87acc3-d36c-44eb-a297-9ccb8adc34a7.png",
+      "original_sha256": "4e5d9435c96bfe9bdde9d019afac87581c098476362dd9f6e0cc90bd8caf706e",
+      "visible_caption": "AI concept illustration of Lugarde's Oslo bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-oslo; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr276bi3732_oslo_tuinhuis_oslo_imd_e09nt4b766skx0ww.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: Premium Oslo, 308\u00d7308cm, 250cm height. small square contemporary pale natural timber room, narrow closely spaced vertical fluted/rhombus timber cladding, large light wood-framed two-pane glazed sliding door almost fills symmetrical front, thick white flat fascia, slim timber edges and no visible extra side window. Slightly off-center front view. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-21",
+      "asset": "assets/img/b0caa4aaeb22ef71.webp",
+      "sha256": "b0caa4aaeb22ef71f1a5e9beb9e7d28ba30c192f430e5782f8cc70ce665a9be9",
+      "atlas_product_id": "recH2Hb0tWlLEEbWY",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Prague",
+      "source_file": "exec-7c6447c3-2e16-45a7-88e5-f46cdb9ecf95.png",
+      "original_file": "exec-7c6447c3-2e16-45a7-88e5-f46cdb9ecf95.png",
+      "original_sha256": "88a10b8a44108d4d3aa4b987c22dd8644968758c1af15cf376aefff610b5f20d",
+      "visible_caption": "AI concept illustration of Lugarde's Prague bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-prague; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr234bi3857_pr19_tuinhuis_praag_imd_ddspptuwoht95ybe.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PR19, current 480\u00d7300cm (older title 400\u00d7300); roof listed pyramid, visually hipped long ridge. traditional muted sage-grey horizontal timber summerhouse, symmetrical white glazed double doors center, each with white grid 2 columns by 3 rows and solid bottom panels, matching two-leaf multi-pane white windows left and right, dark slate broad shallow hipped roof with two subtle finials, no veranda. Front view. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-22",
+      "asset": "assets/img/0d26bc9440a70241.webp",
+      "sha256": "0d26bc9440a7024195d2e9bf3b5951bb4929c1bc29c483ea72871d983b650793",
+      "atlas_product_id": "recGYNATTQs9GbNkl",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Stockholm",
+      "source_file": "exec-8afb9387-4472-4517-b8d6-6b88879f5c2b.png",
+      "original_file": "exec-8afb9387-4472-4517-b8d6-6b88879f5c2b.png",
+      "original_sha256": "48c8b4ac2ac971c49d1332b544d553e0a8a38e9a29a3213595e90ff5e640e437",
+      "visible_caption": "AI concept illustration of Lugarde's Stockholm bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-stockholm; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr258bi3854_pr55_tuinhuis_stockholm_imd_0yea1aynsy9jtel5.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PR55, current 600\u00d7420cm (older title 550\u00d7350), canopy 300\u00d7420cm, 256cm overall height. L-shaped dark charcoal horizontal timber garden room, recessed left room with white-framed two tall glazed doors with solid white lower panels, projecting right full-height frameless glazed veranda front and left return, broad white flat fascia continuous over staggered roof outline, silver narrow corner posts. No pergola or gable. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-23",
+      "asset": "assets/img/7f6a0013c5dfdd12.webp",
+      "sha256": "7f6a0013c5dfdd124b80ee1c4d5285ff7a7e611cf3766de4a2b4d70a1c94fe73",
+      "atlas_product_id": "rec5ffitnJKaKLZsZ",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Verona",
+      "source_file": "exec-1f60255c-ceed-4660-8c62-8d3360098865.png",
+      "original_file": "exec-1f60255c-ceed-4660-8c62-8d3360098865.png",
+      "original_sha256": "bf1cfac42e7e95b9b2888948ecde15e110d81199ba46d81f993097e761b8317c",
+      "visible_caption": "AI concept illustration of Lugarde's Verona bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-verona; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr242bi3524_ps9_lugarde_maatwerk_tuinhuis_verona_imd_o8ruuu5isk1qqtrf.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PS9, 622\u00d7336cm, canopy 422\u00d7336cm, 359cm ridge. long asymmetric pitched catslide roof grey shingles, white broad roof trim, charcoal horizontal timber enclosed left third with solid white double timber doors, open right two thirds covered wood deck with white square knee-braced posts, black X pattern waist-high railings along right half deck and right end, open entrance toward left of veranda, black rear cladding; no glazing. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-24",
+      "asset": "assets/img/fd6af970635d3f77.webp",
+      "sha256": "fd6af970635d3f77f2bad0f7a6e4c82a1d3cdf9932fbce814062d46a68d654d3",
+      "atlas_product_id": "rec9WBVilPouugzCG",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Vienna",
+      "source_file": "exec-56a3a1fb-3226-4f7e-92b6-2452f69a70fe.png",
+      "original_file": "exec-56a3a1fb-3226-4f7e-92b6-2452f69a70fe.png",
+      "original_sha256": "4b917417c681775a48c435cf95e9e957f45318c30111530fbb7052ce514481d6",
+      "visible_caption": "AI concept illustration of Lugarde's Vienna bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/en/product-range/garden-rooms/garden-room-vienna; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr280bi3709_vienna_tuinhuis_wenen_imd_d7e4oaez9fesnawg.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: Premium Vienna, 728\u00d7336cm, canopy 448\u00d7308cm, 250cm height. very broad natural pale timber vertical-clad low flat roof pavilion, enclosed left third with one double narrow vertical glazed casement window and solid cladding; open right two thirds veranda with solid natural timber rear wall and rightmost timber square post; finely overhanging thin straight roof edge with exposed rafter ends, simple seating inside only. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-25",
+      "asset": "assets/img/93220eb8fd75ecc3.webp",
+      "sha256": "93220eb8fd75ecc36f7baf32d857b883e9f24c2ec59d9d58e5a8e87967056643",
+      "atlas_product_id": "recM8E9hO1O5rMh2v",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room York",
+      "source_file": "exec-ec5ae3b4-9b9e-4a40-a3d9-d0a20885de38.png",
+      "original_file": "exec-ec5ae3b4-9b9e-4a40-a3d9-d0a20885de38.png",
+      "original_sha256": "956e82766e67684d5b78b0fda9154a61c99aff91f7e466643b67fb8e8c2516bb",
+      "visible_caption": "AI concept illustration of Lugarde's York bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-york; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr268bi3772_ps84_tuinhuis_york_imd_rtw1rqgfhtogk6n5.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PS84, 300\u00d7300cm, 249cm height. small square dark graphite stained horizontal timber flat roof garden box, broad dark fascia; two separate tall narrow nearly floor-to-ceiling rectangular windows in front with solid center post; one separate single narrow glazed timber entry in left side wall; no front door or front sliding wall, warm natural inner lining. Front-left angle. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-26",
+      "asset": "assets/img/e46d04ffe7e3811e.webp",
+      "sha256": "e46d04ffe7e3811ea5d2c9d0c470d2c7d7418eb3954976d86933189f618a0d0e",
+      "atlas_product_id": "recQjDysuvebThsgy",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Zurich",
+      "source_file": "exec-2a00e252-f27d-4188-b89f-5c5248a91c31.png",
+      "original_file": "exec-2a00e252-f27d-4188-b89f-5c5248a91c31.png",
+      "original_sha256": "64b94402aa25b2993521edafde0bb1a1ab9bf42d7d1528683f265ec8d37f2a14",
+      "visible_caption": "AI concept illustration of Lugarde's Zurich bespoke starting design; details, options and finishes vary. Approved supplier images pending.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://lugarde.com/uk/product-range/garden-rooms/garden-room-zurich; https://magento.prod.lugarde.proudnext.io/media/catalog/product/cache/8e98e1ea642f595ec67dfe74a4c21871/p/r/pr246bi3837_pr32_tuinhuis_zurich_imd_qe1gzmmhbte0k98w.png",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact manufacturer page, current body technical specification and named rendered starting design visually inspected on 2 Jan 2027: PR32, current 599.8\u00d7359.8 cm (older title 500\u00d7400), 245cm height. light sage-grey horizontal tongue and groove timber staggered plan, white two-leaf glazed double door with solid white bottom panel in recessed left room, right projecting wider room has huge frameless glass sliding wall, honey wood lining and small high window inside; flat white fascia follows staggered footprint, paving, no decking platform stairs. Existing listing unchanged; delivery to Ireland not confirmed."
+      ]
+    },
+    {
+      "id": "GR-14-27",
+      "asset": "assets/img/8e16f37f0713af78.webp",
+      "sha256": "8e16f37f0713af789b90404f938c40b4c1bb650bc4c03dd5b0a6fa20d7c40b38",
+      "atlas_product_id": "recq74tv2QuEkF2Ev",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Arran \u00d8300cm",
+      "source_file": "exec-310f6f9d-5b0f-4b41-8cdb-124bb7509422.png",
+      "original_file": "exec-310f6f9d-5b0f-4b41-8cdb-124bb7509422.png",
+      "original_sha256": "c6fbaa975593f6110e70c18152e2cdc6d6127f07f1ddbe29585027f568653087",
+      "visible_caption": "AI concept illustration of the Lugarde Select Arran \u00d8300cm summerhouse; finish and options vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://bedfordshiregardenbuildings.com/product/lugarde-select-prima-summerhouse-arran-o300cm-untreated/; https://bedfordshiregardenbuildings.com/wp-content/uploads/2026/02/21_SPO28300W2201_Transparent_02-600x338.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Dealer exact SKU SPO28300W22C01, \u00d8300cm octagonal, 28mm spruce, wall 215cm ridge 306cm; double door WP22 1000\u00d71935, two casements 1000\u00d71140. Render exact model visible. Compact eight-sided natural unfinished pale spruce horizontal log summerhouse, charcoal octagonal pyramid roof with broad slim overhang, front one adjacent two-leaf glazed French door with each leaf 2 columns and four rows of small panes, solid short wood panels below; neighbouring angled face on each side has matching TWO-leaf casement divided into small rectangular panes, lower window sill above door bottom; remaining facets solid natural horizontal timber. Photograph from garden at front right three-quarter. No extra porch or deck. Verified 2 January 2027; no price, availability or inclusion change."
+      ]
+    },
+    {
+      "id": "GR-14-28",
+      "asset": "assets/img/710ba4f624f6bede.webp",
+      "sha256": "710ba4f624f6bede6c280ff2a314ac39d82b21d3080dc72a13d485a625f1fcc2",
+      "atlas_product_id": "recXbQkN2pdTRsXRA",
+      "collection": "rooms",
+      "organisation": "Lugarde",
+      "product": "Garden Room Helensburgh \u00d8300cm",
+      "source_file": "exec-4b62ae80-9ade-4381-93f9-41bd60338bdf.png",
+      "original_file": "exec-4b62ae80-9ade-4381-93f9-41bd60338bdf.png",
+      "original_sha256": "b631e898653676d215fed40933b30aa72d39633e20715c5aa1d5c9dc07789ecc",
+      "visible_caption": "AI concept illustration of the Lugarde Select Helensburgh \u00d8300cm summerhouse; finish and options vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://bedfordshiregardenbuildings.com/product/lugarde-select-prima-summerhouse-helensburgh-o300cm-untreated/; https://bedfordshiregardenbuildings.com/wp-content/uploads/2026/02/20_SPO28300W2601_Transparent_02-600x338.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Dealer exact SKU SPO28300W26N01, \u00d8300cm octagonal, 28mm spruce, wall 215cm ridge 306cm; double door WP26 1000\u00d71935, two casements 1000\u00d71530. Render exact model visible. Compact eight-sided natural unfinished pale spruce horizontal log summerhouse, charcoal octagonal pyramid roof with modest overhang, front ONE adjacent pair of French doors with one long narrow unbarred clear glass pane in EACH door leaf, short solid board below; neighbouring angled faces have paired tall unbarred clear glass casements, two narrow tall panes, no glazing grids whatsoever. Other facets solid natural horizontal log boards. Three-quarter front angle with all front glass visible, no veranda. Verified 2 January 2027; no price, availability or inclusion change."
+      ]
+    },
+    {
+      "id": "GR-14-29",
+      "asset": "assets/img/7171b5c90111d37b.webp",
+      "sha256": "7171b5c90111d37b68ebeeeb14bdb83250495858c2e54b73bfde85116442d3e3",
+      "atlas_product_id": "rec06ZGcmh6Rii2cA",
+      "collection": "rooms",
+      "organisation": "CG Garden Rooms (CG Joinery)",
+      "product": "CG Garden Rooms Extra Living Space",
+      "source_file": "exec-3377aa23-59f4-4ac9-8912-1390d2024df0.png",
+      "original_file": "exec-3377aa23-59f4-4ac9-8912-1390d2024df0.png",
+      "original_sha256": "9fa35fe9198b45b90cf980ebb3e44cc1d567342311008b1bf79bb99e4cf5eaf0",
+      "visible_caption": "AI concept illustration inspired by CG Joinery's extra living space example; bespoke layout and fit-out vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://cggardenrooms.com/; https://cggardenrooms.com/wp-content/uploads/2026/03/extralivingspace-768x1024-2-1.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier homepage card explicitly named Extra Living space; visible bespoke example exterior has low flat dark fascia and overhanging canopy with recessed downlights, anthracite vertically fluted cladding, large central adjacent black-framed glazed double doors flanked by taller fixed narrow lights, lounge chair and indoor greenery visible. No fixed width/depth or specification proved. Illustrate this possible bespoke mood, not exact project: full frontal garden photo of that charcoal fluted rectangular building, prominent central glass with adjacent fixed panes, modest roof overhang. Verified 2 January 2027; no price, availability or inclusion change."
+      ]
+    },
+    {
+      "id": "GR-14-30",
+      "asset": "assets/img/b03e5c99957bf08d.webp",
+      "sha256": "b03e5c99957bf08d5924c07b0058a44c78fbcfe93d93b27372f98f0344db0031",
+      "atlas_product_id": "recZZEwIkAOAZhAbb",
+      "collection": "rooms",
+      "organisation": "CG Garden Rooms (CG Joinery)",
+      "product": "CG Garden Rooms Home Office",
+      "source_file": "exec-15b10246-9f67-440a-85e4-3f991e73f06f.png",
+      "original_file": "exec-15b10246-9f67-440a-85e4-3f991e73f06f.png",
+      "original_sha256": "9d10e9a0d4084339d5c71d6bd39fd485ca17a581880541ddb2c7f3208a874135",
+      "visible_caption": "AI concept illustration inspired by CG Joinery's home office example; bespoke layout and finish vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://cggardenrooms.com/; https://cggardenrooms.com/wp-content/uploads/2026/02/home-office.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier homepage card named Home Office and actual named example front elevation: low rectangular flat roof and dark blue charcoal fascia extends modestly, recessed downlights, vertical dark blue charcoal fluted cladding, front far left single tall SOLID dark panel entry door, small wall light nearby; to right EXACT three full height window units: narrow left, wide center, narrow right, dark frames, narrow horizontal top transom to both narrower outer windows. Office interior glimpses. No precise dimensions confirmed. No additional doors or openings. Verified 2 January 2027; no price, availability or inclusion change."
+      ]
+    },
+    {
+      "id": "GR-14-31",
+      "asset": "assets/img/17f9facea311a2ed.webp",
+      "sha256": "17f9facea311a2edce1e8017ffd084e722db9f423d928442c03b9370447eebf7",
+      "atlas_product_id": "recZ7EVCGzbY3BJWi",
+      "collection": "rooms",
+      "organisation": "CG Garden Rooms (CG Joinery)",
+      "product": "CG Garden Rooms Home Gym",
+      "source_file": "exec-fded5527-eb71-4f13-8640-d6997bdfb85e.png",
+      "original_file": "exec-fded5527-eb71-4f13-8640-d6997bdfb85e.png",
+      "original_sha256": "e04cab323aadd37c413129f50def4b73b100b3b64fb440b4bbba57f7d0691889",
+      "visible_caption": "AI concept illustration inspired by CG Joinery's home gym example; bespoke design and equipment vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://cggardenrooms.com/home-gym/; https://cggardenrooms.com/wp-content/uploads/2026/02/gym4-300x300.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier Home Gym purpose page's exterior/inside gallery shows black vertically fluted garden gym rectangular flat roof with broad black fascia and warm recessed spotlights, dominant three-panel black framed glazed folding front door, largely enclosed front surround, visible workout bench and compact power rack, geometric white ceiling lighting and blue accent lights. No equipment included, dimensions or configuration claimed. Depict full building from garden, closed glazed front, modest simple side wall; dusk natural light but building clearly visible. Verified 2 January 2027; no price, availability or inclusion change."
+      ]
+    },
+    {
+      "id": "GR-14-32",
+      "asset": "assets/img/bf2e1a82a6ab062c.webp",
+      "sha256": "bf2e1a82a6ab062c07e1588a7c7664537fb4a97a3f58aee2c3f0eb195b273314",
+      "atlas_product_id": "reckBCrumgiHsZR6R",
+      "collection": "rooms",
+      "organisation": "CG Garden Rooms (CG Joinery)",
+      "product": "CG Garden Rooms Sensory Room",
+      "source_file": "exec-3b98eb13-ef75-424e-a42d-9bdd87828b33.png",
+      "original_file": "exec-3b98eb13-ef75-424e-a42d-9bdd87828b33.png",
+      "original_sha256": "e6b6d47393ec6c6d76507d5664372187daf0e69ceda14427d647a258298bb675",
+      "visible_caption": "AI concept illustration inspired by CG Joinery's sensory room example; bespoke layout and features vary. Not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://cggardenrooms.com/; https://cggardenrooms.com/wp-content/uploads/2026/01/CG-Joinery-Garden-Room-6-2-1536x1025.webp",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Supplier homepage card named Sensory Room shows a dark grey horizontally clad flat roof rectangular garden building with tall black-framed two-leaf glass doors on left, one small dark wall lamp on solid right cladding, extended roof on right covering sheltered recessed seating area, exposed stone rear wall in alcove. No fixed sensory equipment or interior fit-out confirmed; this is a possible purpose-specific exterior based on supplier card, not claim of actual sensory installation. Illustrate the building from a realistic angle with roofed open alcove right and glazed doors left. Verified 2 January 2027; no price, availability or inclusion change."
+      ]
+    },
+    {
+      "id": "GR-14-33",
+      "asset": "assets/img/755b715e52d02477.webp",
+      "sha256": "755b715e52d024772e7c9b6a73bae87d6cec436d91d2eacd5325e38b5d01440c",
+      "atlas_product_id": "recdsv9K7rmPYi8UU",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room MAJA",
+      "source_file": "exec-0ccdcf4c-7c6b-4c3a-ba99-0285bcc1d34d.png",
+      "original_file": "exec-0ccdcf4c-7c6b-4c3a-ba99-0285bcc1d34d.png",
+      "original_sha256": "c1e66deff17aadc26a56b9b34e310a7720ece85c49a23b9a698b54a340b456bd",
+      "visible_caption": "AI concept illustration of Garden Room MAJA. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-maja-34-mm-7-5x4-m-25x13-30-m2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/b/9/d/9/b9d9ac7e0a2a72dade020ebf50959a62af3e3397_AV353_maja_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: MAJA 34mm, exact 750\u00d7400cm, 216cm eaves/270cm ridge, 3 paired 161\u00d7192 doors, one 85\u00d7192 door, 2 tall narrow windows. Same family render used by 44/66mm; wall-thickness not visually differentiable. Long pale untreated horizontal spruce interlocking-log cabin with exposed notched corner ends, gently sloping pent roof high front and lower back, long overhang. Two separately arranged zones across front: wide left cluster with a narrow full-height window beside a pair of tall fully glazed timber French doors and another tall narrow one-leaf door; right section another pair of full-height glazed French doors, narrow timber partition between zones. On left end wall additional pair of tall glazed French doors. No prominent deck, no porch posts. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-34",
+      "asset": "assets/img/e7bbf0a9b76a6b2a.webp",
+      "sha256": "e7bbf0a9b76a6b2a56ceee631546989b75b9320b92304403d2d6ba5c6ac7c040",
+      "atlas_product_id": "rec5peu653lMb8Mwr",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room MAJA 44 mm \u2014 30 m\u00b2",
+      "source_file": "exec-79842772-15f8-49c5-a52b-b74a271a195d.png",
+      "original_file": "exec-79842772-15f8-49c5-a52b-b74a271a195d.png",
+      "original_sha256": "3f6b19f191e15e0fbefbe7a11c06663ed7a9bdc733e6ff74697a8a0c31b8258f",
+      "visible_caption": "AI concept illustration of Garden Room MAJA 44 mm \u2014 30 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-maja-7-5m-x-4m-25x13-ft-44-mm.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/b/9/d/9/b9d9ac7e0a2a72dade020ebf50959a62af3e3397_AV353_maja_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: MAJA 44mm, 750\u00d7400cm, 216/270cm height, same exact geometry/render as 34 and 66mm; 3 paired 161\u00d7192 doors, one single 85\u00d7192 door, two narrow tall windows. Wall thickness not visually differentiable. Long pale untreated horizontal spruce interlocking-log cabin with exposed notched corner ends, gently sloping pent roof high front and lower back, broad overhang. Two zones across front: wide left glazed cluster with narrow tall window near paired tall fully glazed timber French doors and tall narrow one-leaf door; right section another pair of tall glazed French doors; left end wall has additional paired tall French doors. New surroundings and less oblique frontal angle than previous illustration; no added canopy. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-35",
+      "asset": "assets/img/00075bf68ce738e8.webp",
+      "sha256": "00075bf68ce738e821577c674430ec5f7a3e63d331e53730427e3e5e52c97c29",
+      "atlas_product_id": "recAw3tJ6Tbv2NApd",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Studio MAJA 66 mm \u2014 30 m\u00b2",
+      "source_file": "exec-18bf37c9-b24e-4672-a6fc-6ea78b53595f.png",
+      "original_file": "exec-18bf37c9-b24e-4672-a6fc-6ea78b53595f.png",
+      "original_sha256": "3b1334355e19246fdccb7205587dfdbd563f1ac10961a8e2597cd63d4d1ddd14",
+      "visible_caption": "AI concept illustration of Garden Studio MAJA 66 mm \u2014 30 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-maja-7-5m-x-4m-25x13-ft-66-mm.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/d/1/8/0/d180d7091586848a378d43ef3b3b283696d53f7d_AV353_maja_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: MAJA 66mm, 750\u00d7400cm, 216/270cm height, exact body 66mm, supplier uses same fa\u00e7ade as 34/44. Wall thickness not visually distinguishable. Long low pale untreated horizontal timber logs with notched corners, shallow single-slope pent roof high at front and long overhang across facade. Two front zones, narrow tall fixed glazed window and double timber French doors in left cluster with single tall door, pair of tall fully glazed doors to right separated by solid posts. Left side end has another pair glazed French doors. Use perspective from front-left with grounded scale and distinct garden. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-36",
+      "asset": "assets/img/dc2d4db5fb88f904.webp",
+      "sha256": "dc2d4db5fb88f90406e9192f3adbafd89eb3d96030226e814e1fd6eecaaadb99",
+      "atlas_product_id": "recG8ZURqipnYxkPv",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room POOLHOUSE 44 mm \u2014 4 \u00d7 3 m, 12 m\u00b2",
+      "source_file": "exec-73c40d35-a762-4879-89fd-5e9bd714e057.png",
+      "original_file": "exec-73c40d35-a762-4879-89fd-5e9bd714e057.png",
+      "original_sha256": "2da869cef1f88d5fd81a2ea3cf1f43be2b1d3c84fda1fd8c90745b197b6540eb",
+      "visible_caption": "AI concept illustration of Garden Room POOLHOUSE 44 mm \u2014 4 \u00d7 3 m, 12 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-poolhouse-4m-x-3m-13x10-ft-44mm.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/0/5/b/4/05b499ef96f9916f807c9902863d63e12805cadc_AV1948_INST_POOLHOUSE_34_AR_S_4.00x3.00_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: POOLHOUSE 44mm exact page 400\u00d7300cm, entrance130\u00d7192, four 60\u00d7144 windows, ridge236/eaves209cm, roof 11.1\u00b0. Page shares 34mm family exterior; independent derivative only, no supplier permission assumed. Compact dark graphite stained horizontal interlocking-log cabin simple shallow gable roof, ridge runs along long frontage with gable ends on sides, front center two tall dark framed glazed French doors, one tall narrow window on each side with solid wall below, on visible short left side one tall narrow window, fourth on opposite side. Shallow eave, dark shingles, no raised deck. Distinct from ESSEX pent roof. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-37",
+      "asset": "assets/img/b8b885ff11bcdba0.webp",
+      "sha256": "b8b885ff11bcdba056fa45a0941fe32cfc21a2c7c557912cfe05f5b69f372590",
+      "atlas_product_id": "recM97JxF5ApSVDEN",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Office Shed ESSEX 34 mm \u2014 5 \u00d7 4 m, 20 m\u00b2",
+      "source_file": "exec-b413f4c1-0a44-4438-a78e-70aea09702fa.png",
+      "original_file": "exec-b413f4c1-0a44-4438-a78e-70aea09702fa.png",
+      "original_sha256": "aa56e9e4a371d1bef4e51a0b9e02d0bcc633a10c607ab282f21f8d3606e2da48",
+      "visible_caption": "AI concept illustration of Garden Office Shed ESSEX 34 mm \u2014 5 \u00d7 4 m, 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-office-shed-essex-34-mm-5x4-m-16x13-20-m2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/c/a/f/5caf27fec25457a14e3d85c598f923fe6c6669c5_AV1947_ESSEX_INST_34_FR_S_5.00x4.00_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: ESSEX 34mm actual500\u00d7400 cm, 236cm max, 4.1\u00b0 roof, 162\u00d7192 entrance and 4\u00d770\u00d7144 windows. Same visible exterior as 44mm. Dark grey horizontal timber log rectangular cabin 5m wide, simple very shallow pent roof slope front high/back low, front overhang 50cm, centered dark framed two-leaf full-height glazed French doors, one tall rectangular window either side shorter than doors, one narrow window on each side wall; solid lower wall under windows. Flat clean fascia and no porch or gable. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-38",
+      "asset": "assets/img/13d56575ead27ae4.webp",
+      "sha256": "13d56575ead27ae4f1aa08ce69747f91cd35a3e063bd3210cfff072a9f3ec75c",
+      "atlas_product_id": "recuZ2uhqaZ7vTHXn",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room ESSEX 44 mm \u2014 20 m\u00b2",
+      "source_file": "exec-b8f28329-91eb-4424-b862-301cb9e0d0c5.png",
+      "original_file": "exec-b8f28329-91eb-4424-b862-301cb9e0d0c5.png",
+      "original_sha256": "76baa9134d07e9d47e381d0d962ed393a53d372dbc9c278b348e74fb862f1731",
+      "visible_caption": "AI concept illustration of Garden Room ESSEX 44 mm \u2014 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-essex-5-5m-x-4m-18x13-ft-44-mm.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/1/e/0/f/1e0faaa3f84f40f88bcfe12d2373559df2b7eaf4_AV1947_ESSEX_INST_34_FR_S_5.00x4.00_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: ESSEX 44mm actual500\u00d7400 cm (stored URL says 5.5\u00d74, current title/body 5\u00d74), 236cm max, 4.1\u00b0 pent, actual 44mm wall and identical visible family exterior. Graphite horizontal spruce log rectangle 5\u00d74m; low single-slope pent roof and projecting front fascia; centered pair of tall dark-framed glazed double doors flanked one narrow tall window each side with solid lower timber; one tall narrow window to side wall at near front corner, other opposite. No apex roof. Distinct new garden/angle. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-39",
+      "asset": "assets/img/3aec40b2642dce20.webp",
+      "sha256": "3aec40b2642dce20d0be621789046228414d49e66752125ada9369f9ba57dc0a",
+      "atlas_product_id": "recmBwEjSR1XciA4e",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Studio MARTA 44 mm \u2014 5 \u00d7 4 m, 20 m\u00b2",
+      "source_file": "exec-cb0b30bf-2ddd-4a8d-8357-6e279e143908.png",
+      "original_file": "exec-cb0b30bf-2ddd-4a8d-8357-6e279e143908.png",
+      "original_sha256": "d81174735bed0e77e43bca5eea78ec115b5a89736f49273d950fe4d59f500984",
+      "visible_caption": "AI concept illustration of Garden Studio MARTA 44 mm \u2014 5 \u00d7 4 m, 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-marta-5m-x-4m-16x13ft-44mm.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/0/8/d/a08d45319fbc5d4312de5ea362cc75bc9beb4757_AV328_marta_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: MARTA 44mm, 500\u00d7400cm, eaves216/ridge270cm, front gable, 161\u00d7192 door and four tall 85\u00d7192 windows, roof overhang70cm. Same facade as 66mm. Unfinished light spruce horizontal interlocking log cabin, front triangular gabled roof with 70cm broad overhang, dark grey shingle roof. Four glazed panels across front (center two meeting fully glazed timber French doors; one tall full-height fixed window either side). Two adjacent tall rectangular fixed windows in the visible right side wall. Traditional raw spruce frames, solid timber surrounds. No porch posts. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-40",
+      "asset": "assets/img/9f93b6b6bcbff42d.webp",
+      "sha256": "9f93b6b6bcbff42de27cee8a8a2c02863543f48a0b5398ab432567570e80e9f9",
+      "atlas_product_id": "recY2qfKsFU8AiRF7",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Studio MARTA 66 mm \u2014 5 \u00d7 4 m, 20 m\u00b2",
+      "source_file": "exec-5db47bda-c2fd-468b-b41d-68f7d985f915.png",
+      "original_file": "exec-5db47bda-c2fd-468b-b41d-68f7d985f915.png",
+      "original_sha256": "2e264174447491aac587002fc0a5250b71e3dc64e296dbf268efd39a810eb655",
+      "visible_caption": "AI concept illustration of Garden Studio MARTA 66 mm \u2014 5 \u00d7 4 m, 20 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-marta-66-mm-5x4-m-16x13-20-m2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/8/d/e/58de10e9f29a89d625276305c4929bb1b0542bdc_AV328_marta_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: MARTA 66mm, 500\u00d7400cm, eaves216/ridge270cm, slope12.8\u00b0, door 161\u00d7192 and four tall 85\u00d7192 windows, same family exterior as 44. Light natural timber horizontally stacked interlocking log cabin, front-facing triangular shallow gable roof with generous overhang and grey roofing. Front central double glazed tall timber doors flanked by exactly one tall matching fixed window on each side; two tall fixed timber windows right side wall. Different woodland garden and viewpoint, no additional openings. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-41",
+      "asset": "assets/img/fc9afe165e2e15c6.webp",
+      "sha256": "fc9afe165e2e15c65919eb52f3448b915b46d0916893eb36cf43ef34c47d468d",
+      "atlas_product_id": "recHIPdYOuXrB58Ja",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room CLOCKHOUSE 44 mm \u2014 5.5 \u00d7 4 m, 22 m\u00b2",
+      "source_file": "exec-29593666-e1d5-452e-a6f5-7eb731c4965b.png",
+      "original_file": "exec-29593666-e1d5-452e-a6f5-7eb731c4965b.png",
+      "original_sha256": "8d847d394218eda824e77bee30e5bcad75b9a8f2c732562ea1998da0209bc00e",
+      "visible_caption": "AI concept illustration of Garden Room CLOCKHOUSE 44 mm \u2014 5.5 \u00d7 4 m, 22 m\u00b2. Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-clockhouse-5-5m-x-4m-18x13-ft-44-mm.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/f/5/9/f/f59ff953db29e3f43d9f77934bdc1f4900622df0_0_avp_clockhouse_m_5_coBmx.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: CLOCKHOUSE 44mm 550\u00d7400cm, eaves216/ridge337.5cm, one 130\u00d7192 entrance, eight 60\u00d7144 windows. Traditional natural pale spruce horizontal logs. HIGH steep dark shingle roof with main ridge PARALLEL to long front 5.5m wall, gable ends on short side walls. Small triangular decorative central clock gable projected on front roof slope and circular white clock. Centered double glazed timber doors flanked two narrow tall fixed windows each side, short side wall shows two narrow tall windows; solid low wall panels below windows. Full building with main gable visible at right. No full-width porch or second roof ridge. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-42",
+      "asset": "assets/img/b45e381a4c4aee49.webp",
+      "sha256": "b45e381a4c4aee490cf87f7afa356c77c3479c4f1679016a371cb697e9b4f393",
+      "atlas_product_id": "recc9X2WIaSTIDdpM",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Studio ANNA 34 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace",
+      "source_file": "exec-40f36e47-d76e-4ec4-a001-664d00a64a98.png",
+      "original_file": "exec-40f36e47-d76e-4ec4-a001-664d00a64a98.png",
+      "original_sha256": "a6f0966385a96156498ee1c7ae0dd68b09dc0d9103b419046321bad092448b9e",
+      "visible_caption": "AI concept illustration of Garden Studio ANNA 34 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-anna-34-mm-20-m2-with-16-m2-errace.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/c/1/6/ac16525438480208a9ae4cc14f357bbd7a08701e_anna_classic_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: ANNA 34mm overall750\u00d7500cm, enclosed20 m\u00b2 and 16 m\u00b2 covered terrace, eaves229.5/ridge283.5cm. 2 rooms, 161\u00d7192 +70\u00d7192 doors and four tall 70/85\u00d7192 windows. Same family exterior as 44mm. Long natural pale spruce horizontal log rectangular pavilion with low gable ridge along long frontage, charcoal roof. Left third/two-fifths is covered open corner terrace, log corner posts and partial solid back/side privacy panels, open front and left access. Right remaining enclosed lounge has separate narrow tall glass single doorway and large paired fully glazed windows/doors; natural spruce cross-notched corners. Warm bright wood, visually coherent terrace under same roof, no external railing. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-43",
+      "asset": "assets/img/28c24b8bbf6485a8.webp",
+      "sha256": "28c24b8bbf6485a8dc91f0ca330bae355c90e2b0f7ba0374847934cb20c8ec70",
+      "atlas_product_id": "recvzbW2TrkQJ2Jri",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Studio ANNA 44 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace",
+      "source_file": "exec-a3eeb9a3-be2d-4531-949c-732f3e66a2ec.png",
+      "original_file": "exec-a3eeb9a3-be2d-4531-949c-732f3e66a2ec.png",
+      "original_sha256": "bc0c9bf3adeb59f6c57a188c64b72169f04e144f0fc66e5265c5112f13135593",
+      "visible_caption": "AI concept illustration of Garden Studio ANNA 44 mm \u2014 20 m\u00b2 + 16 m\u00b2 terrace. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-anna-44-mm-20-m2-with-16-m2-terrace.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/a/c/1/6/ac16525438480208a9ae4cc14f357bbd7a08701e_anna_classic_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: ANNA 44mm overall750\u00d7500cm, enclosed20m\u00b2 and 16m\u00b2 covered terrace, eaves229.5/ridge283.5, exact 44mm wall, same supplier exterior as 34mm. Long low natural spruce horizontal notched log cabin, roof shallow gable along long frontage, open covered terrace on LEFT, roughly 2/5 of total width, roof supported with chunky natural timber posts and open access left/front; right enclosed portion has tall naturally framed central doors/windows and additional narrow full-height window, solid horizontal timber between. Separate setting and angle; modest paving, no expensive staged furnishings. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-44",
+      "asset": "assets/img/166d11997c3dc376.webp",
+      "sha256": "166d11997c3dc376ccac5ef75eccef4f10bfcd4f337b7fcd2637adb65a0aad9f",
+      "atlas_product_id": "rec6xZihu22JTKLHa",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Studio MARINA 44 mm \u2014 48 m\u00b2",
+      "source_file": "exec-caf73392-cf39-468d-b47d-013a87b6913d.png",
+      "original_file": "exec-caf73392-cf39-468d-b47d-013a87b6913d.png",
+      "original_sha256": "1680947f58e8d7da8549b2f60b49055ce6d054e93b2089230e6f2c4a3abfbba5",
+      "visible_caption": "AI concept illustration of Garden Studio MARINA 44 mm \u2014 48 m\u00b2. Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-marina-44-mm-8x6-m-26x20-48-m2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/9/c/2/4/9c2436f580d10dde231c2ef763c25966dc57e74d_AV321_marina_img01.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: Traditional MARINA 44mm nominal8\u00d76m actual800\u00d7595cm, 229.5/297cm height, 13.3\u00b0 gable, double 161\u00d7192 entrance, paired balcony door, 5 narrow tall vitrine and one paired vitrine, small windows. Two interior rooms. Large traditional shallow gabled spruce log cabin with long main ridge parallel to 8m frontage and triangular gable on right side. Natural unfinished interlocking horizontal logs, dark charcoal roofing and thin timber overhang. Long front divided into separate glazed left bay and right larger glazing grouping, with pair of full-height French doors in middle-right flanked by full-height fixed tall timber windows, additional glazing left. Near right side gable wall has three adjacent tall rectangular glazed units, otherwise timber. No external deck or canopy. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-45",
+      "asset": "assets/img/db19d7042818876a.webp",
+      "sha256": "db19d7042818876a4d298f0600e4f439ac276b7d9c1fad35d7fe4274a7ab6016",
+      "atlas_product_id": "recJ7l2wnNtqA81Di",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room Studio MARINA Modern 34 mm Insulated \u2014 48 m\u00b2",
+      "source_file": "exec-eccda1da-89af-4039-9bcf-e3021aa44bf9.png",
+      "original_file": "exec-eccda1da-89af-4039-9bcf-e3021aa44bf9.png",
+      "original_sha256": "53d09286112401d133e90201a07d6398420317d165617c03e8d1e6c36ffb6f93",
+      "visible_caption": "AI concept illustration of Garden Room Studio MARINA Modern 34 mm Insulated \u2014 48 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-studio-marina-modern-insulated-34-mm-cladding-8-6-m-6-x-20-48-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/b/4/d/e/b4de349f0a21549edb97600ead3ad74387e77b4d_34_C_AVP_ST_Marina_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: MARINA Modern 34mm plus cladding, nominal8\u00d76, actual814\u00d7609 cm, eaves250/ridge317cm, 13.3\u00b0 gabled roof, exact current page. Same visible family exterior as 44mm; wall thickness not visually distinguishable. Modern large pale natural vertical timber clad long rectangle, clean shallow black metal gable roof, ridge parallel to 8m frontage, triangular right end. Near front has prominent dark anthracite framed full-height grouped glass openings: left broad distinct rectangular glass bay and right wider group with center pair of French doors flanked by tall sidelights. Right short side wall three tall adjacent dark framed glazed windows, solid pale vertical timber further back. No notched corners, no porch. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-46",
+      "asset": "assets/img/38a3ef1e9813a685.webp",
+      "sha256": "38a3ef1e9813a685f18be841a7361cea502cb8faa0940413e49f79f6a75915dc",
+      "atlas_product_id": "recqztqIHLNw0oxiC",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room Studio MARINA Modern 44 mm Insulated \u2014 48 m\u00b2",
+      "source_file": "exec-de5131cc-b5ed-4046-a6e3-27e7c497ba26.png",
+      "original_file": "exec-de5131cc-b5ed-4046-a6e3-27e7c497ba26.png",
+      "original_sha256": "a15984274c99c332e6f0a41ab4a17a04c350089234f7fb011acf947944739c5f",
+      "visible_caption": "AI concept illustration of Garden Room Studio MARINA Modern 44 mm Insulated \u2014 48 m\u00b2. Exterior design shared across wall-thickness variants; Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-studio-marina-modern-insulated-44-mm-cladding-brf-8x6-m-26-x20-48-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/1/d/6/5/1d653916a7aab7d9c379864695acd8d88a295400_34_C_AVP_ST_Marina_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: MARINA Modern 44mm plus cladding, nominal8\u00d76 actual814\u00d7609cm, 250/317cm heights, 13.3\u00b0 gable. Same visible family exterior as 34mm. Long large modern pale vertical spruce clad cabin with shallow gabled dark anthracite roof and main ridge along long front. Two separate dark-framed glazed groups across long front, left bay and broad right group with central full-height double doors and tall fixed sidelights, plus three tall glazed units grouped on right end wall. No exposed notched log ends, clean trim, no veranda. Distinct scene angled slightly front-right. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-47",
+      "asset": "assets/img/57f3fdaefe1079b3.webp",
+      "sha256": "57f3fdaefe1079b39ec2e478f6dae2b1164e1ad99e1b31a21c58a16f91172695",
+      "atlas_product_id": "recacexFxPvge0zmd",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room TONIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m)",
+      "source_file": "exec-d5965314-c006-4fb4-9a15-d31e47552692.png",
+      "original_file": "exec-d5965314-c006-4fb4-9a15-d31e47552692.png",
+      "original_sha256": "00595005e6418b98787538c95b32e3cd5c85050a9ace15839b03d7e8c12a6bcd",
+      "visible_caption": "AI concept illustration of Garden Room TONIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m). Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-tonia-plus-insulated-34-cladding-5x3-m-16x10-15-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/5/c/e/5/5ce54e229c41e673fa36523f7e22431b9a028dbe_AV3074_TONIA_PLUS_34_C_CV_CV02_AR_S_5.00x3.60_ISO_50_100_150_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: TONIA PLUS 34mm + cladding nominal5\u00d73, current technical514\u00d7374cm, 223/277cm height; published slope invalid numerical string, do not claim. 2 rooms, 161\u00d7192 entrance, 2 full-height fixed lights, narrow balcony door, small square window. Contemporary low-profile asymmetrical shallow front-facing gabled tiny house. Dark charcoal vertical board-and-batten front wall that continues up to triangular asymmetric roofline, large centrally grouped tall black-framed four-pane glazed entrance and two sidelights; light natural vertical timber on right side including one separate narrow tall glass single door; dark trim, slim roof, NO wide recessed porch surround. Near front-right viewpoint. Optional finishes. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-48",
+      "asset": "assets/img/49eb5b0a6de6f1c6.webp",
+      "sha256": "49eb5b0a6de6f1c6f41ac4c426098eef159d63662b275cffc8ca435280805b12",
+      "atlas_product_id": "recmfx280vF18ZMio",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room PIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m)",
+      "source_file": "exec-81301c70-1106-43a8-a580-aca86c014fa6.png",
+      "original_file": "exec-81301c70-1106-43a8-a580-aca86c014fa6.png",
+      "original_sha256": "a89b693b95aec733a367f4798f2062979ccd7ddc7a63033428a67852896c472b",
+      "visible_caption": "AI concept illustration of Garden Room PIA PLUS Insulated \u2014 15 m\u00b2 (5 \u00d7 3 m). Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-pia-plus-insulated-34-cladding-5x3-m-16x10-15-m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/6/7/9/9/67990aab4427564f1c867621c9ae731dbdef8fc8_PIA_34_C_CV_AR_S_5.00x3.70_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: PIA PLUS 34+cladding nominal5\u00d73, current technical514\u00d7384cm, 236/277cm heights, 10\u00b0 slope, 2 rooms with entrance and two vitrines, side balcony door. Contemporary shallow asymmetric gabled small cabin with distinct thick pale timber recessed entrance frame: golden vertical-clad outer shell forms projecting portal along left, right and shallow asymmetric roofline, dark graphite vertical-clad inner front set back under porch, large grouped four-panel tall black framed glass doors/sidelights. Right side natural vertical timber and separate tall narrow glazed door. Must show modest recessed porch frame; no open full veranda or extra side window. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-49",
+      "asset": "assets/img/bd605eb618f75091.webp",
+      "sha256": "bd605eb618f750916054ca6cfef52de4002baceeaf5a9006a16e79d9ec18df22",
+      "atlas_product_id": "recMa9xyEmfP70YFw",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Garden Room EVELIN PLUS Insulated",
+      "source_file": "exec-c4381280-097f-4922-830b-3ae76dc54f13.png",
+      "original_file": "exec-c4381280-097f-4922-830b-3ae76dc54f13.png",
+      "original_sha256": "6cf3175b5101b1a82ad3f388076609c7cb419dd03076025d46f146dfaee47254",
+      "visible_caption": "AI concept illustration of Garden Room EVELIN PLUS Insulated. Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/garden-room-evelin-plus-insulated-34-cladding-6x3m-20x10-18m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/4/2/4/9/4249c98eff15c4ec933e6e008d8455d7ea1d75f8_AV3081_Evelin_PLUS_34_C_CV_CV02_FR_S_5.95x3.00_ISO_50_100_150_00.jpeg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: EVELIN PLUS 34+cladding nominal6\u00d73 actual609\u00d7314cm, eaves232/ridge265cm, 6\u00b0 pent, two rooms and wide entrance plus two full-height vitrines, single balcony door. Modern horizontal rectangle, shallow single slope pent roof (no gable), broad dark fascia and modest canopy over front. Dark vertical-clad front with grouped four-pane tall windows/black-framed double doors, a wider solid left front strip, natural vertical timber side to right with narrow black-framed single tall glass door. Roof slopes from higher front to lower rear; no porch posts. Natural side and dark front contrast. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    },
+    {
+      "id": "GR-14-50",
+      "asset": "assets/img/2cb200ea7d56b327.webp",
+      "sha256": "2cb200ea7d56b3271ffc3257d634ef3c0aa889b8a86b786c744c5183f135a264",
+      "atlas_product_id": "recEbONDLwU5yM5VO",
+      "collection": "rooms",
+      "organisation": "Pineca Ireland",
+      "product": "Granny Annexe PREMIUM 6.5 \u00d7 4.5 m \u2014 30 m\u00b2",
+      "source_file": "exec-caebbef2-209e-482a-a8d0-4332eed276ca.png",
+      "original_file": "exec-caebbef2-209e-482a-a8d0-4332eed276ca.png",
+      "original_sha256": "19cecba5739194ab33aa122011317e39085d63d004c59c373cc3054d27a63191",
+      "visible_caption": "AI concept illustration of Granny Annexe PREMIUM 6.5 \u00d7 4.5 m \u2014 30 m\u00b2. Finishes and options may vary; not a supplier photograph.",
+      "reference_inputs": [],
+      "visual_check_sources": "https://www.pineca.ie/granny-annexe-premium-insulated-plus-34mm-cladding-6-5x4-5m-20x16-30m-2.html; https://www.pineca.ie/media/cache/sylius_shop_product_hero_webp/f/d/8/4/fd8472e002284ba48b82cc60f902714822c3810e_34_C_Premium_6.50x4.50_1.jpg",
+      "visible_differences_recorded": [
+        "Original text-only concept from verified supplier model or design-family features; no supplier photograph used as an image input. Not an actual supplier installation or exact measured elevation.",
+        "Appearance, setting, finishes, openings and proportions are illustrative; specifications and price remain the existing listing data.",
+        "Exact named product and current technical specifications and rendered supplier visualization inspected 2 Jan: Granny Annexe PREMIUM 34+cladding nominal6.5\u00d74.5 technical664\u00d7464cm; eaves223/ridge250, 2\u00b0 roof, 3 rooms, wide entrance, two paired balcony doors, 2 fixed tall vitrines, 90\u00d739 small window. Contemporary blond vertical timber-clad flat roof rectangular compact annexe, tall black recessed glass corner spanning front-left and left-side wall, broad right section with one distinct pair of full-height black-framed glass balcony doors, solid wide timber front-wall separator with simple wall light. Concealed low roof behind deep continuous pale vertical timber fascia. No gable, no front porch overhang, small ground-level patio. Supplier imagery illustrative and products untreated/natural; no price, stock or included accessories claim."
+      ]
+    }
+  ]
+}
